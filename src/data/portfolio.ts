@@ -194,7 +194,7 @@ export const PORTFOLIO_DATA = {
     domain: 'quizazo.app',
     tagline: 'Retro pixel football quiz & multiplayer party game—built and self-hosted solo.',
     description:
-      'I built quizazo.app solo in 2 weeks with zero external backend (241 KB / <250 KB gzip). It includes 7+ modes (TV board + up to 8 phone controllers), offline CacheStorage shards for 8,000+ questions, Python build/fact-check/SEO scripts, and 9 Playwright suites.',
+      'I built quizazo.app solo in 2 weeks with zero external backend (<250 KB gzip). It includes 7+ modes (TV board + up to 8 phone controllers), offline CacheStorage shards for 8,000+ questions, Python build/fact-check/SEO scripts, and 9 Playwright suites.',
     metricsSummary: '2 weeks solo · <250 KB gzip · 8,000+ questions · ~1.5k visitors / 410 RUM',
     image: './quizazo-og.png',
     engineeringStats: [
@@ -219,7 +219,7 @@ export const PORTFOLIO_DATA = {
       problemStatement:
         'I wanted a zero-login football quiz & party game that works offline on phones, syncs TV + phone rooms, and catches data or UI regressions before I deploy.',
       architectureNotes: [
-        'Modular vanilla JS/CSS compiled via Python (build.py, content.py, seo_pages.py) at 241 KB gzip (under 250 KB budget).',
+        'Modular vanilla JS/CSS compiled via Python (build.py, content.py, seo_pages.py) within a <250 KB gzip budget.',
         'Content-hashed trivia shards (q/tT-P.HASH.json) cached via Service Worker / Cache Storage (qz-q) for offline play.',
         'Online Rooms connect up to 8 phone controllers to a shared laptop/TV board.',
         'Generates static SEO landing pages, sitemap.xml, and /llms.txt; served behind Caddy + Tailscale Funnel with atomic pp release-switcher rollback.',
@@ -489,17 +489,18 @@ export const PORTFOLIO_DATA = {
     {
       id: 'tencent',
       period: 'Sep 2026 – Mar 2027',
-      contractNote: '6-mo Contract · Letter of Recommendation & references available on request',
+      contractNote:
+        'Active 6-mo Contract (through Mar 2027) · Manager references available on request',
       company: 'Tencent',
       location: 'Remote',
-      title: 'Senior / Technical Game & Web QA Engineer',
+      title: 'Senior Game & Web QA Engineer',
       summary:
         'Release QA across 2 AAA titles and exploratory web testing on an AI-generated / AR game-industry web app.',
       platforms: ['Performance', 'Windows', 'Web & AI/AR'],
       highlights: [
-        'Isolated bugs, ran regression, and checked performance across 2 AAA titles under NDA milestones.',
-        'Tested an AI-generated / AR web app manually, catching cross-browser DOM, rendering, latency, and camera/AR flow edge cases.',
-        'Finished 6-month contract with a Letter of Recommendation and references.',
+        'Isolating bugs, running milestone regressions, and checking performance across 2 AAA titles under active NDA milestones.',
+        'Testing an AI-generated / AR web app manually, catching cross-browser DOM, rendering, latency, and camera/AR flow edge cases.',
+        'Active 6-month Senior QA contract running through March 2027; open to upcoming transitions, part-time, or project-based collaboration.',
       ],
       titles: ['2 Major AAA Titles', 'AI-Gen / AR Game-Industry Web App'],
     },
@@ -508,9 +509,9 @@ export const PORTFOLIO_DATA = {
       period: 'Aug 2025 – Aug 2026',
       company: 'Snoopgame · Embedded QA for Scopely',
       location: 'Remote, Romania',
-      title: 'Middle QA Engineer (Mobile Live-Ops)',
+      title: 'Senior QA Engineer (Mobile Live-Ops)',
       summary:
-        'Lead-recognized top QA contributor on Monopoly GO! (iOS & Android), scaling QA workflows as the embedded team grew from 6 to 20+.',
+        'Promoted to Senior QA on Monopoly GO! (iOS & Android), scaling internal QA workflows as the embedded team grew from 6 to 20+.',
       platforms: ['iOS / Android', 'Performance', 'Windows'],
       beforeAfter: {
         before: 'Manual spreadsheets could not keep up with 5+ weekly live events (~50/month).',
@@ -602,7 +603,7 @@ export const ROLE_LENSES: RoleLens[] = [
     ndaOfferItems: [
       'Sanitized cross-platform test plans & TCR/TRC pre-submission checklists',
       'Client-server packet-loss & memory-leak reproduction walkthroughs',
-      'Tencent Letter of Recommendation & manager references',
+      'Manager references & Senior QA milestone walkthroughs (EA / Snoopgame / Tencent)',
     ],
     cvSummaryFocus:
       'I’m a Senior Game QA Engineer with 6 years across AAA PC/Console/Mobile titles, official PlayStation/Xbox TCR/TRC certification, network degradation, and memory-leak isolation.',
@@ -640,7 +641,7 @@ export const ROLE_LENSES: RoleLens[] = [
     shortLabel: 'HTML5 Game Dev',
     title: 'HTML5 / Web Game Developer',
     subtitle: 'Lightweight Browser Games, Room Sync & PWAs',
-    welcomePitch: 'I solo-built and shipped quizazo.app in 2 weeks: 7+ modes, 8-phone room sync, 241 KB gzip.',
+    welcomePitch: 'I solo-built and shipped quizazo.app in 2 weeks: 7+ modes, 8-phone room sync, <250 KB gzip.',
     proofPoints: ['quizazo.app (Shipped 2 wks)', '<250 KB Gzip Vanilla JS', '8-Phone Room Sync'],
     artworkSrc: './art/role-game-dev.jpg',
     artworkFallbackSrc: './quizazo-og.png',

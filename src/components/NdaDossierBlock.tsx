@@ -64,8 +64,8 @@ export function NdaDossierBlock({
 
         <p className="mt-2 text-xs leading-relaxed text-[#9BA6B8]">
           My work at Tencent, Scopely, and EA is under NDA, so I can’t post proprietary code or
-          builds publicly. Happy to share my Tencent Letter of Recommendation, manager references,
-          and sanitized architecture walkthroughs in an interview.
+          builds publicly. Happy to share manager references and sanitized architecture
+          walkthroughs in an interview.
         </p>
 
         {open && (

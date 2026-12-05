@@ -199,11 +199,10 @@ export function WelcomeGateway({
           </h1>
           <p className="hero-stagger-3 max-w-xl text-sm leading-relaxed text-[#9BA6B8] sm:text-base">
             I’ve spent 6 years testing AAA &amp; live-ops games (PC, Nintendo Switch, PS4/PS5, Xbox
-            &amp; Mobile) at Electronic Arts, Snoopgame &amp; Tencent. On Monopoly GO!, I built
-            Python/JS dashboards that saved my team ~8 hours a day—and solo-built{' '}
+            &amp; Mobile) — promoted to Senior QA at Scopely (Monopoly GO!) and Tencent. I built
+            Python/JS dashboards that saved my team ~8 hours a day, and solo-built{' '}
             <span className="font-medium text-[#E6EAF2]">quizazo.app</span> with 9 Playwright
-            suites. Autonomous engineer with manager references &amp; a Tencent Letter of
-            Recommendation.
+            suites.
           </p>
 
           {/* Fast Employer Actions */}
@@ -352,7 +351,7 @@ export function WelcomeGateway({
           </div>
 
           <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-[#1E2533]/70 pt-4 font-mono-quiet text-[11px] text-[#8D99AE]">
-            <span>Available now · Remote (EU/EET overlap) · Full-Time, Part-Time, or Project-Based</span>
+            <span>Open to Remote · Part-Time, Project-Based &amp; Full-Time (Tencent contract runs through Mar 2027)</span>
             <span>{identity.languages}</span>
           </div>
         </section>

@@ -86,10 +86,10 @@ export const EMPLOYER_PRESETS: EmployerTargetProfile[] = [
     whyFitBullets: [
       'Tested varied AAA, AA & indie builds across PC, Nintendo Switch, Mobile, and Gen 4/5 consoles.',
       '3.5 years at EA covering BVT, concurrency, and official Sony/Microsoft TCR/TRC certification.',
-      'Built custom QA workflow dashboards used daily by 3–4 leads when embedded teams scaled 6 → 20+.',
+      'Promoted to Senior QA on Monopoly GO! and built dashboards used daily across a 6 → 20+ scaling team.',
     ],
     outreachHook:
-      '6 yrs AAA & multi-platform QA across PC, Nintendo Switch, PS4/PS5, Xbox & Mobile (EA, Snoopgame, Tencent LoR).',
+      '6 yrs Senior QA & Multi-Platform QA across PC, Nintendo Switch, PS4/PS5, Xbox & Mobile (EA, Scopely, Tencent).',
     isPreset: true,
   },
   {
@@ -107,11 +107,11 @@ export const EMPLOYER_PRESETS: EmployerTargetProfile[] = [
       'AAA milestone verification, Unreal Engine network-degradation testing, and console compliance.',
     whyFitBullets: [
       '3.5 yrs AAA live-service QA at EA (Battlefield 2042, FIFA 23, FC 24, EURO 24 DLC, FC 25).',
-      'Tencent 6-mo AAA milestone QA + formal Letter of Recommendation.',
+      'Senior Game & Web QA Engineer on active 6-mo Tencent contract (2 AAA titles + AI/AR web QA).',
       'Isolated client-server desyncs and memory leaks under extreme packet loss with external engineers.',
     ],
     outreachHook:
-      'Senior Game QA Engineer — 4 yrs Console TCR/TRC certification + Tencent AAA verification (Letter of Recommendation).',
+      'Senior Game QA Engineer — 4 yrs Console TCR/TRC certification + Senior AAA verification (Scopely & Tencent).',
     isPreset: true,
   },
   {
@@ -259,7 +259,7 @@ export function resolveEmployerTarget(
     backdropSrc: picked.backdrop,
     focusLine: `6 years of hands-on QA, automation, and internal tooling curated for ${displayName}.`,
     whyFitBullets: [
-      '6 years shipping AAA & live-ops games (EA, Snoopgame, Scopely Monopoly GO!, Tencent LoR).',
+      '6 years shipping AAA & live-ops games (EA, Snoopgame, Scopely Senior QA, Tencent Senior QA).',
       'Built 9 Playwright browser/soak suites and Python/JS workflows saving ~8h/day per team.',
       'Solo-shipped quizazo.app (~1.5k visitors, 8,000+ fact-checked records) + ~9 web apps & PoCs.',
     ],

@@ -18,7 +18,7 @@ interface BuildGuardSample {
 export const RELEASE_GATE_DATA = {
   target: 'quizazo.app',
   pipeline: 'build.py -> verify_facts.py -> playwright test -> pp stage (:8081) -> pp use (:8080)',
-  budget: '241 KB / 250 KB gzip budget',
+  budget: 'Under 250 KB gzip budget',
   availabilityNote:
     'Private production repository — full Playwright code walkthrough & HTML trace reports available upon recruiter / technical interview request.',
   suites: [
@@ -90,28 +90,28 @@ export const RELEASE_GATE_DATA = {
   buildGuards: [
     {
       id: 'fail',
-      label: 'Duplicate / Dev Leak (Blocked)',
+      label: 'Sample: Duplicate / Dev Leak (Blocked)',
       command: 'python3 build.py --verify --strict',
       exitCode: 1,
       statusLabel: 'EXIT 1 · BLOCKED',
       logs: [
-        '[verify_facts.py] Scanning 8,142 rows across 14 topic shards...',
-        '[fact_dupes.py]   ERROR: Duplicate normalized prompt hash #4f91a2 in q/ucl-04.json',
-        '[build.py]        ERROR: Internal marker "GM_DEBUG_MENU" detected in bundle output',
+        '[verify_facts.py] Scanning 8,000+ rows across compiled topic shards...',
+        '[fact_dupes.py]   ERROR: Duplicate normalized prompt hash detected in topic shard',
+        '[build.py]        ERROR: Internal dev/debug marker detected in bundle output',
         '[gate]            ABORTED: dist/ write cancelled. Staging promotion blocked.',
       ],
     },
     {
       id: 'pass',
-      label: 'Clean Release Candidate (Passed)',
+      label: 'Sample: Clean Release Candidate (Passed)',
       command: 'python3 build.py --verify --strict',
       exitCode: 0,
       statusLabel: 'EXIT 0 · READY',
       logs: [
-        '[verify_facts.py] 8,142 rows schema-valid · 0 duplicate prompt hashes',
-        '[build.py]        0 dev/GM markers · 14 content-hashed shards written (q/tT-P.HASH.json)',
+        '[verify_facts.py] 8,000+ rows schema-valid · 0 duplicate prompt hashes',
+        '[build.py]        0 dev markers · content-hashed shards written (q/*.json)',
         '[seo_pages.py]    Generated static landing pages, sitemap.xml, and /llms.txt',
-        '[budget]          Total bundle: 241 KB / 250 KB gzip limit · Ready for pp stage (:8081)',
+        '[budget]          Total bundle under <250 KB gzip limit · Ready for pp stage (:8081)',
       ],
     },
   ] satisfies BuildGuardSample[],

@@ -24,7 +24,7 @@ Before I ship any build, I run automated Playwright E2E/soak suites, strict Pyth
 - Subtitle: AAA Consoles (PS/Xbox/Switch), Net-Degrade & Perf
 - Pitch: I bring 4 years of Gen 4/5 console TCR/TRC, Unreal packet-loss triage, and AAA release QA.
 - Proof Points: 4 yrs Gen 4 & 5 Consoles | Tencent · EA · Snoopgame | Net-Degrade & Memory Leaks
-- NDA-Scoped Artifacts: Sanitized cross-platform test plans & TCR/TRC pre-submission checklists | Client-server packet-loss & memory-leak reproduction walkthroughs | Tencent Letter of Recommendation & manager references
+- NDA-Scoped Artifacts: Sanitized cross-platform test plans & TCR/TRC pre-submission checklists | Client-server packet-loss & memory-leak reproduction walkthroughs | Manager references & Senior QA milestone walkthroughs (EA / Snoopgame / Tencent)
 
 ### 02. Senior SDET & QA Automation Engineer (QA & AUTOMATION ROLES)
 - URL: https://razzvanul.github.io/?role=sdet
@@ -36,7 +36,7 @@ Before I ship any build, I run automated Playwright E2E/soak suites, strict Pyth
 ### 03. HTML5 / Web Game Developer (ENGINEERING & LIVE-OPS ROLES)
 - URL: https://razzvanul.github.io/?role=game-dev
 - Subtitle: Lightweight Browser Games, Room Sync & PWAs
-- Pitch: I solo-built and shipped quizazo.app in 2 weeks: 7+ modes, 8-phone room sync, 241 KB gzip.
+- Pitch: I solo-built and shipped quizazo.app in 2 weeks: 7+ modes, 8-phone room sync, <250 KB gzip.
 - Proof Points: quizazo.app (Shipped 2 wks) | <250 KB Gzip Vanilla JS | 8-Phone Room Sync
 - NDA-Scoped Artifacts: Quizazo architecture & 8-player room state-sync walkthrough | Content-hashed trivia sharding & CacheStorage offline demo | Playwright multiplayer soak harness review
 
@@ -73,7 +73,7 @@ Before I ship any build, I run automated Playwright E2E/soak suites, strict Pyth
 ### Quizazo (LIVE PROJECT)
 - URL: https://quizazo.app
 - Tagline: Retro pixel football quiz & multiplayer party game—built and self-hosted solo.
-- Summary: I built quizazo.app solo in 2 weeks with zero external backend (241 KB / <250 KB gzip). It includes 7+ modes (TV board + up to 8 phone controllers), offline CacheStorage shards for 8,000+ questions, Python build/fact-check/SEO scripts, and 9 Playwright suites.
+- Summary: I built quizazo.app solo in 2 weeks with zero external backend (<250 KB gzip). It includes 7+ modes (TV board + up to 8 phone controllers), offline CacheStorage shards for 8,000+ questions, Python build/fact-check/SEO scripts, and 9 Playwright suites.
 - Metric — Build Time: 2 weeks solo (Zero-dependency vanilla JS/CSS + Python build & SEO pipeline I shipped to live production.)
 - Metric — Question Bank: 8,000+ checked (Fact-checked questions compiled into offline Cache Storage shards (0 dupes enforced).)
 - Metric — Live Usage (43d): ~1.5k visitors · 410 RUM (~1.5k organic visitors, 410 tracked Cloudflare RUM sessions across 8+ countries (RO, US, GB, CA, NL, KR, FI, IN), 64.7k edge requests.)
@@ -103,19 +103,19 @@ Before I ship any build, I run automated Playwright E2E/soak suites, strict Pyth
 - Metrics: Lenovo M700 · Staging (:8081) → Prod (:8080) instant rollback
 
 ## Professional Experience
-### Senior / Technical Game & Web QA Engineer @ Tencent (Sep 2026 – Mar 2027)
+### Senior Game & Web QA Engineer @ Tencent (Sep 2026 – Mar 2027)
 - Location: Remote
 - Platforms: Performance, Windows, Web & AI/AR
-- Note: 6-mo Contract · Letter of Recommendation & references available on request
+- Note: Active 6-mo Contract (through Mar 2027) · Manager references available on request
 - Summary: Release QA across 2 AAA titles and exploratory web testing on an AI-generated / AR game-industry web app.
-- Isolated bugs, ran regression, and checked performance across 2 AAA titles under NDA milestones.
-- Tested an AI-generated / AR web app manually, catching cross-browser DOM, rendering, latency, and camera/AR flow edge cases.
-- Finished 6-month contract with a Letter of Recommendation and references.
+- Isolating bugs, running milestone regressions, and checking performance across 2 AAA titles under active NDA milestones.
+- Testing an AI-generated / AR web app manually, catching cross-browser DOM, rendering, latency, and camera/AR flow edge cases.
+- Active 6-month Senior QA contract running through March 2027; open to upcoming transitions, part-time, or project-based collaboration.
 
-### Middle QA Engineer (Mobile Live-Ops) @ Snoopgame · Embedded QA for Scopely (Aug 2025 – Aug 2026)
+### Senior QA Engineer (Mobile Live-Ops) @ Snoopgame · Embedded QA for Scopely (Aug 2025 – Aug 2026)
 - Location: Remote, Romania
 - Platforms: iOS / Android, Performance, Windows
-- Summary: Lead-recognized top QA contributor on Monopoly GO! (iOS & Android), scaling QA workflows as the embedded team grew from 6 to 20+.
+- Summary: Promoted to Senior QA on Monopoly GO! (iOS & Android), scaling internal QA workflows as the embedded team grew from 6 to 20+.
 - Built Live Events Manager and Python/JS dashboards covering ~50 events/month, saving 4h/day for leads and ~8h/day per team.
 - Added semi-automated event validation and instability alerts from past regression clusters.
 
