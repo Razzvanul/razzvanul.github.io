@@ -1,7 +1,7 @@
 # Razvan Butoiu (@razzvanul)
-> Senior Dev QA Engineer — Automation, Performance & Tooling
+> Senior QA Engineer & SDET — Automation, Games & Internal Tooling
 
-Location: Cluj-Napoca, Romania (EU)
+Location: Cluj-Napoca, Romania (EU / EET · UTC+2) · Remote · Full-Time, Part-Time or Project-Based
 Languages: Romanian (Native) · English (C2 across all skills)
 Education: B.Sc. Management Information Systems (MIS) — Grade 8.5 / 10 — Transilvania University of Brașov (2020 – 2023)
 Email: butoiurazvan@gmail.com
@@ -9,144 +9,144 @@ GitHub: https://github.com/razzvanul
 Portfolio: https://razzvanul.github.io/
 
 ## Summary
-Six years across AAA titles, Mobile Live-Ops, and shipped web products—spanning Performance Testing, Windows, Linux (Ubuntu 26.04 LTS), official Gen 4 & Gen 5 Consoles (4 years in earlier roles), and iOS/Android, paired with Playwright automation and Python/JS tooling.
+I’m a hands-on QA engineer and tool builder with 6 years across AAA console/PC games (EA, Tencent), mobile live-ops (Scopely Monopoly GO!), and shipped web apps (quizazo.app). I write Playwright E2E/soak suites, Python/JS internal dashboards, and reliable Linux release scripts.
 
 ## Verification & Quality Philosophy
-Deterministic Playwright E2E/soak gates, Python compile-time verification pipelines (8,000+ validated entries, exit 1 on duplicate or dev-marker leak), and structured exploratory QA across AI-generated and AR web workflows.
-- Deterministic Release Gates: Every production build passes 9 Playwright UI, visual-bounds, offline PWA, and multi-client room soak suites across 375×812 and 1440×900 before promotion.
-- AI-Gen & AR Web QA (Tencent): Structured exploratory web testing on an AI-generated / Augmented Reality application, isolating DOM, rendering, latency, and camera/AR flow edge cases.
-- Compile-Time Content Guards: Python verification scripts (verify_facts.py, fact_dupes.py) enforce schema integrity and abort builds with exit code 1 if duplicates or internal dev markers leak.
-- Cross-OS & Local LLM Environment: Verified across Windows 11, macOS (M4), Ubuntu 26.04 LTS, and Linux Mint, plus local Ollama inference testing (Qwen, Llama, Mistral, Gemma).
+Before I ship any build, I run automated Playwright E2E/soak suites, strict Python compile checks, and hands-on exploratory testing.
+- Playwright Release Checks: I run 9 suites testing UI, layout overflow, offline PWA caching, and 8-player rooms at 375×812 and 1440×900.
+- AI-Gen & AR Web QA (Tencent): I ran exploratory testing on an AI/AR web app—isolating DOM, rendering, latency, and camera flow bugs.
+- Compile-Time Guards: My verify_facts.py and fact_dupes.py scripts validate 8,000+ rows and abort builds (exit 1) on duplicates or leaked dev markers.
+- Cross-OS & Local LLMs: I test across Windows 11, macOS (M4), Ubuntu 26.04 LTS, and Linux Mint, and run local Ollama evaluations (Qwen, Llama, Mistral, Gemma).
 
 ## Interactive 6-Role Gateway Lenses
-### 01. Senior Technical Game QA Engineer (QUALITY & AUTOMATION)
+### 01. Senior Game QA Engineer (QA & AUTOMATION ROLES)
 - URL: https://razzvanul.github.io/?role=game-qa
-- Subtitle: AAA Consoles (Gen 4/5), Unreal Net-Degrade & Performance
-- Pitch: Six years shipping AAA console and PC titles at Electronic Arts, Snoopgame, and Tencent—covering TCR/TRC certification, extreme network degradation, and memory leak isolation.
+- Subtitle: AAA Consoles (PS/Xbox/Switch), Net-Degrade & Perf
+- Pitch: I bring 4 years of Gen 4/5 console TCR/TRC, Unreal packet-loss triage, and AAA release QA.
 - Proof Points: 4 yrs Gen 4 & 5 Consoles | Tencent · EA · Snoopgame | Net-Degrade & Memory Leaks
-- NDA-Scoped Artifacts: Sanitized cross-platform test plans & TCR/TRC pre-submission checklists | Client-server packet-loss & memory-leak reproduction walkthroughs | Tencent Letter of Recommendation & stakeholder references
+- NDA-Scoped Artifacts: Sanitized cross-platform test plans & TCR/TRC pre-submission checklists | Client-server packet-loss & memory-leak reproduction walkthroughs | Tencent Letter of Recommendation & manager references
 
-### 02. Senior SDET & Web Automation Engineer (QUALITY & AUTOMATION)
+### 02. Senior SDET & QA Automation Engineer (QA & AUTOMATION ROLES)
 - URL: https://razzvanul.github.io/?role=sdet
-- Subtitle: Playwright Suites, Python Compile Guards & AI/AR Web QA
-- Pitch: Automated browser and network verification engineered end-to-end: 9 Playwright E2E/visual/soak suites gating production releases plus exploratory QA on AI-generated & AR web apps.
+- Subtitle: Playwright E2E, Python Data Checks & AI/AR Web
+- Pitch: I write Playwright E2E/soak suites, Python exit-1 build checks, and exploratory tests for AI/AR web apps.
 - Proof Points: 9 Playwright Suites | Python Build Guards (exit 1) | AI/AR Web App QA
-- NDA-Scoped Artifacts: Live Playwright HTML trace & 8-player room soak walkthrough (Quizazo) | Python compile-time schema & duplicate verification walkthrough | Exploratory bug-isolation patterns for AI/AR web workflows
+- NDA-Scoped Artifacts: Live Playwright HTML trace & 8-player room soak walkthrough (Quizazo) | Python compile-time schema & duplicate verification walkthrough | Exploratory bug-isolation patterns for AI/AR web workflows & Tencent reference
 
-### 03. Web / HTML5 Game Developer & Prototyper (BUILD, GAMES & OPS)
+### 03. HTML5 / Web Game Developer (ENGINEERING & LIVE-OPS ROLES)
 - URL: https://razzvanul.github.io/?role=game-dev
-- Subtitle: Zero-Dependency Browser Games, Room Sync & Offline PWAs
-- Pitch: Shipped quizazo.app from zero to live in 2 weeks: 7+ game modes, shared TV board + 8 phone controllers, 8,000+ fact-checked trivia rows, and <250 KB gzip vanilla JS.
+- Subtitle: Lightweight Browser Games, Room Sync & PWAs
+- Pitch: I solo-built and shipped quizazo.app in 2 weeks: 7+ modes, 8-phone room sync, 241 KB gzip.
 - Proof Points: quizazo.app (Shipped 2 wks) | <250 KB Gzip Vanilla JS | 8-Phone Room Sync
 - NDA-Scoped Artifacts: Quizazo architecture & 8-player room state-sync walkthrough | Content-hashed trivia sharding & CacheStorage offline demo | Playwright multiplayer soak harness review
 
-### 04. Web App Developer & Practical Prototyper (BUILD, GAMES & OPS)
+### 04. Web App Developer & Prototyper (ENGINEERING & LIVE-OPS ROLES)
 - URL: https://razzvanul.github.io/?role=app-builder
-- Subtitle: ~9 Web Apps, Proofs of Concept & NDA Tools
-- Pitch: Built ~9 web applications and functional proofs of concept across public releases, internal tooling, and NDA engagements—including quizazo.app (~1.5k visitors, 410 RUM sessions across 8+ countries).
-- Proof Points: ~9 Web Apps & PoCs | Public + NDA Workflows | quizazo.app (~1.5k Visits)
-- NDA-Scoped Artifacts: Sanitized walkthroughs of NDA web apps, client tools & PoC architectures | End-to-end 2-week quizazo.app shipping & Cloudflare telemetry breakdown | Sanitized Live Events Manager Python/JS dashboard & programmatic SEO review
+- Subtitle: React/TS, Vanilla JS, Internal Tools & Prototypes
+- Pitch: I’ve shipped ~9 web apps and internal prototypes, including quizazo.app (~1.5k visitors).
+- Proof Points: ~9 Web Apps & PoCs | Public + Internal Tools | quizazo.app (~1.5k Visits)
+- NDA-Scoped Artifacts: Sanitized walkthroughs of NDA web apps, internal tools & prototype architectures | 2-week quizazo.app shipping & Cloudflare telemetry breakdown | Sanitized Live Events Manager Python/JS dashboard & programmatic SEO review
 
-### 05. Internal Tools & Release Engineer (DevEx) (BUILD, GAMES & OPS)
+### 05. QA Tooling & Release Engineer (ENGINEERING & LIVE-OPS ROLES)
 - URL: https://razzvanul.github.io/?role=devex-tools
-- Subtitle: QA Telemetry Dashboards, Compile Guards & Atomic Linux Deploys
-- Pitch: Eliminated 4h/day of lead coordination and ~8h/day per team on Monopoly GO! with Python/JS telemetry, plus built atomic staging→prod Linux release switching (pp) with instant rollback.
+- Subtitle: Internal Dashboards, CI Checks & Linux Deploys
+- Pitch: I built tooling that saved 4h/day per lead on Monopoly GO! and automated my own Linux staging rollbacks.
 - Proof Points: -4h/day Lead · -8h/day Team | Atomic pp Rollback | Ubuntu 26.04 + Caddy
 - NDA-Scoped Artifacts: Sanitized Live Events Manager architecture & bottleneck metrics walkthrough | Atomic symlink deployment (pp staging :8081 -> prod :8080) demo | Python compile-time verification guard walkthrough
 
-### 06. Technical Live-Ops & Game Ops Specialist (BUILD, GAMES & OPS)
+### 06. Live-Ops QA & Release Coordinator (ENGINEERING & LIVE-OPS ROLES)
 - URL: https://razzvanul.github.io/?role=liveops-ops
-- Subtitle: High-Cadence Event Orchestration, Risk Signals & SQL/BI
-- Pitch: Managed release quality across 5+ live events/week (~50/month) for Monopoly GO! as the embedded team scaled 6 → 20+, pairing MIS SQL/Power BI foundations with predictive instability alerts.
+- Subtitle: Weekly Event QA, Risk Alerts & SQL/BI
+- Pitch: I helped keep ~50 Monopoly GO! events/month on track as my embedded QA team scaled from 6 to 20+.
 - Proof Points: ~50 Live Events / Month | 6 → 20+ Team Scale | MIS · SQL · Power BI
-- NDA-Scoped Artifacts: Sanitized Live Events Manager workflow & historical clustering alert design | High-cadence weekly event checklist & evidence-tracking model | Scopely / Snoopgame team-scaling lessons & references
+- NDA-Scoped Artifacts: Sanitized Live Events Manager workflow & historical clustering alert design | Weekly live-event checklist & evidence-tracking model | Scopely / Snoopgame team-scaling walkthrough & manager references
 
 ## Platform & Systems Coverage
 - Performance & Soak (Performance): Memory leak isolation, concurrency stress, extreme packet loss/latency simulation, and multiplayer soak runs.
 - Windows (Windows): AAA PC builds, Hardware Sanity matrices, Unreal Engine debugging, and Playwright browser verification.
 - Linux (Ubuntu 26.04 LTS) (Linux): Self-hosted Caddy + Tailscale infrastructure, systemd timers, Python/Bash pipelines, and headless CLI automation.
 - Consoles (Switch · G4/G5) (Consoles G4/G5): Nintendo Switch, PlayStation 4/5 & Xbox One/Series X|S certification, TCR/TRC compliance, concurrency, and hardware sanity (2021–2025).
-- iOS & Android (iOS / Android): High-cadence Monopoly GO! Live-Ops (~50 events/mo), iOS/Android compatibility, and mobile PWA QA.
+- iOS & Android (iOS / Android): Monopoly GO! live-ops (~50 events/mo), iOS/Android compatibility, and mobile PWA QA.
 - Playwright & Web AI/AR (Web & AI/AR): 9 automated Playwright E2E/visual/soak suites plus exploratory QA on AI-generated & AR web applications.
 
 ## Flagship Shipped Product
-### Quizazo (SHIPPED · LIVE)
+### Quizazo (LIVE PROJECT)
 - URL: https://quizazo.app
-- Tagline: Retro pixel football quiz & multiplayer party game—built, verified, and self-hosted end-to-end.
-- Summary: Built and shipped in 2 weeks with zero external backend under a strict <250 KB gzip budget. Combines 7+ game modes (including Online Rooms with a TV board and up to 8 phone controllers), offline Cache Storage sharding for 8,000+ questions, a Python deterministic build/fact-check/SEO pipeline, and 9 Playwright release-gate suites.
-- Metric — Ship Velocity: 2 weeks (Zero-dependency vanilla JS/CSS + Python build & SEO pipeline to live production.)
-- Metric — Verified Bank: 8,000+ (Fact-checked questions compiled into offline Cache Storage shards (0 dupes enforced).)
-- Metric — Audience (43d): ~1.5k / 410 RUM (~1.5k organic visitors, 410 tracked Cloudflare RUM sessions across 8+ countries (RO, US, GB, CA, NL, KR, FI, IN), 64.7k edge requests.)
+- Tagline: Retro pixel football quiz & multiplayer party game—built and self-hosted solo.
+- Summary: I built quizazo.app solo in 2 weeks with zero external backend (241 KB / <250 KB gzip). It includes 7+ modes (TV board + up to 8 phone controllers), offline CacheStorage shards for 8,000+ questions, Python build/fact-check/SEO scripts, and 9 Playwright suites.
+- Metric — Build Time: 2 weeks solo (Zero-dependency vanilla JS/CSS + Python build & SEO pipeline I shipped to live production.)
+- Metric — Question Bank: 8,000+ checked (Fact-checked questions compiled into offline Cache Storage shards (0 dupes enforced).)
+- Metric — Live Usage (43d): ~1.5k visitors · 410 RUM (~1.5k organic visitors, 410 tracked Cloudflare RUM sessions across 8+ countries (RO, US, GB, CA, NL, KR, FI, IN), 64.7k edge requests.)
 
 ## Shipped Systems & Internal Tooling
-### Playwright Web, Network & Soak QA Suite (SHIPPED · LIVE)
+### Playwright Web, Network & Soak QA Suite (LIVE PROJECT)
 - ID: quizazo-qa-suite (QA & Tooling, 2026)
 - Kind: Playwright · E2E, Visual, Offline PWA & Multiplayer Soak
 - Stack: Playwright, Node.js, Visual Regression, Soak Testing
-- Summary: 9 automated Node/Playwright suites gating Quizazo releases across mobile/desktop viewports, offline CacheStorage behavior, visual bounds, and 8-player room synchronization.
-- Metrics: 9 automated suites · hard release gate before pp deploy
-- Availability: Private production repo — code walkthrough & Playwright HTML trace reports available upon recruiter / technical interview request.
+- Summary: I built 9 automated Node/Playwright suites checking Quizazo releases across mobile/desktop viewports, offline CacheStorage, visual bounds, and 8-player room sync.
+- Metrics: 9 automated suites · blocks production deploy on failure
+- Availability: Private repo — happy to walk through the code and Playwright HTML trace reports in an interview.
 
-### Live Events Manager & QA Telemetry (INTERNAL PROD)
+### Live Events Manager & QA Telemetry (EMPLOYER WORK)
 - ID: live-events-manager (QA & Tooling, 2025 – 2026)
 - Kind: Internal Tooling · Scopely / Monopoly GO!
 - Stack: Python, JavaScript, Telemetry, Live-Ops QA
-- Summary: Custom Python and JavaScript workflow dashboards, semi-automated validation checks, and build-instability alerts built for a scaling 6 → 20+ embedded Live-Ops QA team.
+- Summary: I built Python and JS workflow dashboards, semi-automated validation checks, and regression alerts as my embedded Monopoly GO! QA team scaled from 6 to 20+ engineers.
 - Metrics: ~50 events/mo · 4h/day lead & ~8h/day per team saved
-- Availability: NDA-scoped Scopely / Monopoly GO! internal tooling — sanitized architecture diagrams & workflow walkthrough available upon technical interview.
+- Availability: Built during my embedded Scopely / Monopoly GO! role (under NDA) — I can walk through sanitized architecture diagrams and design decisions in an interview.
 
-### Self-Hosted Linux Stack & Atomic Release Ops (ACTIVE HOMELAB)
+### Personal Linux Server & Staging Script (Homelab) (HOMELAB)
 - ID: homelab-cli-hub (Automation & Infra, Ongoing)
 - Kind: Ubuntu 26.04 LTS · Caddy, Tailscale Funnel, systemd & CLI Gateway
 - Stack: Ubuntu 26.04 LTS, Caddy, Tailscale Funnel, systemd, Bash
-- Summary: Ubuntu 26.04 LTS production host on a Lenovo ThinkCentre M700 running Caddy + Tailscale Funnel, an atomic symlink release switcher (staging :8081 → prod :8080), unified CLI web gateway, and systemd timers.
-- Metrics: Lenovo M700 · Staging (:8081) → Prod (:8080) atomic rollback
+- Summary: I run an Ubuntu 26.04 LTS server on a Lenovo ThinkCentre M700 with Caddy + Tailscale Funnel, an atomic symlink release switcher (:8081 → :8080), CLI web gateway, and systemd timers.
+- Metrics: Lenovo M700 · Staging (:8081) → Prod (:8080) instant rollback
 
 ## Professional Experience
 ### Senior / Technical Game & Web QA Engineer @ Tencent (Sep 2026 – Mar 2027)
 - Location: Remote
 - Platforms: Performance, Windows, Web & AI/AR
-- Note: 6-mo Contract · Letter of Recommendation & references available upon request
-- Summary: Release-focused QA across two major AAA titles alongside structured exploratory web testing for an AI-generated / Augmented Reality game-industry web application.
-- Executed cross-milestone defect isolation, regression verification, and performance checks across 2 major AAA productions under strict NDA milestones.
-- Conducted manual and exploratory web QA on an AI-generated / AR web application, isolating cross-browser DOM, rendering, latency, and camera/AR flow edge cases.
-- Concluded the 6-month engagement with a formal Letter of Recommendation and verified stakeholder references.
+- Note: 6-mo Contract · Letter of Recommendation & references available on request
+- Summary: Release QA across 2 AAA titles and exploratory web testing on an AI-generated / AR game-industry web app.
+- Isolated bugs, ran regression, and checked performance across 2 AAA titles under NDA milestones.
+- Tested an AI-generated / AR web app manually, catching cross-browser DOM, rendering, latency, and camera/AR flow edge cases.
+- Finished 6-month contract with a Letter of Recommendation and references.
 
 ### Middle QA Engineer (Mobile Live-Ops) @ Snoopgame · Embedded QA for Scopely (Aug 2025 – Aug 2026)
 - Location: Remote, Romania
 - Platforms: iOS / Android, Performance, Windows
-- Summary: Lead-recognized top QA contributor on Monopoly GO! (iOS & Android), scaling internal QA workflows as the embedded team grew from 6 to 20+ engineers.
-- Built Live Events Manager and Python/JS telemetry dashboards across ~50 live events/month, saving 4h/day in lead coordination and ~8h/day per team.
-- Implemented semi-automated event validation checks and build-instability alerts based on historical regression and defect-clustering signals.
+- Summary: Lead-recognized top QA contributor on Monopoly GO! (iOS & Android), scaling QA workflows as the embedded team grew from 6 to 20+.
+- Built Live Events Manager and Python/JS dashboards covering ~50 events/month, saving 4h/day for leads and ~8h/day per team.
+- Added semi-automated event validation and instability alerts from past regression clusters.
 
 ### QA Engineer (PC, Switch, Mobile & Consoles) @ Snoopgame (Sep 2024 – Aug 2025)
 - Location: Remote, Romania
 - Platforms: Performance, Windows, Consoles G4/G5, iOS / Android
-- Note: Same Snoopgame contract prior to dedicated Scopely / Monopoly GO! embedded assignment
-- Summary: Cross-platform QA across PC, Nintendo Switch, Mobile (iOS/Android), and Gen 4 & Gen 5 consoles—covering varied genres, team scales (AAA, AA, indie), and network-degradation triage.
-- Tested diverse PC, Nintendo Switch, mobile (iOS/Android), and console builds of varying sizes and genres before moving to the embedded Scopely Monopoly GO! team under the same Snoopgame contract.
-- Simulated extreme packet loss and high latency to verify client-server reconciliation and isolate memory leaks with external stakeholders.
-- Executed Hardware Sanity and performance stress passes across PC, Nintendo Switch, iOS/Android, and Gen 4/5 Consoles.
+- Note: Same Snoopgame contract prior to dedicated Scopely / Monopoly GO! assignment
+- Summary: Cross-platform QA across PC, Nintendo Switch, iOS/Android, and Gen 4/5 consoles—covering AAA, AA, and indie builds plus network-degradation triage.
+- Tested PC, Nintendo Switch, iOS/Android, and console builds across multiple studios before moving to Scopely Monopoly GO! under the same contract.
+- Simulated extreme packet loss and high latency to verify client-server reconciliation and isolate memory leaks on an Unreal extraction shooter.
+- Ran Hardware Sanity and stress passes across PC, Switch, iOS/Android, and Gen 4/5 Consoles.
 
 ### QA Tester / Analyst @ Electronic Arts (Mar 2021 – Aug 2024)
 - Location: Remote, Romania
 - Platforms: Consoles G4/G5, Performance, Windows
-- Summary: 3.5 years of official Gen 4 & Gen 5 console QA, Build Verification Testing (BVT), multiplayer concurrency, and TCR/TRC certification across AAA GaaS titles.
-- Executed daily BVT and exploratory testing on Battlefield 2042, isolating critical gameplay logic and rendering defects.
-- Managed cross-platform regression, Concurrency Testing, and official PlayStation/Xbox Gen 4 & Gen 5 TCR/TRC certification across FIFA 23, FC 24, EURO 24 DLC, and FC 25.
-- Streamlined Jira and TestRail workflows for tracking multiplayer network desyncs and telemetry anomalies.
+- Summary: 3.5 years of official Gen 4 & Gen 5 console QA, Build Verification Testing (BVT), concurrency, and TCR/TRC certification across AAA GaaS titles.
+- Ran daily BVT and exploratory testing on Battlefield 2042, isolating gameplay logic and rendering bugs.
+- Handled cross-platform regression, Concurrency Testing, and PlayStation/Xbox Gen 4 & Gen 5 TCR/TRC certification on FIFA 23, FC 24, EURO 24 DLC, and FC 25.
+- Cleaned up Jira and TestRail tracking for multiplayer network desyncs and telemetry issues.
 
 ### Data Analysis Intern @ Pentalog (Feb 2021 – Jul 2021)
 - Location: Brașov, Romania
 - Platforms: Windows, Linux
 - Note: Part-time / Academic Internship (overlapping EA)
-- Summary: Relational database integrity and automated Python/SQL internal reporting.
-- Queried relational datasets with SQL and built Python data-sorting scripts alongside Microsoft Access & Power BI reporting workflows.
+- Summary: Relational database checks and Python/SQL internal reporting.
+- Queried relational datasets with SQL and wrote Python data-sorting scripts alongside Microsoft Access & Power BI reports.
 
 ## Technical Stack & Evidence
 ### QA & Verification
 - Official Gen 4 & Gen 5 Console QA & TCR/TRC (4 Years) [Commercial]: PS4/PS5 & Xbox One/Series X|S certification at EA (2021–2024) & Snoopgame (2024–2025)
-- Playwright Web, Visual & Multiplayer Soak Automation [Production Build]: 9 automated UI, layout-bounds, offline PWA & room-soak suites gating Quizazo
+- Playwright Web, Visual & Multiplayer Soak Automation [Production Build]: 9 automated UI, layout-bounds, offline PWA & room-soak suites for Quizazo
 - Live-Ops QA & Build-Instability Alerting [Commercial]: Monopoly GO! (~50 events/mo, 6 → 20+ scaling) & Live Events Manager
 - Performance, Memory Leaks & Network Degradation [Commercial]: Unreal extraction shooter packet-loss/latency reconciliation, memory leaks & concurrency
 - Manual & Exploratory AI/AR Web QA [Commercial]: Tencent engagement testing AI-generated / Augmented Reality game-industry web workflows

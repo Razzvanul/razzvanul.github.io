@@ -8,7 +8,7 @@ export type PlatformTag =
   | 'iOS / Android'
   | 'Web & AI/AR';
 
-export interface ExperienceItem {
+interface ExperienceItem {
   id: string;
   period: string;
   contractNote?: string;
@@ -28,7 +28,7 @@ export interface ExperienceItem {
 
 export type ProjectCategory = 'All' | 'Product' | 'QA & Tooling' | 'Automation & Infra';
 
-export type ProjectStatus = 'SHIPPED · LIVE' | 'INTERNAL PROD' | 'ACTIVE HOMELAB';
+type ProjectStatus = 'LIVE PROJECT' | 'EMPLOYER WORK' | 'HOMELAB';
 
 export interface ProjectDeepDive {
   problemStatement: string;
@@ -41,7 +41,7 @@ export interface ProjectDeepDive {
   }[];
 }
 
-export interface BuiltProject {
+interface BuiltProject {
   id: string;
   name: string;
   category: Exclude<ProjectCategory, 'All'>;
@@ -53,10 +53,7 @@ export interface BuiltProject {
   stack: string[];
   metrics?: string;
   url?: string;
-  repoUrl?: string;
-  reportUrl?: string;
   availabilityNote?: string;
-  thumbnail: VisualKind;
   deepDive: ProjectDeepDive;
 }
 
@@ -71,7 +68,7 @@ export type RoleId =
 export interface RoleLens {
   id: RoleId;
   index: string;
-  track: 'QUALITY & AUTOMATION' | 'BUILD, GAMES & OPS';
+  track: 'QA & AUTOMATION ROLES' | 'ENGINEERING & LIVE-OPS ROLES';
   shortLabel: string;
   title: string;
   subtitle: string;
@@ -104,7 +101,7 @@ export interface SkillEvidence {
   proofTarget: ProofTarget;
 }
 
-export interface PlatformMasteryItem {
+interface PlatformMasteryItem {
   id: string;
   label: string;
   filterTag: PlatformTag;
@@ -116,22 +113,20 @@ export const PORTFOLIO_DATA = {
   identity: {
     name: 'Razvan Butoiu',
     handle: 'razzvanul',
-    title: 'Senior Dev QA Engineer',
-    subtitle: 'Automation, Performance & Tooling',
-    fullRoleTitle: 'Senior Dev QA Engineer — Automation, Performance & Tooling',
-    bio: 'Six years across AAA titles, Mobile Live-Ops, and shipped web products—spanning Performance Testing, Windows, Linux (Ubuntu 26.04 LTS), official Gen 4 & Gen 5 Consoles (4 years in earlier roles), and iOS/Android, paired with Playwright automation and Python/JS tooling.',
+    fullRoleTitle: 'Senior QA Engineer & SDET — Automation, Games & Internal Tooling',
+    bio: 'I’m a hands-on QA engineer and tool builder with 6 years across AAA console/PC games (EA, Tencent), mobile live-ops (Scopely Monopoly GO!), and shipped web apps (quizazo.app). I write Playwright E2E/soak suites, Python/JS internal dashboards, and reliable Linux release scripts.',
     verificationStatement:
-      'Deterministic Playwright E2E/soak gates, Python compile-time verification pipelines (8,000+ validated entries, exit 1 on duplicate or dev-marker leak), and structured exploratory QA across AI-generated and AR web workflows.',
+      'Before I ship any build, I run automated Playwright E2E/soak suites, strict Python compile checks, and hands-on exploratory testing.',
     verificationDetails: [
-      'Deterministic Release Gates: Every production build passes 9 Playwright UI, visual-bounds, offline PWA, and multi-client room soak suites across 375×812 and 1440×900 before promotion.',
-      'AI-Gen & AR Web QA (Tencent): Structured exploratory web testing on an AI-generated / Augmented Reality application, isolating DOM, rendering, latency, and camera/AR flow edge cases.',
-      'Compile-Time Content Guards: Python verification scripts (verify_facts.py, fact_dupes.py) enforce schema integrity and abort builds with exit code 1 if duplicates or internal dev markers leak.',
-      'Cross-OS & Local LLM Environment: Verified across Windows 11, macOS (M4), Ubuntu 26.04 LTS, and Linux Mint, plus local Ollama inference testing (Qwen, Llama, Mistral, Gemma).',
+      'Playwright Release Checks: I run 9 suites testing UI, layout overflow, offline PWA caching, and 8-player rooms at 375×812 and 1440×900.',
+      'AI-Gen & AR Web QA (Tencent): I ran exploratory testing on an AI/AR web app—isolating DOM, rendering, latency, and camera flow bugs.',
+      'Compile-Time Guards: My verify_facts.py and fact_dupes.py scripts validate 8,000+ rows and abort builds (exit 1) on duplicates or leaked dev markers.',
+      'Cross-OS & Local LLMs: I test across Windows 11, macOS (M4), Ubuntu 26.04 LTS, and Linux Mint, and run local Ollama evaluations (Qwen, Llama, Mistral, Gemma).',
     ],
-    location: 'Cluj-Napoca, Romania (EU)',
+    location: 'Cluj-Napoca, Romania (EU / EET · UTC+2) · Remote · Full-Time, Part-Time or Project-Based',
+    availability: 'Open to Remote · Full-Time · Part-Time · Project-Based',
     email: 'butoiurazvan@gmail.com',
     githubUrl: 'https://github.com/razzvanul',
-    linkedinUrl: null as string | null,
     languages: 'Romanian (Native) · English (C2 across all skills)',
     education: {
       degree: 'B.Sc. Management Information Systems (MIS) — Grade 8.5 / 10',
@@ -145,7 +140,7 @@ export const PORTFOLIO_DATA = {
       id: 'plat-perf',
       label: 'Performance & Soak',
       filterTag: 'Performance',
-      tooltipTitle: 'Filter roles: Performance & Stress',
+      tooltipTitle: 'Filter experience: Performance & Stress',
       tooltipDetail:
         'Memory leak isolation, concurrency stress, extreme packet loss/latency simulation, and multiplayer soak runs.',
     },
@@ -153,7 +148,7 @@ export const PORTFOLIO_DATA = {
       id: 'plat-win',
       label: 'Windows',
       filterTag: 'Windows',
-      tooltipTitle: 'Filter roles: Windows PC Builds',
+      tooltipTitle: 'Filter experience: Windows PC Builds',
       tooltipDetail:
         'AAA PC builds, Hardware Sanity matrices, Unreal Engine debugging, and Playwright browser verification.',
     },
@@ -161,7 +156,7 @@ export const PORTFOLIO_DATA = {
       id: 'plat-linux',
       label: 'Linux (Ubuntu 26.04 LTS)',
       filterTag: 'Linux',
-      tooltipTitle: 'Filter roles: Linux & Scripting',
+      tooltipTitle: 'Filter experience: Linux & Scripting',
       tooltipDetail:
         'Self-hosted Caddy + Tailscale infrastructure, systemd timers, Python/Bash pipelines, and headless CLI automation.',
     },
@@ -169,7 +164,7 @@ export const PORTFOLIO_DATA = {
       id: 'plat-consoles',
       label: 'Consoles (Switch · G4/G5)',
       filterTag: 'Consoles G4/G5',
-      tooltipTitle: 'Filter roles: Console & Switch QA',
+      tooltipTitle: 'Filter experience: Console & Switch QA',
       tooltipDetail:
         'Nintendo Switch, PlayStation 4/5 & Xbox One/Series X|S certification, TCR/TRC compliance, concurrency, and hardware sanity (2021–2025).',
     },
@@ -177,15 +172,15 @@ export const PORTFOLIO_DATA = {
       id: 'plat-mobile',
       label: 'iOS & Android',
       filterTag: 'iOS / Android',
-      tooltipTitle: 'Filter roles: Mobile Live-Ops',
+      tooltipTitle: 'Filter experience: Mobile Live-Ops',
       tooltipDetail:
-        'High-cadence Monopoly GO! Live-Ops (~50 events/mo), iOS/Android compatibility, and mobile PWA QA.',
+        'Monopoly GO! live-ops (~50 events/mo), iOS/Android compatibility, and mobile PWA QA.',
     },
     {
       id: 'plat-web',
       label: 'Playwright & Web AI/AR',
       filterTag: 'Web & AI/AR',
-      tooltipTitle: 'Filter roles: Web & AI/AR QA',
+      tooltipTitle: 'Filter experience: Web & AI/AR QA',
       tooltipDetail:
         '9 automated Playwright E2E/visual/soak suites plus exploratory QA on AI-generated & AR web applications.',
     },
@@ -194,49 +189,48 @@ export const PORTFOLIO_DATA = {
   featuredProject: {
     id: 'quizazo',
     name: 'Quizazo',
-    status: 'SHIPPED · LIVE' as ProjectStatus,
+    status: 'LIVE PROJECT' as ProjectStatus,
     url: 'https://quizazo.app',
     domain: 'quizazo.app',
-    tagline:
-      'Retro pixel football quiz & multiplayer party game—built, verified, and self-hosted end-to-end.',
+    tagline: 'Retro pixel football quiz & multiplayer party game—built and self-hosted solo.',
     description:
-      'Built and shipped in 2 weeks with zero external backend under a strict <250 KB gzip budget. Combines 7+ game modes (including Online Rooms with a TV board and up to 8 phone controllers), offline Cache Storage sharding for 8,000+ questions, a Python deterministic build/fact-check/SEO pipeline, and 9 Playwright release-gate suites.',
+      'I built quizazo.app solo in 2 weeks with zero external backend (241 KB / <250 KB gzip). It includes 7+ modes (TV board + up to 8 phone controllers), offline CacheStorage shards for 8,000+ questions, Python build/fact-check/SEO scripts, and 9 Playwright suites.',
+    metricsSummary: '2 weeks solo · <250 KB gzip · 8,000+ questions · ~1.5k visitors / 410 RUM',
     image: './quizazo-og.png',
-    iconImage: './quizazo-icon.png',
     engineeringStats: [
       {
-        label: 'Ship Velocity',
-        value: '2 weeks',
-        detail: 'Zero-dependency vanilla JS/CSS + Python build & SEO pipeline to live production.',
+        label: 'Build Time',
+        value: '2 weeks solo',
+        detail: 'Zero-dependency vanilla JS/CSS + Python build & SEO pipeline I shipped to live production.',
       },
       {
-        label: 'Verified Bank',
-        value: '8,000+',
+        label: 'Question Bank',
+        value: '8,000+ checked',
         detail: 'Fact-checked questions compiled into offline Cache Storage shards (0 dupes enforced).',
       },
       {
-        label: 'Audience (43d)',
-        value: '~1.5k / 410 RUM',
+        label: 'Live Usage (43d)',
+        value: '~1.5k visitors · 410 RUM',
         detail:
           '~1.5k organic visitors, 410 tracked Cloudflare RUM sessions across 8+ countries (RO, US, GB, CA, NL, KR, FI, IN), 64.7k edge requests.',
       },
     ],
     deepDive: {
       problemStatement:
-        'Shipped from zero to production in 2 weeks: a zero-login browser football quiz & party game that runs offline on phones, supports multi-phone room play on a shared TV board, and enforces strict automated QA and data-verification gates.',
+        'I wanted a zero-login football quiz & party game that works offline on phones, syncs TV + phone rooms, and catches data or UI regressions before I deploy.',
       architectureNotes: [
-        'Zero external runtime framework: modular vanilla JS/CSS compiled via Python (build.py, content.py, seo_pages.py) within a strict 250 KB gzip budget (currently 241 KB).',
-        'Content-hashed trivia shards (q/tT-P.HASH.json) cached via Service Worker / Cache Storage (qz-q) for offline phone play.',
-        'Online Rooms turn any laptop/TV into a shared board while up to 8 phones connect as controllers.',
-        'Programmatic SEO module generates static landing pages, sitemap.xml, and /llms.txt; served behind Caddy + Tailscale Funnel with atomic pp rollback.',
+        'Modular vanilla JS/CSS compiled via Python (build.py, content.py, seo_pages.py) at 241 KB gzip (under 250 KB budget).',
+        'Content-hashed trivia shards (q/tT-P.HASH.json) cached via Service Worker / Cache Storage (qz-q) for offline play.',
+        'Online Rooms connect up to 8 phone controllers to a shared laptop/TV board.',
+        'Generates static SEO landing pages, sitemap.xml, and /llms.txt; served behind Caddy + Tailscale Funnel with atomic pp release-switcher rollback.',
       ],
       qaStrategy: [
-        '9 Playwright suites validate screen × viewport matrices (375×812 & 1440×900), layout bounds, LocalStorage persistence, offline PWA caching, and multi-client room soak stability.',
-        'Compile-time guards (verify_facts.py, fact_dupes.py, bank_audit.py) fail with exit code 1 on duplicate rows, schema errors, or leaked dev/GM markers.',
+        '9 Playwright suites check 375×812 and 1440×900 viewports, layout bounds, LocalStorage persistence, offline PWA shards, and multi-client room soak.',
+        'Compile checks (verify_facts.py, fact_dupes.py, bank_audit.py) exit with code 1 on duplicate rows, schema errors, or leaked dev/GM markers.',
       ],
       impactNotes: [
-        'Reached ~1.5k organic visitors and 410 tracked Cloudflare RUM sessions across 8+ countries (64.7k total edge requests over 43 days: Oct 23 – Dec 5, 2026).',
-        'Zero manual copy-paste between question source data, static SEO artifacts, and production releases.',
+        'Reached ~1.5k organic visitors and 410 tracked Cloudflare RUM sessions across 8+ countries (64.7k edge requests over Oct 23 – Dec 5, 2026).',
+        'Automated data compilation and SEO generation eliminate manual edits between question banks and live releases.',
       ],
       gallery: [
         {
@@ -252,7 +246,7 @@ export const PORTFOLIO_DATA = {
           visual: {
             type: 'schematic',
             variant: 'quizazo-arch',
-            title: 'QUIZAZO.APP // END-TO-END SYSTEM & PIPELINE ARCHITECTURE',
+            title: 'QUIZAZO.APP // SYSTEM & PIPELINE ARCHITECTURE',
           },
         },
         {
@@ -272,39 +266,33 @@ export const PORTFOLIO_DATA = {
       id: 'quizazo-qa-suite',
       name: 'Playwright Web, Network & Soak QA Suite',
       category: 'QA & Tooling',
-      status: 'SHIPPED · LIVE',
+      status: 'LIVE PROJECT',
       kind: 'Playwright · E2E, Visual, Offline PWA & Multiplayer Soak',
       period: '2026',
       summary:
-        '9 automated Node/Playwright suites gating Quizazo releases across mobile/desktop viewports, offline CacheStorage behavior, visual bounds, and 8-player room synchronization.',
+        'I built 9 automated Node/Playwright suites checking Quizazo releases across mobile/desktop viewports, offline CacheStorage, visual bounds, and 8-player room sync.',
       details: [
-        'smoke.js & qa-ui-full.js: deterministic cross-screen and cross-viewport regression passes.',
-        'qa-online-modes.js, qa-room-soak.js & qa-rooms-friends.js: multi-page board/controller soak and reconnect testing.',
-        'qa-visual.js, qa-end-overlay.js & qa-offline-pwa.js: layout overflow guards, overlay resets, and offline shard verification.',
+        'smoke.js & qa-ui-full.js: full screen and viewport regression passes.',
+        'qa-online-modes.js, qa-room-soak.js & qa-rooms-friends.js: multi-page board/controller soak and reconnect tests.',
+        'qa-visual.js, qa-end-overlay.js & qa-offline-pwa.js: overflow checks, overlay resets, and offline shard verification.',
       ],
       stack: ['Playwright', 'Node.js', 'Visual Regression', 'Soak Testing'],
-      metrics: '9 automated suites · hard release gate before pp deploy',
+      metrics: '9 automated suites · blocks production deploy on failure',
       availabilityNote:
-        'Private production repo — code walkthrough & Playwright HTML trace reports available upon recruiter / technical interview request.',
-      thumbnail: {
-        type: 'schematic',
-        variant: 'quizazo-qa',
-        title: 'PLAYWRIGHT // 9 RELEASE GATE SUITES',
-      },
+        'Private repo — happy to walk through the code and Playwright HTML trace reports in an interview.',
       deepDive: {
         problemStatement:
-          'Frequent updates to a multi-mode browser app with phone/TV layouts and networked rooms risked silent UI regressions, offline cache misses, and state desyncs.',
+          'Fast updates across phone/TV layouts and networked rooms risked silent UI breaks, missed offline shards, and room state desyncs.',
         architectureNotes: [
-          'Built a zero-fluff Node + Playwright harness serving compiled builds over local HTTP with strict exit-code gating.',
-          'Split suites by concern: smoke, full UI walkthrough, visual layout bounds, LocalStorage persistence, offline PWA, and long-running room soak.',
+          'Node + Playwright runner serves compiled builds over local HTTP and aborts promotion on any non-zero exit.',
+          'Suites are split by layer: smoke, full UI walkthrough, bounding-box overflow, LocalStorage persistence, offline PWA, and multi-client soak.',
         ],
         qaStrategy: [
-          'Validates mobile (375×812) and desktop (1440×900) viewports across every screen transition.',
-          'Multi-page room soak scripts simulate host board + concurrent phone controllers joining, answering, and recovering from dropped connections.',
+          'Runs every screen transition at 375×812 (mobile) and 1440×900 (desktop).',
+          'Soak scripts drive a host board alongside concurrent phone pages joining, answering, and recovering from dropped connections.',
         ],
         impactNotes: [
-          'Acts as a hard pre-release gate before promoting builds via the pp release switcher.',
-          'Full Playwright suite walkthrough and trace reports shared during technical interviews.',
+          'Blocks broken builds before promotion to production via my atomic release switcher (pp).',
         ],
         gallery: [
           {
@@ -330,39 +318,33 @@ export const PORTFOLIO_DATA = {
       id: 'live-events-manager',
       name: 'Live Events Manager & QA Telemetry',
       category: 'QA & Tooling',
-      status: 'INTERNAL PROD',
+      status: 'EMPLOYER WORK',
       kind: 'Internal Tooling · Scopely / Monopoly GO!',
       period: '2025 – 2026',
       summary:
-        'Custom Python and JavaScript workflow dashboards, semi-automated validation checks, and build-instability alerts built for a scaling 6 → 20+ embedded Live-Ops QA team.',
+        'I built Python and JS workflow dashboards, semi-automated validation checks, and regression alerts as my embedded Monopoly GO! QA team scaled from 6 to 20+ engineers.',
       details: [
-        'Replaced manual spreadsheets and fragmented test evidence across 5+ live events/week (~50/month).',
-        'Real-time workflow telemetry surfacing stalled runs and historical defect-clustering risk signals before live push.',
-        'Adopted daily by 3–4 leads, saving 4h/day in lead coordination and ~8h/day per team.',
+        'Replaced manual spreadsheets across 5+ live events/week (~50/month).',
+        'Flagged stalled runs and recurring regression areas before live push.',
+        'Used daily by 3–4 leads; saved 4h/day per lead and ~8h/day per team.',
       ],
       stack: ['Python', 'JavaScript', 'Telemetry', 'Live-Ops QA'],
       metrics: '~50 events/mo · 4h/day lead & ~8h/day per team saved',
       availabilityNote:
-        'NDA-scoped Scopely / Monopoly GO! internal tooling — sanitized architecture diagrams & workflow walkthrough available upon technical interview.',
-      thumbnail: {
-        type: 'schematic',
-        variant: 'liveops-flow',
-        title: 'LIVE-OPS // BEFORE → AFTER WORKFLOW',
-      },
+        'Built during my embedded Scopely / Monopoly GO! role (under NDA) — I can walk through sanitized architecture diagrams and design decisions in an interview.',
       deepDive: {
         problemStatement:
-          'As the embedded QA team scaled rapidly from 6 to 20+ engineers on Monopoly GO!, manual spreadsheets and ad-hoc test evidence could not keep up with 5+ live events/week (~50/month).',
+          'Manual spreadsheets broke down when my embedded team on Monopoly GO! grew from 6 to 20+ QA engineers shipping 5+ weekly events (~50/month). I built Python/JS dashboards and semi-automated checks that saved ~4h/day for leads and ~8h/day for my team.',
         architectureNotes: [
-          'Engineered the Live Events Manager workflow backed by Python/JS dashboards tracking defects end-to-end and visualizing live team throughput.',
-          'Added semi-automated event validation checks and real-time run status visibility for leads.',
+          'Built Python/JS dashboards tracking event defects, test coverage, and live team throughput in one place.',
+          'Added semi-automated event validation checks and live run status views for leads.',
         ],
         qaStrategy: [
-          'Added build-instability alerts based on historical regression and defect-clustering signals during high-cadence Live-Ops pushes.',
+          'Added build-instability alerts driven by historical regression and defect clustering across weekly releases.',
           'Standardized evidence capture across every weekly event cycle.',
         ],
         impactNotes: [
-          'Adopted daily by 3–4 leads, saving 4 hours/day in lead coordination overhead.',
-          'Saved ~8 hours/day per team across test run orchestration and evidence tracking.',
+          'Cut 4 hours/day of lead coordination overhead across 3–4 leads and ~8 hours/day per team in test tracking.',
         ],
         gallery: [
           {
@@ -378,38 +360,33 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: 'homelab-cli-hub',
-      name: 'Self-Hosted Linux Stack & Atomic Release Ops',
+      name: 'Personal Linux Server & Staging Script (Homelab)',
       category: 'Automation & Infra',
-      status: 'ACTIVE HOMELAB',
+      status: 'HOMELAB',
       kind: 'Ubuntu 26.04 LTS · Caddy, Tailscale Funnel, systemd & CLI Gateway',
       period: 'Ongoing',
       summary:
-        'Ubuntu 26.04 LTS production host on a Lenovo ThinkCentre M700 running Caddy + Tailscale Funnel, an atomic symlink release switcher (staging :8081 → prod :8080), unified CLI web gateway, and systemd timers.',
+        'I run an Ubuntu 26.04 LTS server on a Lenovo ThinkCentre M700 with Caddy + Tailscale Funnel, an atomic symlink release switcher (:8081 → :8080), CLI web gateway, and systemd timers.',
       details: [
-        'Atomic release switcher (pp add / stage / use / rollback) validating static builds on LAN staging (:8081) prior to instant production promotion (:8080).',
-        'Zero-VM-cost edge delivery via Caddy reverse proxy and Tailscale Funnel behind Cloudflare.',
-        'Unified browser gateway wrapping headless CLI utilities alongside automated systemd background timers.',
+        'Atomic switcher (pp add / stage / use / rollback) verifies builds on LAN staging (:8081) before switching production (:8080).',
+        'Serves static apps via Caddy and Tailscale Funnel behind Cloudflare with zero cloud VM cost.',
+        'Unified browser control plane wraps headless CLI tools and systemd background jobs.',
       ],
       stack: ['Ubuntu 26.04 LTS', 'Caddy', 'Tailscale Funnel', 'systemd', 'Bash'],
-      metrics: 'Lenovo M700 · Staging (:8081) → Prod (:8080) atomic rollback',
-      thumbnail: {
-        type: 'schematic',
-        variant: 'homelab-topo',
-        title: 'INFRA // UBUNTU 26.04 LTS · CADDY & ATOMIC DEPLOY',
-      },
+      metrics: 'Lenovo M700 · Staging (:8081) → Prod (:8080) instant rollback',
       deepDive: {
         problemStatement:
-          'Needed deterministic, zero-downtime self-hosting for production web builds with instant rollback and scheduled background automation without cloud VM overhead.',
+          'I wanted zero-downtime staging and instant rollback for my own web projects without paying for cloud VMs.',
         architectureNotes: [
-          'Runs Ubuntu 26.04 LTS on a dedicated Lenovo M700 serving production builds behind Caddy and Tailscale Funnel.',
-          'Custom unified browser control plane wraps headless CLI utilities and systemd timers cleanly.',
+          'Runs Ubuntu 26.04 LTS on a dedicated Lenovo M700 behind Caddy reverse proxy and Tailscale Funnel.',
+          'Browser control plane wraps headless CLI utilities and systemd timers.',
         ],
         qaStrategy: [
-          'LAN staging lane (:8081) validates compiled builds before atomic symlink promotion to production (:8080).',
-          'Single-command pp rollback reverts immediately to the previous verified snapshot if an anomaly occurs.',
+          'LAN staging (:8081) validates compiled builds before atomic symlink promotion to production (:8080).',
+          'Single-command pp rollback reverts immediately to the previous verified snapshot if a regression slips through.',
         ],
         impactNotes: [
-          'Serves live production traffic for quizazo.app with deterministic staging and rollback.',
+          'Serves live production traffic for quizazo.app with instant staging and rollback.',
         ],
         gallery: [
           {
@@ -439,7 +416,7 @@ export const PORTFOLIO_DATA = {
       name: 'Playwright Web, Visual & Multiplayer Soak Automation',
       category: 'QA & Verification',
       classification: 'Production Build',
-      derivedFrom: '9 automated UI, layout-bounds, offline PWA & room-soak suites gating Quizazo',
+      derivedFrom: '9 automated UI, layout-bounds, offline PWA & room-soak suites for Quizazo',
       proofTarget: { type: 'project', id: 'quizazo-qa-suite' },
     },
     {
@@ -512,17 +489,17 @@ export const PORTFOLIO_DATA = {
     {
       id: 'tencent',
       period: 'Sep 2026 – Mar 2027',
-      contractNote: '6-mo Contract · Letter of Recommendation & references available upon request',
+      contractNote: '6-mo Contract · Letter of Recommendation & references available on request',
       company: 'Tencent',
       location: 'Remote',
       title: 'Senior / Technical Game & Web QA Engineer',
       summary:
-        'Release-focused QA across two major AAA titles alongside structured exploratory web testing for an AI-generated / Augmented Reality game-industry web application.',
+        'Release QA across 2 AAA titles and exploratory web testing on an AI-generated / AR game-industry web app.',
       platforms: ['Performance', 'Windows', 'Web & AI/AR'],
       highlights: [
-        'Executed cross-milestone defect isolation, regression verification, and performance checks across 2 major AAA productions under strict NDA milestones.',
-        'Conducted manual and exploratory web QA on an AI-generated / AR web application, isolating cross-browser DOM, rendering, latency, and camera/AR flow edge cases.',
-        'Concluded the 6-month engagement with a formal Letter of Recommendation and verified stakeholder references.',
+        'Isolated bugs, ran regression, and checked performance across 2 AAA titles under NDA milestones.',
+        'Tested an AI-generated / AR web app manually, catching cross-browser DOM, rendering, latency, and camera/AR flow edge cases.',
+        'Finished 6-month contract with a Letter of Recommendation and references.',
       ],
       titles: ['2 Major AAA Titles', 'AI-Gen / AR Game-Industry Web App'],
     },
@@ -533,45 +510,38 @@ export const PORTFOLIO_DATA = {
       location: 'Remote, Romania',
       title: 'Middle QA Engineer (Mobile Live-Ops)',
       summary:
-        'Lead-recognized top QA contributor on Monopoly GO! (iOS & Android), scaling internal QA workflows as the embedded team grew from 6 to 20+ engineers.',
+        'Lead-recognized top QA contributor on Monopoly GO! (iOS & Android), scaling QA workflows as the embedded team grew from 6 to 20+.',
       platforms: ['iOS / Android', 'Performance', 'Windows'],
       beforeAfter: {
-        before:
-          'Manual spreadsheets and fragmented test evidence could not keep up with 5+ weekly live events (~50/month).',
-        built:
-          'Live Events Manager workflow, semi-automated checks, Python/JS dashboards, and historical defect-clustering alerts.',
-        outcome:
-          'Adopted daily by 3–4 leads, saving 4h/day at lead level and ~8h/day per team.',
+        before: 'Manual spreadsheets could not keep up with 5+ weekly live events (~50/month).',
+        built: 'Live Events Manager, semi-automated checks, Python/JS dashboards, and regression alerts.',
+        outcome: 'Used daily by 3–4 leads; saved 4h/day for leads and ~8h/day per team.',
       },
       highlights: [
-        'Built Live Events Manager and Python/JS telemetry dashboards across ~50 live events/month, saving 4h/day in lead coordination and ~8h/day per team.',
-        'Implemented semi-automated event validation checks and build-instability alerts based on historical regression and defect-clustering signals.',
+        'Built Live Events Manager and Python/JS dashboards covering ~50 events/month, saving 4h/day for leads and ~8h/day per team.',
+        'Added semi-automated event validation and instability alerts from past regression clusters.',
       ],
       titles: ['Monopoly GO!'],
     },
     {
       id: 'snoopgame-cross',
       period: 'Sep 2024 – Aug 2025',
-      contractNote:
-        'Same Snoopgame contract prior to dedicated Scopely / Monopoly GO! embedded assignment',
+      contractNote: 'Same Snoopgame contract prior to dedicated Scopely / Monopoly GO! assignment',
       company: 'Snoopgame',
       location: 'Remote, Romania',
       title: 'QA Engineer (PC, Switch, Mobile & Consoles)',
       summary:
-        'Cross-platform QA across PC, Nintendo Switch, Mobile (iOS/Android), and Gen 4 & Gen 5 consoles—covering varied genres, team scales (AAA, AA, indie), and network-degradation triage.',
+        'Cross-platform QA across PC, Nintendo Switch, iOS/Android, and Gen 4/5 consoles—covering AAA, AA, and indie builds plus network-degradation triage.',
       platforms: ['Performance', 'Windows', 'Consoles G4/G5', 'iOS / Android'],
       beforeAfter: {
-        before:
-          'Fragmented multi-platform coverage across different studios and hard-to-reproduce client-server desyncs and memory leaks.',
-        built:
-          'Standardized QA matrices across PC, Switch, Mobile, and consoles, onboarding playbooks, extreme network degradation runs, and Hardware Sanity passes.',
-        outcome:
-          'Faster QA onboarding across diverse titles and direct stakeholder root-cause reproduction on an Unreal Engine AAA shooter.',
+        before: 'Uneven platform coverage across studios and hard-to-repro client-server desyncs and memory leaks.',
+        built: 'Standardized QA matrices, onboarding playbooks, extreme network degradation runs, and Hardware Sanity passes.',
+        outcome: 'Faster onboarding across titles and direct root-cause reproduction on an Unreal AAA shooter.',
       },
       highlights: [
-        'Tested diverse PC, Nintendo Switch, mobile (iOS/Android), and console builds of varying sizes and genres before moving to the embedded Scopely Monopoly GO! team under the same Snoopgame contract.',
-        'Simulated extreme packet loss and high latency to verify client-server reconciliation and isolate memory leaks with external stakeholders.',
-        'Executed Hardware Sanity and performance stress passes across PC, Nintendo Switch, iOS/Android, and Gen 4/5 Consoles.',
+        'Tested PC, Nintendo Switch, iOS/Android, and console builds across multiple studios before moving to Scopely Monopoly GO! under the same contract.',
+        'Simulated extreme packet loss and high latency to verify client-server reconciliation and isolate memory leaks on an Unreal extraction shooter.',
+        'Ran Hardware Sanity and stress passes across PC, Switch, iOS/Android, and Gen 4/5 Consoles.',
       ],
       titles: [
         'Unreal Extraction Shooter (AAA)',
@@ -585,12 +555,12 @@ export const PORTFOLIO_DATA = {
       location: 'Remote, Romania',
       title: 'QA Tester / Analyst',
       summary:
-        '3.5 years of official Gen 4 & Gen 5 console QA, Build Verification Testing (BVT), multiplayer concurrency, and TCR/TRC certification across AAA GaaS titles.',
+        '3.5 years of official Gen 4 & Gen 5 console QA, Build Verification Testing (BVT), concurrency, and TCR/TRC certification across AAA GaaS titles.',
       platforms: ['Consoles G4/G5', 'Performance', 'Windows'],
       highlights: [
-        'Executed daily BVT and exploratory testing on Battlefield 2042, isolating critical gameplay logic and rendering defects.',
-        'Managed cross-platform regression, Concurrency Testing, and official PlayStation/Xbox Gen 4 & Gen 5 TCR/TRC certification across FIFA 23, FC 24, EURO 24 DLC, and FC 25.',
-        'Streamlined Jira and TestRail workflows for tracking multiplayer network desyncs and telemetry anomalies.',
+        'Ran daily BVT and exploratory testing on Battlefield 2042, isolating gameplay logic and rendering bugs.',
+        'Handled cross-platform regression, Concurrency Testing, and PlayStation/Xbox Gen 4 & Gen 5 TCR/TRC certification on FIFA 23, FC 24, EURO 24 DLC, and FC 25.',
+        'Cleaned up Jira and TestRail tracking for multiplayer network desyncs and telemetry issues.',
       ],
       titles: ['Battlefield 2042', 'FIFA 23', 'FC 24', 'EURO 24 DLC', 'FC 25'],
     },
@@ -601,10 +571,10 @@ export const PORTFOLIO_DATA = {
       company: 'Pentalog',
       location: 'Brașov, Romania',
       title: 'Data Analysis Intern',
-      summary: 'Relational database integrity and automated Python/SQL internal reporting.',
+      summary: 'Relational database checks and Python/SQL internal reporting.',
       platforms: ['Windows', 'Linux'],
       highlights: [
-        'Queried relational datasets with SQL and built Python data-sorting scripts alongside Microsoft Access & Power BI reporting workflows.',
+        'Queried relational datasets with SQL and wrote Python data-sorting scripts alongside Microsoft Access & Power BI reports.',
       ],
     },
   ] as ExperienceItem[]),
@@ -614,18 +584,17 @@ export const ROLE_LENSES: RoleLens[] = [
   {
     id: 'game-qa',
     index: '01',
-    track: 'QUALITY & AUTOMATION',
+    track: 'QA & AUTOMATION ROLES',
     shortLabel: 'Game QA',
-    title: 'Senior Technical Game QA Engineer',
-    subtitle: 'AAA Consoles (Gen 4/5), Unreal Net-Degrade & Performance',
-    welcomePitch:
-      'Six years shipping AAA console and PC titles at Electronic Arts, Snoopgame, and Tencent—covering TCR/TRC certification, extreme network degradation, and memory leak isolation.',
+    title: 'Senior Game QA Engineer',
+    subtitle: 'AAA Consoles (PS/Xbox/Switch), Net-Degrade & Perf',
+    welcomePitch: 'I bring 4 years of Gen 4/5 console TCR/TRC, Unreal packet-loss triage, and AAA release QA.',
     proofPoints: ['4 yrs Gen 4 & 5 Consoles', 'Tencent · EA · Snoopgame', 'Net-Degrade & Memory Leaks'],
     artworkSrc: './art/role-game-qa.jpg',
     artworkFallbackSrc: './art/bg-plexus.jpg',
     videoSrc: './art/role-game-qa.mp4',
-    bio: 'Six years across AAA console, PC, and mobile productions—combining 4 years of official Gen 4 & Gen 5 TCR/TRC certification with Unreal Engine network-degradation testing, memory leak hunting, and Tencent milestone verification.',
-    defaultExpFilter: 'Consoles G4/G5',
+    bio: 'I tested Battlefield 2042, FIFA/FC titles, an Unreal extraction shooter, and 2 AAA Tencent titles across PC, Switch, mobile, and official PlayStation/Xbox devkits.',
+    defaultExpFilter: 'All',
     defaultExpandedJobId: 'tencent',
     projectOrder: ['quizazo-qa-suite', 'live-events-manager', 'homelab-cli-hub'],
     skillCategoryOrder: ['QA & Verification', 'Code & Automation', 'Systems & Infra', 'AI-First Workflow'],
@@ -633,26 +602,25 @@ export const ROLE_LENSES: RoleLens[] = [
     ndaOfferItems: [
       'Sanitized cross-platform test plans & TCR/TRC pre-submission checklists',
       'Client-server packet-loss & memory-leak reproduction walkthroughs',
-      'Tencent Letter of Recommendation & stakeholder references',
+      'Tencent Letter of Recommendation & manager references',
     ],
     cvSummaryFocus:
-      'Senior Technical Game QA Engineer specializing in AAA milestone readiness, official PlayStation/Xbox Gen 4 & Gen 5 TCR/TRC compliance, client-server network degradation, and performance stress testing.',
+      'I’m a Senior Game QA Engineer with 6 years across AAA PC/Console/Mobile titles, official PlayStation/Xbox TCR/TRC certification, network degradation, and memory-leak isolation.',
   },
   {
     id: 'sdet',
     index: '02',
-    track: 'QUALITY & AUTOMATION',
-    shortLabel: 'SDET & Automation',
-    title: 'Senior SDET & Web Automation Engineer',
-    subtitle: 'Playwright Suites, Python Compile Guards & AI/AR Web QA',
-    welcomePitch:
-      'Automated browser and network verification engineered end-to-end: 9 Playwright E2E/visual/soak suites gating production releases plus exploratory QA on AI-generated & AR web apps.',
+    track: 'QA & AUTOMATION ROLES',
+    shortLabel: 'SDET / Web QA',
+    title: 'Senior SDET & QA Automation Engineer',
+    subtitle: 'Playwright E2E, Python Data Checks & AI/AR Web',
+    welcomePitch: 'I write Playwright E2E/soak suites, Python exit-1 build checks, and exploratory tests for AI/AR web apps.',
     proofPoints: ['9 Playwright Suites', 'Python Build Guards (exit 1)', 'AI/AR Web App QA'],
     artworkSrc: './art/role-sdet.jpg',
     artworkFallbackSrc: './art/bg-shield.jpg',
     videoSrc: './art/verification-shield.mp4',
-    bio: 'Six years of QA engineering evolved into Playwright E2E/visual/soak automation, deterministic Python compile-time guards, and structured exploratory testing for AI-generated and Augmented Reality web applications.',
-    defaultExpFilter: 'Web & AI/AR',
+    bio: 'I built automated browser and data checks that block broken Quizazo releases before deploy, and led exploratory QA on Tencent’s AI-generated and AR web workflows.',
+    defaultExpFilter: 'All',
     defaultExpandedJobId: 'tencent',
     projectOrder: ['quizazo-qa-suite', 'live-events-manager', 'homelab-cli-hub'],
     skillCategoryOrder: ['QA & Verification', 'Code & Automation', 'AI-First Workflow', 'Systems & Infra'],
@@ -660,24 +628,23 @@ export const ROLE_LENSES: RoleLens[] = [
     ndaOfferItems: [
       'Live Playwright HTML trace & 8-player room soak walkthrough (Quizazo)',
       'Python compile-time schema & duplicate verification walkthrough',
-      'Exploratory bug-isolation patterns for AI/AR web workflows',
+      'Exploratory bug-isolation patterns for AI/AR web workflows & Tencent reference',
     ],
     cvSummaryFocus:
-      'Senior SDET & Web Automation Engineer building Playwright release gates, deterministic Python validation pipelines, and exploratory QA coverage for complex browser and AI/AR apps.',
+      'I’m a Senior SDET & QA Automation Engineer building Playwright UI/soak suites, strict Python data-verification pipelines, and exploratory coverage for AI/AR web apps.',
   },
   {
     id: 'game-dev',
     index: '03',
-    track: 'BUILD, GAMES & OPS',
-    shortLabel: 'Web Game Dev',
-    title: 'Web / HTML5 Game Developer & Prototyper',
-    subtitle: 'Zero-Dependency Browser Games, Room Sync & Offline PWAs',
-    welcomePitch:
-      'Shipped quizazo.app from zero to live in 2 weeks: 7+ game modes, shared TV board + 8 phone controllers, 8,000+ fact-checked trivia rows, and <250 KB gzip vanilla JS.',
+    track: 'ENGINEERING & LIVE-OPS ROLES',
+    shortLabel: 'HTML5 Game Dev',
+    title: 'HTML5 / Web Game Developer',
+    subtitle: 'Lightweight Browser Games, Room Sync & PWAs',
+    welcomePitch: 'I solo-built and shipped quizazo.app in 2 weeks: 7+ modes, 8-phone room sync, 241 KB gzip.',
     proofPoints: ['quizazo.app (Shipped 2 wks)', '<250 KB Gzip Vanilla JS', '8-Phone Room Sync'],
     artworkSrc: './art/role-game-dev.jpg',
     artworkFallbackSrc: './quizazo-og.png',
-    bio: 'Web game builder backed by 6 years inside AAA game production—designing and shipping deterministic, zero-backend HTML5 games with offline PWA caching, multi-device room play, and full Playwright soak coverage.',
+    bio: 'I pair 6 years of AAA game-loop QA instincts with fast, zero-backend HTML5 builds—shipping offline CacheStorage trivia shards and shared-TV multiplayer rooms.',
     defaultExpFilter: 'All',
     defaultExpandedJobId: 'snoopgame-cross',
     projectOrder: ['quizazo-qa-suite', 'homelab-cli-hub', 'live-events-manager'],
@@ -689,48 +656,46 @@ export const ROLE_LENSES: RoleLens[] = [
       'Playwright multiplayer soak harness review',
     ],
     cvSummaryFocus:
-      'Web / HTML5 Game Developer combining 6 years of AAA game-loop QA intuition with fast end-to-end browser game engineering (<250 KB gzip, offline PWA, multi-device rooms).',
+      'I’m an HTML5 / Web Game Developer shipping lightweight zero-backend browser games (<250 KB gzip, offline PWA, multi-device rooms) backed by 6 years in AAA production QA.',
   },
   {
     id: 'app-builder',
     index: '04',
-    track: 'BUILD, GAMES & OPS',
-    shortLabel: 'Web Apps & PoCs',
-    title: 'Web App Developer & Practical Prototyper',
-    subtitle: '~9 Web Apps, Proofs of Concept & NDA Tools',
-    welcomePitch:
-      'Built ~9 web applications and functional proofs of concept across public releases, internal tooling, and NDA engagements—including quizazo.app (~1.5k visitors, 410 RUM sessions across 8+ countries).',
-    proofPoints: ['~9 Web Apps & PoCs', 'Public + NDA Workflows', 'quizazo.app (~1.5k Visits)'],
+    track: 'ENGINEERING & LIVE-OPS ROLES',
+    shortLabel: 'Frontend / Web Dev',
+    title: 'Web App Developer & Prototyper',
+    subtitle: 'React/TS, Vanilla JS, Internal Tools & Prototypes',
+    welcomePitch: 'I’ve shipped ~9 web apps and internal prototypes, including quizazo.app (~1.5k visitors).',
+    proofPoints: ['~9 Web Apps & PoCs', 'Public + Internal Tools', 'quizazo.app (~1.5k Visits)'],
     artworkSrc: './art/role-app-builder.jpg',
     artworkFallbackSrc: './art/bg-nodes-flow.jpg',
-    bio: 'Web developer and builder across ~9 projects—spanning public browser products, internal QA tooling, and NDA-bound proofs of concept—pairing React/TypeScript and vanilla JS with Python pipelines and self-hosted Caddy + Cloudflare delivery.',
+    bio: 'I design and ship practical browser apps—from public products and internal QA dashboards to rapid prototypes—using React/TypeScript, vanilla JS, Python, and Cloudflare.',
     defaultExpFilter: 'All',
     defaultExpandedJobId: 'scopely-snoopgame',
     projectOrder: ['quizazo-qa-suite', 'live-events-manager', 'homelab-cli-hub'],
     skillCategoryOrder: ['Code & Automation', 'Systems & Infra', 'QA & Verification', 'AI-First Workflow'],
     defaultGateTab: 'guards',
     ndaOfferItems: [
-      'Sanitized walkthroughs of NDA web apps, client tools & PoC architectures',
-      'End-to-end 2-week quizazo.app shipping & Cloudflare telemetry breakdown',
+      'Sanitized walkthroughs of NDA web apps, internal tools & prototype architectures',
+      '2-week quizazo.app shipping & Cloudflare telemetry breakdown',
       'Sanitized Live Events Manager Python/JS dashboard & programmatic SEO review',
     ],
     cvSummaryFocus:
-      'Web App Developer & Prototyper with ~9 web apps and proofs of concept built across public launches (quizazo.app), internal QA telemetry tools, and NDA engagements.',
+      'I’m a Web App Developer & Prototyper with ~9 web apps and prototypes shipped across public launches (quizazo.app), internal QA dashboards, and NDA team projects.',
   },
   {
     id: 'devex-tools',
     index: '05',
-    track: 'BUILD, GAMES & OPS',
-    shortLabel: 'DevEx & Release',
-    title: 'Internal Tools & Release Engineer (DevEx)',
-    subtitle: 'QA Telemetry Dashboards, Compile Guards & Atomic Linux Deploys',
-    welcomePitch:
-      'Eliminated 4h/day of lead coordination and ~8h/day per team on Monopoly GO! with Python/JS telemetry, plus built atomic staging→prod Linux release switching (pp) with instant rollback.',
+    track: 'ENGINEERING & LIVE-OPS ROLES',
+    shortLabel: 'QA Tooling / DevEx',
+    title: 'QA Tooling & Release Engineer',
+    subtitle: 'Internal Dashboards, CI Checks & Linux Deploys',
+    welcomePitch: 'I built tooling that saved 4h/day per lead on Monopoly GO! and automated my own Linux staging rollbacks.',
     proofPoints: ['-4h/day Lead · -8h/day Team', 'Atomic pp Rollback', 'Ubuntu 26.04 + Caddy'],
     artworkSrc: './art/role-devex.jpg',
     artworkFallbackSrc: './art/card-python-validator.jpg',
-    bio: 'Developer Experience and Release Engineer focused on removing manual bottlenecks: Python/JS QA telemetry dashboards, compile-time build guards, and self-hosted Ubuntu 26.04 LTS + Caddy + Tailscale atomic release pipelines.',
-    defaultExpFilter: 'Performance',
+    bio: 'I remove manual bottlenecks for my team using Python/JS QA telemetry, strict compile checks, and clean Linux staging-to-production release scripts.',
+    defaultExpFilter: 'All',
     defaultExpandedJobId: 'scopely-snoopgame',
     projectOrder: ['live-events-manager', 'homelab-cli-hub', 'quizazo-qa-suite'],
     skillCategoryOrder: ['Systems & Infra', 'Code & Automation', 'QA & Verification', 'AI-First Workflow'],
@@ -741,33 +706,32 @@ export const ROLE_LENSES: RoleLens[] = [
       'Python compile-time verification guard walkthrough',
     ],
     cvSummaryFocus:
-      'Internal Tools & Release Engineer (DevEx) building Python/JS telemetry workflows, strict CI/compile release guards, and deterministic Linux deployment pipelines.',
+      'I’m a QA Tooling & Release Engineer building Python/JS QA dashboards, automated release checks, and atomic Linux deployment pipelines.',
   },
   {
     id: 'liveops-ops',
     index: '06',
-    track: 'BUILD, GAMES & OPS',
-    shortLabel: 'Live-Ops Specialist',
-    title: 'Technical Live-Ops & Game Ops Specialist',
-    subtitle: 'High-Cadence Event Orchestration, Risk Signals & SQL/BI',
-    welcomePitch:
-      'Managed release quality across 5+ live events/week (~50/month) for Monopoly GO! as the embedded team scaled 6 → 20+, pairing MIS SQL/Power BI foundations with predictive instability alerts.',
+    track: 'ENGINEERING & LIVE-OPS ROLES',
+    shortLabel: 'Live-Ops QA',
+    title: 'Live-Ops QA & Release Coordinator',
+    subtitle: 'Weekly Event QA, Risk Alerts & SQL/BI',
+    welcomePitch: 'I helped keep ~50 Monopoly GO! events/month on track as my embedded QA team scaled from 6 to 20+.',
     proofPoints: ['~50 Live Events / Month', '6 → 20+ Team Scale', 'MIS · SQL · Power BI'],
     artworkSrc: './art/role-perf.jpg',
     artworkFallbackSrc: './art/bg-radar-triage.jpg',
-    bio: 'Technical Live-Ops specialist grounded in B.Sc. Management Information Systems (SQL, Power BI, Access) and high-cadence mobile GaaS delivery—turning fragmented weekly event pushes into predictable, telemetry-backed pipelines.',
-    defaultExpFilter: 'iOS / Android',
+    bio: 'I combine a B.Sc. in Management Information Systems (SQL, Power BI, Access) with hands-on mobile live-ops delivery, replacing messy spreadsheets for my team with clear event tracking and regression alerts.',
+    defaultExpFilter: 'All',
     defaultExpandedJobId: 'scopely-snoopgame',
     projectOrder: ['live-events-manager', 'quizazo-qa-suite', 'homelab-cli-hub'],
     skillCategoryOrder: ['QA & Verification', 'Code & Automation', 'Systems & Infra', 'AI-First Workflow'],
     defaultGateTab: 'playwright',
     ndaOfferItems: [
       'Sanitized Live Events Manager workflow & historical clustering alert design',
-      'High-cadence weekly event checklist & evidence-tracking model',
-      'Scopely / Snoopgame team-scaling lessons & references',
+      'Weekly live-event checklist & evidence-tracking model',
+      'Scopely / Snoopgame team-scaling walkthrough & manager references',
     ],
     cvSummaryFocus:
-      'Technical Live-Ops & Game Ops Specialist with proven high-cadence mobile live-event execution (~50 events/mo), Python/JS workflow telemetry, and MIS SQL/BI analytical foundations.',
+      'I’m a Live-Ops QA & Release Coordinator with proven mobile live-event execution (~50 events/mo), Python/JS workflow dashboards, and SQL/BI foundations.',
   },
 ];
 
@@ -776,7 +740,10 @@ export function getRoleLens(id: string | null): RoleLens | null {
   return ROLE_LENSES.find((r) => r.id === id) ?? null;
 }
 
-export function buildAtsPlainTextCv(lens?: RoleLens | null): string {
+export function buildAtsPlainTextCv(
+  lens?: RoleLens | null,
+  targetName?: string | null,
+): string {
   const { identity, featuredProject, builtProjects, experience, skillEvidence } = PORTFOLIO_DATA;
   const roleLine = lens ? `${lens.title} (${lens.subtitle})` : identity.fullRoleTitle;
   const summaryBody = lens ? lens.cvSummaryFocus : identity.bio;
@@ -789,7 +756,7 @@ export function buildAtsPlainTextCv(lens?: RoleLens | null): string {
     : builtProjects;
 
   return [
-    `${identity.name.toUpperCase()} — ${roleLine}`,
+    `${identity.name.toUpperCase()} — ${roleLine}${targetName ? ` [Prepared for ${targetName}]` : ''}`,
     `${identity.location} | ${identity.email} | GitHub: ${identity.githubUrl} | Product: ${featuredProject.url}`,
     '',
     'SUMMARY',
@@ -802,20 +769,20 @@ export function buildAtsPlainTextCv(lens?: RoleLens | null): string {
       ...job.highlights.map((h) => `- ${h}`),
       '',
     ]),
-    'FEATURED INDEPENDENT PRODUCT & BUILT SYSTEMS',
+    'PROJECTS & INTERNAL TOOLING',
     `${featuredProject.name} (${featuredProject.url})`,
     `- ${featuredProject.description}`,
-    `- Metrics: Shipped in 2 weeks, <250 KB gzip, 8,000+ fact-checked questions, ~1.5k organic visitors, 410 tracked Cloudflare RUM sessions across 8+ countries (64.7k edge requests / 43 days).`,
+    `- Metrics: ${featuredProject.metricsSummary} across 8+ countries (64.7k edge requests / 43 days).`,
     ...orderedProjects.map(
       (proj) => `- ${proj.name} [${proj.status}]: ${proj.summary}${proj.metrics ? ` (${proj.metrics})` : ''}`,
     ),
     '',
-    'PROJECT-BACKED TECHNICAL SKILLS',
+    'CORE SKILLS & PROOF',
     ...skillEvidence.map(
       (s) => `- ${s.name} [${s.category} · ${s.classification}]: ${s.derivedFrom}`,
     ),
     ...(lens
-      ? ['', `AVAILABLE UPON REQUEST (${lens.shortLabel} TRACK)`, ...lens.ndaOfferItems.map((x) => `- ${x}`)]
+      ? ['', `INTERVIEW WALKTHROUGHS AVAILABLE (${lens.shortLabel})`, ...lens.ndaOfferItems.map((x) => `- ${x}`)]
       : []),
     '',
     'EDUCATION & LANGUAGES',

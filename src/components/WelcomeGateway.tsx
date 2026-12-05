@@ -1,10 +1,19 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, Check, FileText, Github, Mail, Terminal } from 'lucide-react';
+import { ArrowRight, Check, Copy, FileText, Github, Mail, Terminal } from 'lucide-react';
+import {
+  CONTRACT_MODE_LABELS,
+  ContractModeId,
+  EmployerTargetProfile,
+} from '../data/employerTargets';
 import { PORTFOLIO_DATA, ROLE_LENSES, RoleId, RoleLens } from '../data/portfolio';
 import { AmbientBackdrop } from './AmbientBackdrop';
+import { TargetHandshakeBanner } from './TargetHandshakeBanner';
 import { Tooltip } from './Tooltip';
 
 interface WelcomeGatewayProps {
+  activeTarget?: EmployerTargetProfile | null;
+  contractMode?: ContractModeId;
+  onClearTarget?: () => void;
   onEnterRole: (roleId: RoleId) => void;
   onOpenCv: () => void;
   qaInspectOpen: boolean;
@@ -14,6 +23,9 @@ interface WelcomeGatewayProps {
 const HOVER_EXPAND_DELAY_MS = 240;
 
 export function WelcomeGateway({
+  activeTarget = null,
+  contractMode = 'remote',
+  onClearTarget,
   onEnterRole,
   onOpenCv,
   qaInspectOpen,
@@ -113,9 +125,13 @@ export function WelcomeGateway({
           className="h-full w-full object-cover opacity-[0.22]"
         />
         <AmbientBackdrop
-          src={activePreview ? activePreview.artworkSrc : './art/landing-pillars.jpg'}
+          src={
+            activePreview
+              ? activePreview.artworkSrc
+              : (activeTarget?.backdropSrc ?? './art/landing-pillars.jpg')
+          }
           fallbackSrc="./art/landing-pillars.jpg"
-          videoSrc={activePreview?.videoSrc}
+          videoSrc={activePreview ? activePreview.videoSrc : activeTarget?.videoSrc}
           opacityClass={activePreview ? 'opacity-[0.26]' : 'opacity-[0.30]'}
           overlayClass="from-[#0A0C10]/70 via-[#0A0C10]/75 to-[#0A0C10]"
         />
@@ -126,7 +142,7 @@ export function WelcomeGateway({
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-5 py-4 sm:px-8">
           <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5">
             <span className="font-mono-quiet text-xs text-[#9BA6B8]">
-              Cluj-Napoca, RO · Remote / Hybrid
+              Cluj-Napoca, RO · EET (UTC+2) · English C2
             </span>
           </div>
 
@@ -141,75 +157,101 @@ export function WelcomeGateway({
               GitHub
             </a>
 
-            <Tooltip label={identity.email} detail="Click to copy email address" align="end">
+            <Tooltip
+              label="Portfolio QA Inspect"
+              detail="See the live DOM, viewport & Web Vitals checks I run on this site"
+              align="end"
+            >
               <button
                 type="button"
-                onClick={copyEmail}
-                className="btn-ghost"
+                onClick={onToggleQaInspect}
+                aria-pressed={qaInspectOpen}
+                className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 font-mono-quiet text-[11px] transition active:translate-y-[0.5px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E06C44] ${
+                  qaInspectOpen
+                    ? 'border-[#E06C44] bg-[#E06C44]/15 text-[#E6EAF2]'
+                    : 'border-[#1E2533] bg-[#11151D]/75 text-[#8D99AE] hover:border-[#2F3B52] hover:text-[#E6EAF2]'
+                }`}
               >
-                {copiedEmail ? (
-                  <Check className="h-3.5 w-3.5 text-[#34D399]" />
-                ) : (
-                  <Mail className="h-3.5 w-3.5" />
-                )}
-                {copiedEmail ? 'Copied' : 'Email'}
+                <Terminal className="h-3 w-3 text-[#E06C44]" />
+                My QA Checks
               </button>
             </Tooltip>
-
-            <button
-              type="button"
-              onClick={onOpenCv}
-              className="btn-secondary"
-            >
-              <FileText className="h-3.5 w-3.5 text-[#E06C44]" />
-              CV / PDF
-            </button>
-
-            <button
-              type="button"
-              onClick={onToggleQaInspect}
-              aria-pressed={qaInspectOpen}
-              className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 font-mono-quiet text-[11px] transition active:translate-y-[0.5px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E06C44] ${
-                qaInspectOpen
-                  ? 'border-[#E06C44] bg-[#E06C44]/15 text-[#E6EAF2]'
-                  : 'border-[#1E2533] bg-[#11151D]/75 text-[#8D99AE] hover:border-[#2F3B52] hover:text-[#E6EAF2]'
-              }`}
-            >
-              <Terminal className="h-3 w-3 text-[#E06C44]" />
-              QA Inspect
-            </button>
           </div>
         </div>
       </header>
 
-      {/* Personal, Human, Emotional Hero + Delayed-Hover Expanding Role Cards */}
+      {/* Personal, Human, Individual Candidate Hero + Delayed-Hover Expanding Role Cards */}
       <main className="relative z-10 mx-auto flex w-full max-w-5xl min-w-0 flex-1 flex-col justify-center px-5 py-10 sm:px-8 sm:py-14">
         <section className="max-w-2xl space-y-4">
-          <p className="hero-stagger-1 font-mono-quiet text-xs tracking-wider text-[#E06C44]">
-            Hi, I’m {identity.name} · 6 Years in Games, QA &amp; Building Things
+          <p
+            style={activeTarget ? { color: activeTarget.accentColor } : undefined}
+            className="hero-stagger-1 font-mono-quiet text-xs tracking-wider text-[#E06C44]"
+          >
+            {activeTarget
+              ? `Tailored for ${activeTarget.name} · ${CONTRACT_MODE_LABELS[contractMode]}`
+              : CONTRACT_MODE_LABELS[contractMode]}
           </p>
           <h1 className="hero-stagger-2 font-display text-4xl leading-[1.08] font-bold text-[#E6EAF2] sm:text-5xl">
             {identity.name}
             <span className="mt-2 block text-2xl font-medium text-[#9BA6B8] sm:text-3xl">
-              Breaking games and systems early. Building products from zero.
+              I find the hard bugs early—and build the tools my team needs.
             </span>
           </h1>
           <p className="hero-stagger-3 max-w-xl text-sm leading-relaxed text-[#9BA6B8] sm:text-base">
-            Six years testing AAA &amp; multi-platform games (PC, Switch, Consoles, Mobile) at
-            Electronic Arts, Snoopgame &amp; Tencent, automating Monopoly GO! live-ops tooling,
-            and building ~9 web apps and PoCs including{' '}
-            <span className="font-medium text-[#E6EAF2]">quizazo.app</span>.
+            I’ve spent 6 years testing AAA &amp; live-ops games (PC, Nintendo Switch, PS4/PS5, Xbox
+            &amp; Mobile) at Electronic Arts, Snoopgame &amp; Tencent. On Monopoly GO!, I built
+            Python/JS dashboards that saved my team ~8 hours a day—and solo-built{' '}
+            <span className="font-medium text-[#E6EAF2]">quizazo.app</span> with 9 Playwright
+            suites. Autonomous engineer with manager references &amp; a Tencent Letter of
+            Recommendation.
           </p>
+
+          {/* Fast Employer Actions */}
+          <div className="hero-stagger-3 flex flex-wrap items-center gap-2.5 pt-2">
+            <button type="button" onClick={onOpenCv} className="btn-primary">
+              <FileText className="h-3.5 w-3.5" />
+              Download / Print CV
+            </button>
+            <a href={`mailto:${identity.email}`} className="btn-secondary">
+              <Mail className="h-3.5 w-3.5 text-[#E06C44]" />
+              Email Me
+            </a>
+            <Tooltip label={identity.email} detail="Click to copy email address" align="start">
+              <button type="button" onClick={copyEmail} className="btn-secondary">
+                {copiedEmail ? (
+                  <Check className="h-3.5 w-3.5 text-[#34D399]" />
+                ) : (
+                  <Copy className="h-3.5 w-3.5 text-[#8D99AE]" />
+                )}
+                {copiedEmail ? 'Email Copied' : identity.email}
+              </button>
+            </Tooltip>
+          </div>
         </section>
 
+        {activeTarget && onClearTarget && (
+          <div className="mt-8">
+            <TargetHandshakeBanner
+              key={activeTarget.slug}
+              target={activeTarget}
+              contractMode={contractMode}
+              onEnterRecommendedRole={() => onEnterRole(activeTarget.recommendedRoleId)}
+              onClearTarget={onClearTarget}
+            />
+          </div>
+        )}
+
         {/* Visual Role Cards — Hover Pause (~240ms) Smoothly Opens a Mini Extended View */}
-        <section aria-label="Choose a focus area" className="hero-stagger-4 mt-10 sm:mt-12">
-          <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2">
-            <span className="font-mono-quiet text-[11px] uppercase tracking-widest text-[#8D99AE]">
-              Pick a perspective
-            </span>
-            <span className="font-mono-quiet text-[11px] text-[#8D99AE]">
-              Hover briefly to peek · Click to enter
+        <section
+          aria-label="Select the role you're hiring me for"
+          className="hero-stagger-4 mt-10 sm:mt-11"
+        >
+          <div className="mb-3.5 flex flex-wrap items-baseline justify-between gap-2">
+            <h2 className="font-mono-quiet text-xs font-semibold uppercase tracking-wider text-[#E6EAF2]">
+              Select the role you’re hiring me for
+            </h2>
+            <span className="text-xs text-[#8D99AE]">
+              Same 6-year career, filtered to your team’s priorities
             </span>
           </div>
 
@@ -217,6 +259,7 @@ export function WelcomeGateway({
             {ROLE_LENSES.map((role, idx) => {
               const isHighlighted = previewRoleId === role.id;
               const isExpanded = expandedCardId === role.id;
+              const isTargetMatch = activeTarget?.recommendedRoleId === role.id;
               return (
                 <button
                   key={role.id}
@@ -232,6 +275,11 @@ export function WelcomeGateway({
                   onKeyDown={(e) => handleCardKeyDown(e, idx)}
                   aria-current={isHighlighted ? 'true' : undefined}
                   aria-expanded={isExpanded}
+                  style={
+                    isTargetMatch && !isExpanded && activeTarget
+                      ? { borderColor: `${activeTarget.accentColor}73` }
+                      : undefined
+                  }
                   className={`group relative flex min-h-[124px] min-w-0 flex-col justify-between overflow-hidden rounded-xl border p-4 text-left transition-[border-color,background-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none active:translate-y-[0.5px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E06C44] ${
                     isExpanded
                       ? 'border-[#E06C44]/80 bg-[#11151D]/95 shadow-lg shadow-black/40'
@@ -254,9 +302,22 @@ export function WelcomeGateway({
                   />
 
                   <div className="relative z-10 flex items-center justify-between gap-2">
-                    <span className="font-mono-quiet text-[11px] font-semibold text-[#E06C44]">
-                      {role.index}
-                    </span>
+                    <div className="flex items-center gap-2">
+                      <span className="font-mono-quiet text-[11px] font-semibold text-[#E06C44]">
+                        {role.index}
+                      </span>
+                      {isTargetMatch && activeTarget && (
+                        <span
+                          style={{
+                            borderColor: `${activeTarget.accentColor}66`,
+                            color: activeTarget.accentColor,
+                          }}
+                          className="rounded border bg-[#0A0C10]/85 px-1.5 py-0.5 font-mono-quiet text-[9px] font-semibold uppercase tracking-wider"
+                        >
+                          Recommended
+                        </span>
+                      )}
+                    </div>
                     <ArrowRight
                       className={`h-4 w-4 transition-transform duration-300 ${
                         isExpanded || isHighlighted
@@ -267,10 +328,10 @@ export function WelcomeGateway({
                   </div>
 
                   <div className="relative z-10 mt-4 space-y-1">
-                    <h2 className="font-display text-base font-semibold text-[#E6EAF2]">
+                    <h3 className="font-display text-base font-semibold text-[#E6EAF2]">
                       {role.shortLabel}
-                    </h2>
-                    <p className="line-clamp-1 text-xs text-[#9BA6B8]">{role.subtitle}</p>
+                    </h3>
+                    <p className="text-xs text-[#9BA6B8] sm:line-clamp-1">{role.subtitle}</p>
                   </div>
 
                   {/* Slow Delayed Inline Extended View */}
@@ -280,25 +341,9 @@ export function WelcomeGateway({
                     }`}
                   >
                     <div className="overflow-hidden">
-                      <div className="space-y-2.5 border-t border-[#2F3B52]/70 pt-3">
-                        <p className="text-xs leading-relaxed text-[#E6EAF2]/90">
-                          {role.welcomePitch}
-                        </p>
-                        <div className="flex flex-wrap gap-1.5">
-                          {role.proofPoints.slice(0, 2).map((pt) => (
-                            <span
-                              key={pt}
-                              className="rounded border border-[#2F3B52]/80 bg-[#0A0C10]/85 px-1.5 py-0.5 font-mono-quiet text-[10px] text-[#9BA6B8]"
-                            >
-                              {pt}
-                            </span>
-                          ))}
-                        </div>
-                        <div className="flex items-center gap-1 font-mono-quiet text-[11px] font-medium text-[#E06C44]">
-                          <span>Open {role.shortLabel} view</span>
-                          <ArrowRight className="h-3 w-3" />
-                        </div>
-                      </div>
+                      <p className="border-t border-[#2F3B52]/70 pt-3 text-xs leading-relaxed text-[#E6EAF2]/90">
+                        {role.welcomePitch}
+                      </p>
                     </div>
                   </div>
                 </button>
@@ -307,7 +352,7 @@ export function WelcomeGateway({
           </div>
 
           <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-[#1E2533]/70 pt-4 font-mono-quiet text-[11px] text-[#8D99AE]">
-            <span>Every view shares the same verified history, schematics, and tailored CV.</span>
+            <span>Available now · Remote (EU/EET overlap) · Full-Time, Part-Time, or Project-Based</span>
             <span>{identity.languages}</span>
           </div>
         </section>

@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
-import { X } from 'lucide-react';
+import { Link2, X } from 'lucide-react';
 
 interface QaInspectBarProps {
   enabled: boolean;
   onClose: () => void;
+  onOpenTargetBuilder?: () => void;
 }
 
 function getBreakpoint(width: number): string {
@@ -15,7 +16,7 @@ function getBreakpoint(width: number): string {
   return 'xs';
 }
 
-export function QaInspectBar({ enabled, onClose }: QaInspectBarProps) {
+export function QaInspectBar({ enabled, onClose, onOpenTargetBuilder }: QaInspectBarProps) {
   const [viewport, setViewport] = useState({ w: 0, h: 0 });
   const [domNodes, setDomNodes] = useState(0);
   const [lcpMs, setLcpMs] = useState<string>('n/a');
@@ -145,14 +146,26 @@ export function QaInspectBar({ enabled, onClose }: QaInspectBarProps) {
           </strong>
         </span>
       </div>
-      <button
-        type="button"
-        onClick={onClose}
-        aria-label="Close QA Inspect bar"
-        className="rounded border border-[#1E2533] p-1 text-[#8D99AE] transition hover:border-[#2F3B52] hover:text-[#E6EAF2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E06C44]"
-      >
-        <X className="h-3.5 w-3.5" />
-      </button>
+      <div className="flex items-center gap-2">
+        {onOpenTargetBuilder && (
+          <button
+            type="button"
+            onClick={onOpenTargetBuilder}
+            className="inline-flex items-center gap-1 rounded border border-[#2F3B52] bg-[#11151D] px-2 py-1 text-[11px] text-[#E6EAF2] transition hover:border-[#E06C44] hover:text-[#E06C44]"
+          >
+            <Link2 className="h-3 w-3 text-[#E06C44]" />
+            Target Links
+          </button>
+        )}
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close QA Inspect bar"
+          className="rounded border border-[#1E2533] p-1 text-[#8D99AE] transition hover:border-[#2F3B52] hover:text-[#E6EAF2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E06C44]"
+        >
+          <X className="h-3.5 w-3.5" />
+        </button>
+      </div>
     </aside>
   );
 }

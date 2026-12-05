@@ -2,7 +2,7 @@ import { useId, useState } from 'react';
 import { CheckCircle2, ShieldAlert, Terminal } from 'lucide-react';
 import { RELEASE_GATE_DATA } from '../data/releaseGate';
 
-export type GateTab = 'playwright' | 'guards';
+type GateTab = 'playwright' | 'guards';
 
 export function QaReleaseGate({ defaultTab = 'playwright' }: { defaultTab?: GateTab }) {
   const [activeTab, setActiveTab] = useState<GateTab>(defaultTab);

@@ -1,4 +1,4 @@
-export interface GateSuite {
+interface GateSuite {
   file: string;
   scope: string;
   viewports: string;
@@ -6,7 +6,7 @@ export interface GateSuite {
   status: 'PASS';
 }
 
-export interface BuildGuardSample {
+interface BuildGuardSample {
   id: 'fail' | 'pass';
   label: string;
   command: string;

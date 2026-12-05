@@ -1,6 +1,6 @@
-import { CheckCircle2, GitBranch, Layers, Server, Terminal } from 'lucide-react';
+import { CheckCircle2, GitBranch, Layers, Server } from 'lucide-react';
 
-export type SchematicVariant = 'quizazo-arch' | 'quizazo-qa' | 'liveops-flow' | 'homelab-topo';
+type SchematicVariant = 'quizazo-arch' | 'quizazo-qa' | 'liveops-flow' | 'homelab-topo';
 
 export type VisualKind =
   | { type: 'image'; src: string; alt: string }
@@ -10,39 +10,11 @@ export type VisualKind =
       title: string;
     };
 
-const THUMB_META: Record<
-  SchematicVariant,
-  { badge: string; headline: string; subline: string }
-> = {
-  'quizazo-arch': {
-    badge: 'SYSTEM ARCH',
-    headline: 'Python Pipeline -> Offline PWA',
-    subline: '<250 KB gzip · Caddy + Tailscale',
-  },
-  'quizazo-qa': {
-    badge: 'PLAYWRIGHT QA',
-    headline: '9 Automated E2E & Soak Suites',
-    subline: '375×812 · 1440×900 · Offline PWA',
-  },
-  'liveops-flow': {
-    badge: 'INTERNAL PROD',
-    headline: 'Live Events Manager Telemetry',
-    subline: '4h/day lead · ~8h/day team saved',
-  },
-  'homelab-topo': {
-    badge: 'UBUNTU 26.04',
-    headline: 'Caddy + Atomic Deploy (:8080)',
-    subline: 'Staging (:8081) -> Instant Rollback',
-  },
-};
-
 export function ProjectVisual({
   visual,
-  mode = 'full',
   className = '',
 }: {
   visual: VisualKind;
-  mode?: 'thumb' | 'full';
   className?: string;
 }) {
   if (visual.type === 'image') {
@@ -52,28 +24,6 @@ export function ProjectVisual({
         alt={visual.alt}
         className={`aspect-video w-full object-cover ${className}`}
       />
-    );
-  }
-
-  if (mode === 'thumb') {
-    const meta = THUMB_META[visual.variant];
-    return (
-      <div
-        className={`flex aspect-video w-full flex-col justify-between bg-[#0D1017] p-3 text-left ${className}`}
-      >
-        <div className="flex items-center justify-between gap-1.5">
-          <span className="font-mono-quiet text-[10px] font-semibold tracking-wider text-[#E06C44]">
-            {meta.badge}
-          </span>
-          <Terminal className="h-3 w-3 shrink-0 text-[#8D99AE]" />
-        </div>
-        <div className="space-y-0.5">
-          <div className="line-clamp-1 text-xs font-medium text-[#E6EAF2]">{meta.headline}</div>
-          <div className="line-clamp-1 font-mono-quiet text-[10px] text-[#8D99AE]">
-            {meta.subline}
-          </div>
-        </div>
-      </div>
     );
   }
 

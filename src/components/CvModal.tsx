@@ -7,9 +7,10 @@ interface CvModalProps {
   open: boolean;
   onClose: () => void;
   activeLens?: RoleLens | null;
+  targetName?: string | null;
 }
 
-export function CvModal({ open, onClose, activeLens = null }: CvModalProps) {
+export function CvModal({ open, onClose, activeLens = null, targetName = null }: CvModalProps) {
   const [copiedAts, setCopiedAts] = useState(false);
   const [announcement, setAnnouncement] = useState('');
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -44,7 +45,7 @@ export function CvModal({ open, onClose, activeLens = null }: CvModalProps) {
   const copyAts = async () => {
     if (!navigator.clipboard?.writeText) return;
     try {
-      await navigator.clipboard.writeText(buildAtsPlainTextCv(activeLens));
+      await navigator.clipboard.writeText(buildAtsPlainTextCv(activeLens, targetName));
       setCopiedAts(true);
       setAnnouncement('ATS plain-text CV copied to clipboard');
       if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
@@ -55,12 +56,15 @@ export function CvModal({ open, onClose, activeLens = null }: CvModalProps) {
   };
 
   const downloadTxt = () => {
-    const text = buildAtsPlainTextCv(activeLens);
+    const text = buildAtsPlainTextCv(activeLens, targetName);
     const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `razvan-butoiu-cv-${activeLens?.id ?? 'general'}.txt`;
+    const safeTarget = targetName
+      ? `-${targetName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`
+      : '';
+    link.download = `razvan-butoiu-cv-${activeLens?.id ?? 'general'}${safeTarget}.txt`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -87,11 +91,23 @@ export function CvModal({ open, onClose, activeLens = null }: CvModalProps) {
           {announcement}
         </div>
 
-        <div className="no-print sticky top-0 z-10 flex flex-wrap items-center justify-between gap-2 border-b border-neutral-200 bg-neutral-50 px-6 py-3">
-          <span className="font-mono-quiet text-xs text-neutral-600">
-            ATS &amp; Print-Ready CV {activeLens ? `// ${activeLens.shortLabel} Lens` : ''}
-          </span>
+        <div className="no-print sticky top-0 z-10 flex flex-wrap items-center justify-end gap-2 border-b border-neutral-200 bg-neutral-50 px-6 py-3">
           <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => window.print()}
+              className="inline-flex items-center gap-1.5 rounded-md bg-neutral-900 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-neutral-700"
+            >
+              <Printer className="h-3.5 w-3.5" />
+              Print / Save PDF
+            </button>
+            <a
+              href={`mailto:${identity.email}`}
+              className="inline-flex items-center gap-1.5 rounded-md border border-neutral-300 bg-white px-3 py-1.5 text-xs font-medium text-neutral-800 transition hover:bg-neutral-100"
+            >
+              <Mail className="h-3.5 w-3.5" />
+              Email Razvan
+            </a>
             <button
               type="button"
               onClick={copyAts}
@@ -114,14 +130,6 @@ export function CvModal({ open, onClose, activeLens = null }: CvModalProps) {
             </button>
             <button
               type="button"
-              onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 rounded-md bg-neutral-900 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-neutral-700"
-            >
-              <Printer className="h-3.5 w-3.5" />
-              Print / Save PDF
-            </button>
-            <button
-              type="button"
               onClick={onClose}
               aria-label="Close CV view"
               className="rounded-md border border-neutral-300 bg-white p-1.5 text-neutral-700 hover:bg-neutral-100"
@@ -138,21 +146,27 @@ export function CvModal({ open, onClose, activeLens = null }: CvModalProps) {
                 <h1 className="text-2xl font-semibold tracking-tight text-neutral-950">
                   {identity.name}
                 </h1>
-                <p className="mt-0.5 text-sm font-medium text-neutral-700">{displayedTitle}</p>
+                <p className="mt-0.5 text-sm font-medium text-neutral-700">
+                  {displayedTitle}
+                  {targetName ? ` · Prepared for ${targetName}` : ''}
+                </p>
               </div>
               <div className="space-y-1 text-left text-xs text-neutral-600 sm:text-right">
                 <div className="flex items-center gap-1.5 sm:justify-end">
-                  <MapPin className="h-3.5 w-3.5" />
-                  {identity.location}
+                  <MapPin className="h-3.5 w-3.5 shrink-0" />
+                  <span>{identity.location}</span>
+                </div>
+                <div className="text-[11px] font-medium text-neutral-700">
+                  {identity.languages}
                 </div>
                 <div className="flex items-center gap-1.5 sm:justify-end">
-                  <Mail className="h-3.5 w-3.5" />
+                  <Mail className="h-3.5 w-3.5 shrink-0" />
                   <a href={`mailto:${identity.email}`} className="underline">
                     {identity.email}
                   </a>
                 </div>
                 <div className="flex items-center gap-1.5 sm:justify-end">
-                  <ExternalLink className="h-3.5 w-3.5" />
+                  <ExternalLink className="h-3.5 w-3.5 shrink-0" />
                   <a href={identity.githubUrl} target="_blank" rel="noreferrer" className="underline">
                     github.com/{identity.handle}
                   </a>
@@ -188,7 +202,7 @@ export function CvModal({ open, onClose, activeLens = null }: CvModalProps) {
 
           <section className="print-avoid-break space-y-3 border-t border-neutral-200 pt-5">
             <h2 className="font-mono-quiet text-xs font-medium uppercase tracking-wider text-neutral-500">
-              Shipped Product &amp; QA Tooling
+              Shipped Products &amp; Team Tooling
             </h2>
             <div className="space-y-1">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -196,7 +210,7 @@ export function CvModal({ open, onClose, activeLens = null }: CvModalProps) {
                   {featuredProject.name} ({featuredProject.domain})
                 </h3>
                 <span className="font-mono-quiet text-xs text-neutral-500">
-                  2 weeks to ship · &lt;250 KB gzip · 8,000+ questions · ~1.5k visitors / 410 RUM
+                  {featuredProject.metricsSummary}
                 </span>
               </div>
               <p className="text-xs leading-relaxed text-neutral-700">
@@ -214,7 +228,7 @@ export function CvModal({ open, onClose, activeLens = null }: CvModalProps) {
 
           <section className="print-avoid-break space-y-2.5 border-t border-neutral-200 pt-5">
             <h2 className="font-mono-quiet text-xs font-medium uppercase tracking-wider text-neutral-500">
-              Project-Backed Skills
+              Core Skills &amp; Where I Used Them
             </h2>
             <ul className="grid gap-1.5 text-xs text-neutral-700 sm:grid-cols-2">
               {skillEvidence.map((sk) => (

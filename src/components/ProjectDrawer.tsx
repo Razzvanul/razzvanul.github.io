@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Lock, Maximize2, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, FileText, Mail, Maximize2, X } from 'lucide-react';
 import type { ProjectDeepDive } from '../data/portfolio';
 import { useDialogA11y } from '../hooks/useDialogA11y';
 import { ProjectVisual } from './ProjectVisual';
@@ -9,9 +9,6 @@ export interface DrawerProjectPayload {
   title: string;
   subtitle: string;
   url?: string;
-  repoUrl?: string;
-  reportUrl?: string;
-  availabilityNote?: string;
   stack: string[];
   deepDive: ProjectDeepDive;
 }
@@ -21,6 +18,9 @@ interface ProjectDrawerProps {
   onClose: () => void;
   onNext?: () => void;
   onPrev?: () => void;
+  positionLabel?: string;
+  email?: string;
+  onOpenCv?: () => void;
 }
 
 type DeepDiveTab = 'arch' | 'qa' | 'impact';
@@ -30,11 +30,15 @@ function DrawerBody({
   onOpenLightbox,
   slideIdx,
   onSelectSlide,
+  email,
+  onOpenCv,
 }: {
   project: DrawerProjectPayload;
   onOpenLightbox: () => void;
   slideIdx: number;
   onSelectSlide: (idx: number) => void;
+  email?: string;
+  onOpenCv?: () => void;
 }) {
   const [activeTab, setActiveTab] = useState<DeepDiveTab>('arch');
   const tabBaseId = useId();
@@ -50,11 +54,28 @@ function DrawerBody({
 
   return (
     <div className="space-y-6 p-5 sm:p-6">
+      {/* Project Subtitle & Stack */}
+      <div className="space-y-2.5 border-b border-[#1E2533]/80 pb-4">
+        <p className="text-xs leading-relaxed text-[#9BA6B8]">{project.subtitle}</p>
+        {project.stack.length > 0 && (
+          <div className="flex flex-wrap gap-1.5">
+            {project.stack.map((tech) => (
+              <span
+                key={tech}
+                className="rounded border border-[#1E2533] bg-[#0A0C10]/80 px-2 py-0.5 font-mono-quiet text-[10px] text-[#9BA6B8]"
+              >
+                {tech}
+              </span>
+            ))}
+          </div>
+        )}
+      </div>
+
       {/* Visual Gallery */}
       {activeSlide && (
         <div className="space-y-3">
           <div className="relative overflow-hidden rounded-xl border border-[#1E2533] bg-[#0A0C10]">
-            <ProjectVisual visual={activeSlide.visual} mode="full" />
+            <ProjectVisual visual={activeSlide.visual} />
             <button
               type="button"
               onClick={onOpenLightbox}
@@ -91,11 +112,11 @@ function DrawerBody({
       )}
 
       {/* Problem Context */}
-      <div className="border-l-2 border-[#E06C44] pl-4">
-        <div className="font-mono-quiet text-[11px] uppercase tracking-wider text-[#E06C44]">
-          Context &amp; Problem Statement
+      <div className="space-y-1.5 border-l-2 border-[#E06C44] pl-4">
+        <div className="font-mono-quiet text-[10px] font-semibold uppercase tracking-wider text-[#E06C44]">
+          The Problem
         </div>
-        <p className="mt-1 text-sm leading-relaxed text-[#E6EAF2]">
+        <p className="text-sm leading-relaxed text-[#E6EAF2]">
           {project.deepDive.problemStatement}
         </p>
       </div>
@@ -143,34 +164,15 @@ function DrawerBody({
         </div>
       </div>
 
-      {project.availabilityNote && (
-        <div className="rounded-lg border border-[#1E2533] bg-[#0A0C10] px-3.5 py-3 text-xs text-[#9BA6B8]">
-          <div className="mb-1 inline-flex items-center gap-1.5 font-mono-quiet text-[10px] font-semibold uppercase tracking-wider text-[#E06C44]">
-            <Lock className="h-3 w-3" />
-            NDA-Scoped / Private Artifact
-          </div>
-          <div>{project.availabilityNote}</div>
-        </div>
-      )}
-
-      {/* Footer Meta */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#1E2533] pt-4">
-        <span className="font-mono-quiet text-xs text-[#8D99AE]">
-          {project.stack.join(' · ')}
-        </span>
-        <div className="flex flex-wrap items-center gap-2">
-          {project.repoUrl && (
-            <a
-              href={project.repoUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1 rounded-lg border border-[#1E2533] px-3 py-1.5 text-xs font-medium text-[#E6EAF2] transition hover:border-[#2F3B52]"
-            >
-              Repository
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </a>
-          )}
-          {project.url && (
+      <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-[#1E2533] pt-4">
+        {project.url ? (
+          <>
+            {onOpenCv && (
+              <button type="button" onClick={onOpenCv} className="btn-secondary">
+                <FileText className="h-3.5 w-3.5 text-[#E06C44]" />
+                Open CV / PDF
+              </button>
+            )}
             <a
               href={project.url}
               target="_blank"
@@ -180,14 +182,45 @@ function DrawerBody({
               Open Live
               <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
-          )}
-        </div>
+          </>
+        ) : (
+          <>
+            <span className="text-xs text-[#8D99AE]">
+              Private / NDA work — happy to walk through this in an interview.
+            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              {onOpenCv && (
+                <button type="button" onClick={onOpenCv} className="btn-secondary">
+                  <FileText className="h-3.5 w-3.5 text-[#E06C44]" />
+                  Open CV / PDF
+                </button>
+              )}
+              {email && (
+                <a
+                  href={`mailto:${email}?subject=${encodeURIComponent(`Walkthrough Request — ${project.title}`)}`}
+                  className="btn-primary"
+                >
+                  <Mail className="h-3.5 w-3.5" />
+                  Ask Razvan for a Walkthrough
+                </a>
+              )}
+            </div>
+          </>
+        )}
       </div>
     </div>
   );
 }
 
-export function ProjectDrawer({ project, onClose, onNext, onPrev }: ProjectDrawerProps) {
+export function ProjectDrawer({
+  project,
+  onClose,
+  onNext,
+  onPrev,
+  positionLabel,
+  email,
+  onOpenCv,
+}: ProjectDrawerProps) {
   const [slideState, setSlideState] = useState<{ projectId: string; idx: number }>({
     projectId: '',
     idx: 0,
@@ -242,14 +275,14 @@ export function ProjectDrawer({ project, onClose, onNext, onPrev }: ProjectDrawe
       >
         {/* Sticky Drawer Header */}
         <div className="sticky top-0 z-20 flex items-center justify-between gap-3 border-b border-[#1E2533] bg-[#11151D]/95 px-5 py-4 backdrop-blur-sm sm:px-6">
-          <div className="min-w-0">
-            <div className="font-mono-quiet text-[11px] uppercase tracking-wider text-[#E06C44]">
-              Technical Deep Dive
-            </div>
-            <h2 className="truncate text-lg font-semibold text-[#E6EAF2]">{project.title}</h2>
-          </div>
+          <h2 className="min-w-0 truncate text-lg font-semibold text-[#E6EAF2]">{project.title}</h2>
 
           <div className="flex items-center gap-1.5">
+            {positionLabel && (
+              <span className="mr-1 font-mono-quiet text-[11px] text-[#8D99AE]">
+                {positionLabel}
+              </span>
+            )}
             {onPrev && (
               <button
                 type="button"
@@ -287,6 +320,8 @@ export function ProjectDrawer({ project, onClose, onNext, onPrev }: ProjectDrawe
           slideIdx={slideIdx}
           onSelectSlide={(idx) => setSlideState({ projectId: project.id, idx })}
           onOpenLightbox={() => setLightboxProjectId(project.id)}
+          email={email}
+          onOpenCv={onOpenCv}
         />
       </aside>
 
@@ -310,11 +345,11 @@ export function ProjectDrawer({ project, onClose, onNext, onPrev }: ProjectDrawe
                 onClick={() => setLightboxProjectId(null)}
                 className="rounded border border-[#2F3B52] bg-[#11151D] px-2.5 py-1 text-[#E6EAF2] hover:border-[#E06C44] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E06C44]"
               >
-                Close (Esc)
+                Close
               </button>
             </div>
             <div className="overflow-hidden rounded-xl border border-[#2F3B52]">
-              <ProjectVisual visual={activeSlide.visual} mode="full" />
+              <ProjectVisual visual={activeSlide.visual} />
             </div>
           </div>
         </div>

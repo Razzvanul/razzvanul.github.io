@@ -18,7 +18,12 @@ import { AmbientBackdrop } from '../components/AmbientBackdrop';
 import { NdaDossierBlock } from '../components/NdaDossierBlock';
 import { DrawerProjectPayload, ProjectDrawer } from '../components/ProjectDrawer';
 import { QaReleaseGate } from '../components/QaReleaseGate';
+import { TargetHandshakeBanner } from '../components/TargetHandshakeBanner';
 import { Tooltip } from '../components/Tooltip';
+import {
+  ContractModeId,
+  EmployerTargetProfile,
+} from '../data/employerTargets';
 import {
   PORTFOLIO_DATA,
   PlatformTag,
@@ -35,11 +40,11 @@ type SectionId = 'about' | 'gate' | 'experience' | 'projects' | 'skills';
 type SkillCategory = SkillEvidence['category'];
 
 const NAV_ZONES: { id: SectionId; label: string; shortLabel: string }[] = [
-  { id: 'about', label: 'Focus & Platforms', shortLabel: 'Focus' },
-  { id: 'gate', label: 'Release Gate', shortLabel: 'Gate' },
+  { id: 'about', label: 'Availability & Platforms', shortLabel: 'Platforms' },
+  { id: 'gate', label: 'How I Verify Releases', shortLabel: 'QA Process' },
   { id: 'experience', label: 'Work Experience', shortLabel: 'Experience' },
-  { id: 'projects', label: 'Projects & Tooling', shortLabel: 'Projects' },
-  { id: 'skills', label: 'Skills & Stack', shortLabel: 'Skills' },
+  { id: 'projects', label: 'Tools & Products I Built', shortLabel: 'Projects' },
+  { id: 'skills', label: 'Skills & Proof', shortLabel: 'Skills' },
 ];
 
 const JOB_ARTWORK: Record<string, string> = {
@@ -65,6 +70,9 @@ const SKILL_CATEGORY_ARTWORK: Record<SkillCategory, string> = {
 
 interface TwoColumnTrackProps {
   activeLens: RoleLens;
+  activeTarget?: EmployerTargetProfile | null;
+  contractMode?: ContractModeId;
+  onClearTarget?: () => void;
   onBackToRoles: () => void;
   onSelectRole: (roleId: RoleId) => void;
   drawerProjectId: string | null;
@@ -76,6 +84,9 @@ interface TwoColumnTrackProps {
 
 export function TwoColumnTrack({
   activeLens,
+  activeTarget = null,
+  contractMode = 'remote',
+  onClearTarget,
   onBackToRoles,
   onSelectRole,
   drawerProjectId,
@@ -96,10 +107,14 @@ export function TwoColumnTrack({
   const [activeSection, setActiveSection] = useState<SectionId>('about');
   const [scrollProgress, setScrollProgress] = useState(0);
   const [gateOpen, setGateOpen] = useState(false);
-  const [expFilter, setExpFilter] = useState<'All' | PlatformTag>(activeLens.defaultExpFilter);
+  const [expFilter, setExpFilter] = useState<'All' | PlatformTag>(
+    () => activeTarget?.defaultExpFilter ?? activeLens.defaultExpFilter,
+  );
   const [projectFilter, setProjectFilter] = useState<ProjectCategory>('All');
   const [expandedProjectId, setExpandedProjectId] = useState<string | null>(null);
-  const [expandedJobId, setExpandedJobId] = useState<string | null>(activeLens.defaultExpandedJobId);
+  const [expandedJobId, setExpandedJobId] = useState<string | null>(
+    () => activeTarget?.defaultExpandedJobId ?? activeLens.defaultExpandedJobId,
+  );
   const [skillFilter, setSkillFilter] = useState<'All' | SkillCategory>('All');
   const [openSkillCategories, setOpenSkillCategories] = useState<SkillCategory[]>([
     activeLens.skillCategoryOrder[0] ?? 'QA & Verification',
@@ -115,14 +130,14 @@ export function TwoColumnTrack({
   const emailTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
-    setExpFilter(activeLens.defaultExpFilter);
-    setExpandedJobId(activeLens.defaultExpandedJobId);
+    setExpFilter(activeTarget?.defaultExpFilter ?? activeLens.defaultExpFilter);
+    setExpandedJobId(activeTarget?.defaultExpandedJobId ?? activeLens.defaultExpandedJobId);
     setExpandedProjectId(null);
     setGateOpen(false);
     setProjectFilter('All');
     setSkillFilter('All');
     setOpenSkillCategories([activeLens.skillCategoryOrder[0] ?? 'QA & Verification']);
-  }, [activeLens]);
+  }, [activeLens, activeTarget]);
 
   const orderedBuiltProjects = useMemo(() => {
     return [...builtProjects].sort((a, b) => {
@@ -147,9 +162,6 @@ export function TwoColumnTrack({
         title: p.name,
         subtitle: `${p.status} · ${p.kind}`,
         url: p.url,
-        repoUrl: p.repoUrl,
-        reportUrl: p.reportUrl,
-        availabilityNote: p.availabilityNote,
         stack: p.stack,
         deepDive: p.deepDive,
       })),
@@ -367,21 +379,25 @@ export function TwoColumnTrack({
             All Roles
           </button>
           <div className="flex items-center gap-2">
-            <label className="inline-flex items-center gap-1.5 font-mono-quiet text-[11px] text-[#8D99AE]">
-              <span>Lens:</span>
-              <select
-                aria-label="Switch active role lens"
-                value={activeLens.id}
-                onChange={(e) => onSelectRole(e.target.value as RoleId)}
-                className="rounded border border-[#1E2533] bg-[#11151D] px-2 py-1 text-[11px] text-[#E6EAF2] focus:border-[#E06C44] focus:outline-none"
-              >
-                {ROLE_LENSES.map((r) => (
-                  <option key={r.id} value={r.id}>
-                    {r.index} · {r.shortLabel}
-                  </option>
-                ))}
-              </select>
-            </label>
+            <select
+              aria-label="Switch active role lens"
+              value={activeLens.id}
+              onChange={(e) => onSelectRole(e.target.value as RoleId)}
+              className="rounded border border-[#1E2533] bg-[#11151D] px-2 py-1 font-mono-quiet text-[11px] text-[#E6EAF2] focus:border-[#E06C44] focus:outline-none"
+            >
+              {ROLE_LENSES.map((r) => (
+                <option key={r.id} value={r.id}>
+                  {r.index} · {r.shortLabel}
+                </option>
+              ))}
+            </select>
+            <a
+              href={`mailto:${identity.email}`}
+              aria-label="Email Razvan"
+              className="inline-flex items-center justify-center rounded border border-[#1E2533] bg-[#11151D] p-1.5 text-[#E6EAF2] hover:border-[#E06C44]"
+            >
+              <Mail className="h-3.5 w-3.5 text-[#E06C44]" />
+            </a>
             <button
               type="button"
               onClick={onOpenCv}
@@ -424,47 +440,32 @@ export function TwoColumnTrack({
                 <ArrowLeft className="h-3.5 w-3.5" />
                 All Roles
               </button>
-              <label className="inline-flex items-center gap-1.5 font-mono-quiet text-[11px] text-[#8D99AE]">
-                <span>Lens:</span>
-                <select
-                  aria-label="Switch active role lens"
-                  value={activeLens.id}
-                  onChange={(e) => onSelectRole(e.target.value as RoleId)}
-                  className="rounded border border-[#1E2533] bg-[#11151D] px-2 py-1 text-[11px] text-[#E6EAF2] transition hover:border-[#2F3B52] focus:border-[#E06C44] focus:outline-none"
-                >
-                  {ROLE_LENSES.map((r) => (
-                    <option key={r.id} value={r.id}>
-                      {r.index} · {r.shortLabel}
-                    </option>
-                  ))}
-                </select>
-              </label>
+              <select
+                aria-label="Switch active role lens"
+                value={activeLens.id}
+                onChange={(e) => onSelectRole(e.target.value as RoleId)}
+                className="rounded border border-[#1E2533] bg-[#11151D] px-2 py-1 font-mono-quiet text-[11px] text-[#E6EAF2] transition hover:border-[#2F3B52] focus:border-[#E06C44] focus:outline-none"
+              >
+                {ROLE_LENSES.map((r) => (
+                  <option key={r.id} value={r.id}>
+                    {r.index} · {r.shortLabel}
+                  </option>
+                ))}
+              </select>
             </div>
 
             <div className="space-y-2.5">
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-mono-quiet text-xs text-[#E06C44]">
-                  {activeLens.index} // {activeLens.shortLabel}
-                </span>
-                <button
-                  type="button"
-                  onClick={onToggleQaInspect}
-                  aria-pressed={qaInspectOpen}
-                  className={`inline-flex items-center gap-1.5 rounded border px-2 py-0.5 font-mono-quiet text-[11px] transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E06C44] ${
-                    qaInspectOpen
-                      ? 'border-[#E06C44] bg-[#E06C44]/15 text-[#E6EAF2]'
-                      : 'border-[#1E2533] bg-[#11151D] text-[#8D99AE] hover:border-[#2F3B52] hover:text-[#E6EAF2]'
-                  }`}
-                >
-                  <Terminal className="h-3 w-3 text-[#E06C44]" />
-                  QA Inspect
-                </button>
-              </div>
               <h1 className="font-display text-3xl font-bold text-[#E6EAF2] sm:text-4xl">
                 {identity.name}
               </h1>
               <p className="text-base font-medium text-[#E6EAF2]">{activeLens.title}</p>
               <p className="max-w-sm text-sm leading-relaxed text-[#9BA6B8]">{activeLens.bio}</p>
+              <div className="space-y-0.5 pt-1 font-mono-quiet text-[11px] text-[#8D99AE]">
+                <p className="font-medium text-[#E06C44]">
+                  Remote · Full-Time · Part-Time · Project-Based
+                </p>
+                <p>Cluj-Napoca (EET / UTC+2) · English C2 · Ready for solo &amp; embedded teams</p>
+              </div>
             </div>
 
             {/* Clean ScrollSpy Anchors */}
@@ -496,63 +497,84 @@ export function TwoColumnTrack({
             </nav>
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3.5 text-xs text-[#9BA6B8] lg:mt-6">
-            <a
-              href={identity.githubUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 transition hover:text-[#E6EAF2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E06C44]"
-            >
-              <Github className="h-3.5 w-3.5" />
-              GitHub
-            </a>
-            <Tooltip label={identity.email} detail="Click to copy email address" align="start">
-              <button
-                type="button"
-                onClick={copyEmail}
+          <div className="mt-8 space-y-2.5 lg:mt-6">
+            <div className="flex flex-wrap items-center gap-2">
+              <button type="button" onClick={onOpenCv} className="btn-primary">
+                <FileText className="h-3.5 w-3.5" />
+                Open / Save CV (PDF)
+              </button>
+              <a href={`mailto:${identity.email}`} className="btn-secondary">
+                <Mail className="h-3.5 w-3.5 text-[#E06C44]" />
+                Email Razvan
+              </a>
+            </div>
+            <div className="flex flex-wrap items-center gap-3 text-xs text-[#9BA6B8]">
+              <Tooltip label={identity.email} detail="Click to copy email address" align="start">
+                <button
+                  type="button"
+                  onClick={copyEmail}
+                  className="inline-flex items-center gap-1.5 transition hover:text-[#E6EAF2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E06C44]"
+                >
+                  {copiedEmail ? (
+                    <Check className="h-3.5 w-3.5 text-[#34D399]" />
+                  ) : (
+                    <Copy className="h-3.5 w-3.5" />
+                  )}
+                  {copiedEmail ? 'Copied!' : identity.email}
+                </button>
+              </Tooltip>
+              <a
+                href={identity.githubUrl}
+                target="_blank"
+                rel="noreferrer"
                 className="inline-flex items-center gap-1.5 transition hover:text-[#E6EAF2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E06C44]"
               >
-                {copiedEmail ? (
-                  <Check className="h-3.5 w-3.5 text-[#34D399]" />
-                ) : (
-                  <Mail className="h-3.5 w-3.5" />
-                )}
-                {copiedEmail ? 'Email copied' : 'Email'}
-              </button>
-            </Tooltip>
-            <button
-              type="button"
-              onClick={onOpenCv}
-              className="btn-secondary text-[#E06C44]"
-            >
-              <FileText className="h-3.5 w-3.5 text-[#E06C44]" />
-              CV / PDF
-            </button>
-            <button
-              type="button"
-              onClick={copyAts}
-              className="inline-flex items-center gap-1 text-[#8D99AE] transition hover:text-[#E6EAF2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E06C44]"
-            >
-              {copiedAts ? (
-                <Check className="h-3 w-3 text-[#34D399]" />
-              ) : (
-                <Copy className="h-3 w-3" />
-              )}
-              {copiedAts ? 'Copied' : 'ATS'}
-            </button>
+                <Github className="h-3.5 w-3.5" />
+                GitHub
+              </a>
+              <Tooltip
+                label="Portfolio QA Inspect"
+                detail="Toggle live DOM, viewport & Web Vitals QA bar"
+                align="start"
+              >
+                <button
+                  type="button"
+                  onClick={onToggleQaInspect}
+                  aria-pressed={qaInspectOpen}
+                  className={`inline-flex items-center gap-1 rounded border px-2 py-0.5 font-mono-quiet text-[11px] transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E06C44] ${
+                    qaInspectOpen
+                      ? 'border-[#E06C44] bg-[#E06C44]/15 text-[#E6EAF2]'
+                      : 'border-[#1E2533] bg-[#11151D] text-[#8D99AE] hover:border-[#2F3B52] hover:text-[#E6EAF2]'
+                  }`}
+                >
+                  <Terminal className="h-3 w-3 text-[#E06C44]" />
+                  My QA Checks
+                </button>
+              </Tooltip>
+            </div>
           </div>
         </header>
 
         {/* BREATHABLE RIGHT TRACK — Progressive Disclosure + Ambient Art on Open Categories */}
         <main style={{ overflowAnchor: 'none' }} className="mt-8 space-y-14 lg:mt-0 lg:w-[61%] lg:py-12">
-          {/* ZONE 1: FOCUS & PLATFORM MASTERY (Tooltip-driven, zero wall of text) */}
+          {activeTarget && onClearTarget && (
+            <TargetHandshakeBanner
+              key={`${activeTarget.slug}-${activeLens.id}`}
+              target={activeTarget}
+              contractMode={contractMode}
+              compact
+              onClearTarget={onClearTarget}
+            />
+          )}
+
+          {/* ZONE 1: AVAILABILITY & PLATFORM MASTERY */}
           <section id="about" className="reveal-section is-visible scroll-mt-16 space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h2 className="text-xs font-semibold uppercase tracking-widest text-[#8D99AE]">
-                Platform Coverage
+                Availability &amp; Platforms
               </h2>
               <span className="font-mono-quiet text-[11px] text-[#8D99AE]">
-                Hover for stack detail · Click to filter experience
+                Remote · Full-Time · Part-Time · Project-Based
               </span>
             </div>
 
@@ -578,6 +600,9 @@ export function TwoColumnTrack({
                 </Tooltip>
               ))}
             </div>
+            <p className="text-xs text-[#8D99AE]">
+              Click any platform above to filter Work Experience below.
+            </p>
           </section>
 
           {/* ZONE 2: EXPANDABLE RELEASE GATE CATEGORY (Ambient Shield Backdrop when Open) */}
@@ -607,12 +632,12 @@ export function TwoColumnTrack({
                 <div className="space-y-1">
                   <div className="flex items-center gap-2 font-mono-quiet text-xs font-semibold text-[#E06C44]">
                     <ShieldCheck className="h-4 w-4" />
-                    Verification Methodology &amp; Release Gate
+                    How I Verify Releases
                   </div>
                   <p className="text-xs text-[#9BA6B8]">
                     {gateOpen
                       ? identity.verificationStatement
-                      : '9 Playwright suites · Python compile guards (exit 1) · Click to inspect console & methodology'}
+                      : 'Self-built Playwright checks + Python build guards — zero babysitting required'}
                   </p>
                 </div>
                 <ChevronDown
@@ -629,10 +654,16 @@ export function TwoColumnTrack({
                       <li key={detail}>• {detail}</li>
                     ))}
                   </ul>
-                  <QaReleaseGate key={activeLens.id} defaultTab={activeLens.defaultGateTab} />
+                  <QaReleaseGate
+                    key={`${activeLens.id}-${activeTarget?.slug ?? 'default'}`}
+                    defaultTab={activeTarget?.defaultGateTab ?? activeLens.defaultGateTab}
+                  />
                 </div>
               )}
             </div>
+            <p className="text-xs text-[#8D99AE]">
+              Click any platform above to filter Work Experience below.
+            </p>
           </section>
 
           {/* ZONE 3: WORK EXPERIENCE (Minimal Summary When Closed · Ambient ZIP Art When Open) */}
@@ -669,6 +700,22 @@ export function TwoColumnTrack({
                 ))}
               </div>
             </div>
+
+            {expFilter !== 'All' && (
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#1E2533] bg-[#11151D]/70 px-3 py-2 text-xs text-[#9BA6B8]">
+                <span>
+                  Filtered to <strong className="text-[#E6EAF2]">{expFilter}</strong> (
+                  {filteredExperience.length} of {experience.length} roles)
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setExpFilter('All')}
+                  className="font-mono-quiet text-[11px] font-medium text-[#E06C44] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E06C44]"
+                >
+                  Show all {experience.length}
+                </button>
+              </div>
+            )}
 
             <div className="space-y-3">
               {filteredExperience.map((job) => {
@@ -715,6 +762,11 @@ export function TwoColumnTrack({
                           <span className="text-xs font-medium text-[#E06C44]">@ {job.company}</span>
                         </div>
                         <p className="text-xs leading-relaxed text-[#9BA6B8]">{job.summary}</p>
+                        {job.id === 'tencent' && job.contractNote && (
+                          <p className="font-mono-quiet text-[11px] text-[#34D399]">
+                            {job.contractNote}
+                          </p>
+                        )}
                         <div className="flex flex-wrap gap-1.5 pt-1">
                           {job.platforms.map((p) => (
                             <span
@@ -763,7 +815,7 @@ export function TwoColumnTrack({
                         </ul>
                         {job.titles && (
                           <p className="font-mono-quiet text-[11px] text-[#8D99AE]">
-                            Scope: {job.titles.join(' · ')}
+                            Titles / Projects: {job.titles.join(' · ')}
                           </p>
                         )}
                       </div>
@@ -778,21 +830,15 @@ export function TwoColumnTrack({
               activeLens={activeLens}
               collapsible
               compact
-              onAnnounce={setAnnouncement}
             />
           </section>
 
-          {/* ZONE 4: PROJECTS & BUILT SYSTEMS */}
+          {/* ZONE 4: TOOLS & PRODUCTS I BUILT */}
           <section id="projects" className="reveal-section scroll-mt-16 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <h2 className="text-xs font-semibold uppercase tracking-widest text-[#8D99AE]">
-                  Projects &amp; Built Systems
-                </h2>
-                <p className="mt-1 text-xs text-[#8D99AE]">
-                  ~9 web apps &amp; proofs of concept built across public releases and NDA work; public highlights below.
-                </p>
-              </div>
+              <h2 className="text-xs font-semibold uppercase tracking-widest text-[#8D99AE]">
+                Tools &amp; Products I Built
+              </h2>
               <div className="flex flex-wrap gap-1">
                 {(['All', 'Product', 'QA & Tooling', 'Automation & Infra'] as const).map((cat) => (
                   <button
@@ -868,23 +914,15 @@ export function TwoColumnTrack({
                     ))}
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-3 pt-1">
+                  <div className="pt-1">
                     <button
                       type="button"
                       onClick={() => onChangeDrawerProject(featuredProject.id)}
                       className="btn-secondary"
                     >
                       <Layers className="h-3.5 w-3.5 text-[#E06C44]" />
-                      Open Deep Dive &amp; Architecture
+                      See Architecture &amp; Live Metrics
                     </button>
-                    <a
-                      href={featuredProject.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-xs text-[#9BA6B8] underline underline-offset-4 hover:text-[#E6EAF2]"
-                    >
-                      Play live
-                    </a>
                   </div>
                 </div>
               </article>
@@ -933,7 +971,7 @@ export function TwoColumnTrack({
                             </h3>
                             <span
                               className={`rounded border px-1.5 py-0.5 font-mono-quiet text-[10px] ${
-                                proj.status === 'SHIPPED · LIVE'
+                                proj.status === 'LIVE PROJECT'
                                   ? 'border-[#34D399]/30 bg-[#34D399]/10 text-[#34D399]'
                                   : 'border-[#1E2533] bg-[#0A0C10] text-[#9BA6B8]'
                               }`}
@@ -966,7 +1004,7 @@ export function TwoColumnTrack({
                           onClick={() => onChangeDrawerProject(proj.id)}
                           className="text-xs font-medium text-[#E06C44] transition hover:text-[#f08b68] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E06C44]"
                         >
-                          Deep Dive &amp; Diagrams →
+                          How It Works →
                         </button>
                       </div>
 
@@ -992,19 +1030,17 @@ export function TwoColumnTrack({
                 );
               })}
             </div>
+            <p className="text-xs text-[#8D99AE]">
+              Click any platform above to filter Work Experience below.
+            </p>
           </section>
 
-          {/* ZONE 5: SKILLS BY CATEGORY — Chips + Tooltips, Ambient Art When Category Open */}
+          {/* ZONE 5: SKILLS & PROOF */}
           <section id="skills" className="reveal-section scroll-mt-16 space-y-5 pb-8">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <h2 className="text-xs font-semibold uppercase tracking-widest text-[#8D99AE]">
-                  Skills &amp; Technical Stack
-                </h2>
-                <p className="mt-1 text-xs text-[#8D99AE]">
-                  Hover a skill for context · Click any skill to jump to proof
-                </p>
-              </div>
+              <h2 className="text-xs font-semibold uppercase tracking-widest text-[#8D99AE]">
+                Skills &amp; Proof
+              </h2>
               <div className="flex flex-wrap gap-1">
                 {(
                   [
@@ -1036,6 +1072,22 @@ export function TwoColumnTrack({
               </div>
             </div>
 
+            {expFilter !== 'All' && (
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#1E2533] bg-[#11151D]/70 px-3 py-2 text-xs text-[#9BA6B8]">
+                <span>
+                  Filtered to <strong className="text-[#E6EAF2]">{expFilter}</strong> (
+                  {filteredExperience.length} of {experience.length} roles)
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setExpFilter('All')}
+                  className="font-mono-quiet text-[11px] font-medium text-[#E06C44] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E06C44]"
+                >
+                  Show all {experience.length}
+                </button>
+              </div>
+            )}
+
             <div className="space-y-3">
               {skillCategoriesToShow.map((category) => {
                 const items = skillEvidence.filter((s) => s.category === category);
@@ -1065,12 +1117,7 @@ export function TwoColumnTrack({
                         aria-expanded={isOpen}
                         className="flex w-full items-center justify-between gap-2 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E06C44]"
                       >
-                        <div className="flex items-center gap-2.5">
-                          <span className="text-sm font-semibold text-[#E6EAF2]">{category}</span>
-                          <span className="font-mono-quiet text-[11px] text-[#8D99AE]">
-                            {items.length} verified
-                          </span>
-                        </div>
+                        <span className="text-sm font-semibold text-[#E6EAF2]">{category}</span>
                         <ChevronDown
                           className={`h-4 w-4 text-[#8D99AE] transition-transform duration-200 ${
                             isOpen ? 'rotate-180 text-[#E06C44]' : ''
@@ -1078,37 +1125,29 @@ export function TwoColumnTrack({
                         />
                       </button>
 
-                      {/* Accessible Tooltip Chips Always Clickable to Jump */}
-                      <div className="mt-3 flex flex-wrap gap-2">
-                        {items.map((sk) => (
-                          <Tooltip
-                            key={sk.id}
-                            label={sk.classification}
-                            detail={sk.derivedFrom}
-                            align="start"
-                          >
-                            <button
-                              type="button"
-                              onClick={() => jumpToProofTarget(sk.proofTarget)}
-                              className="rounded-lg border border-[#1E2533] bg-[#0A0C10]/85 px-3 py-1.5 text-left text-xs text-[#E6EAF2] transition hover:border-[#E06C44] hover:text-[#E06C44] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E06C44]"
-                            >
-                              {sk.name}
-                            </button>
-                          </Tooltip>
-                        ))}
-                      </div>
-
-                      {isOpen && (
-                        <ul className="expand-panel-anim mt-3 space-y-2 border-t border-[#1E2533]/80 pt-3">
+                      {isOpen ? (
+                        <ul className="expand-panel-anim mt-3 space-y-2.5 border-t border-[#1E2533]/80 pt-3">
                           {items.map((sk) => (
                             <li
                               key={sk.id}
-                              className="flex flex-col justify-between gap-1 text-xs sm:flex-row sm:items-center sm:gap-4"
+                              className="flex flex-col justify-between gap-1.5 text-xs sm:flex-row sm:items-center sm:gap-4"
                             >
-                              <span className="text-[#9BA6B8]">
-                                <span className="font-medium text-[#E6EAF2]">{sk.name}:</span>{' '}
-                                {sk.derivedFrom}
-                              </span>
+                              <div className="min-w-0 space-y-0.5">
+                                <Tooltip
+                                  label={sk.classification}
+                                  detail={sk.derivedFrom}
+                                  align="start"
+                                >
+                                  <button
+                                    type="button"
+                                    onClick={() => jumpToProofTarget(sk.proofTarget)}
+                                    className="text-left font-medium text-[#E6EAF2] transition hover:text-[#E06C44] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E06C44]"
+                                  >
+                                    {sk.name}
+                                  </button>
+                                </Tooltip>
+                                <p className="text-[#9BA6B8]">{sk.derivedFrom}</p>
+                              </div>
                               <button
                                 type="button"
                                 onClick={() =>
@@ -1118,11 +1157,30 @@ export function TwoColumnTrack({
                                 }
                                 className="shrink-0 self-start font-mono-quiet text-[11px] text-[#E06C44] hover:underline sm:self-center"
                               >
-                                {sk.proofTarget.type === 'project' ? 'Deep Dive →' : 'View Role →'}
+                                {sk.proofTarget.type === 'project' ? 'Open Drawer →' : 'Jump to Role ↑'}
                               </button>
                             </li>
                           ))}
                         </ul>
+                      ) : (
+                        <div className="mt-3 flex flex-wrap gap-2">
+                          {items.map((sk) => (
+                            <Tooltip
+                              key={sk.id}
+                              label={`${sk.classification} · Click to jump to proof`}
+                              detail={sk.derivedFrom}
+                              align="start"
+                            >
+                              <button
+                                type="button"
+                                onClick={() => jumpToProofTarget(sk.proofTarget)}
+                                className="rounded-lg border border-[#1E2533] bg-[#0A0C10]/85 px-3 py-1.5 text-left text-xs text-[#E6EAF2] transition hover:border-[#E06C44] hover:text-[#E06C44] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E06C44]"
+                              >
+                                {sk.name} <span className="text-[#8D99AE]">↑</span>
+                              </button>
+                            </Tooltip>
+                          ))}
+                        </div>
                       )}
                     </div>
                   </div>
@@ -1130,16 +1188,33 @@ export function TwoColumnTrack({
               })}
             </div>
 
-            {/* Compact Export & Credentials Footer */}
+            {/* Compact Employer Actions & Credentials Footer */}
             <footer className="space-y-4 border-t border-[#1E2533] pt-7">
               <div className="flex flex-wrap items-center gap-2.5">
                 <button
                   type="button"
+                  onClick={onOpenCv}
+                  className="btn-primary py-2"
+                >
+                  <FileText className="h-3.5 w-3.5" />
+                  Open Printable CV
+                </button>
+
+                <a
+                  href={`mailto:${identity.email}`}
+                  className="btn-secondary py-2"
+                >
+                  <Mail className="h-3.5 w-3.5 text-[#E06C44]" />
+                  Email Razvan
+                </a>
+
+                <button
+                  type="button"
                   onClick={copyAts}
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#E6EAF2] px-3.5 py-2 text-xs font-semibold text-[#0A0C10] transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E06C44]"
+                  className="btn-secondary py-2"
                 >
                   {copiedAts ? (
-                    <Check className="h-3.5 w-3.5 text-emerald-700" />
+                    <Check className="h-3.5 w-3.5 text-[#34D399]" />
                   ) : (
                     <Copy className="h-3.5 w-3.5" />
                   )}
@@ -1155,20 +1230,11 @@ export function TwoColumnTrack({
                   Download .txt
                 </button>
 
-                <button
-                  type="button"
-                  onClick={onOpenCv}
-                  className="btn-secondary py-2 text-[#E06C44]"
-                >
-                  <FileText className="h-3.5 w-3.5 text-[#E06C44]" />
-                  Open Print / PDF CV
-                </button>
-
                 <a
                   href="./llms.txt"
                   target="_blank"
                   rel="noreferrer"
-                  className="btn-secondary py-2 font-mono-quiet text-[#9BA6B8]"
+                  className="btn-ghost border border-[#1E2533] px-2.5 py-2 font-mono-quiet text-[#9BA6B8]"
                 >
                   <FileCode2 className="h-3.5 w-3.5" />
                   /llms.txt
@@ -1179,7 +1245,7 @@ export function TwoColumnTrack({
                 <span>
                   {identity.education.degree} · {identity.education.school} ({identity.education.period})
                 </span>
-                <span>{identity.languages}</span>
+                <span>Cluj-Napoca, RO · EET (UTC+2) · {identity.languages}</span>
               </div>
             </footer>
           </section>
@@ -1190,6 +1256,11 @@ export function TwoColumnTrack({
       <ProjectDrawer
         project={activeDrawerProject}
         onClose={() => onChangeDrawerProject(null)}
+        positionLabel={
+          activeDrawerIdx >= 0 ? `${activeDrawerIdx + 1} / ${drawerCatalog.length}` : undefined
+        }
+        email={identity.email}
+        onOpenCv={onOpenCv}
         onNext={() =>
           onChangeDrawerProject(drawerCatalog[(activeDrawerIdx + 1) % drawerCatalog.length].id)
         }
