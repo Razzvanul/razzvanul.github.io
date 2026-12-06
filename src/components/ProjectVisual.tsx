@@ -1,6 +1,11 @@
 import { CheckCircle2, GitBranch, Layers, Server } from 'lucide-react';
 
-type SchematicVariant = 'quizazo-arch' | 'quizazo-qa' | 'liveops-flow' | 'homelab-topo';
+type SchematicVariant =
+  | 'quizazo-arch'
+  | 'quizazo-qa'
+  | 'liveops-flow'
+  | 'homelab-topo'
+  | 'streampulse-arch';
 
 export type VisualKind =
   | { type: 'image'; src: string; alt: string }
@@ -159,6 +164,45 @@ export function ProjectVisual({
                 <div className="mt-1 text-[11px] text-[#9BA6B8]">{sub}</div>
               </div>
             ))}
+          </div>
+        </div>
+      )}
+
+      {visual.variant === 'streampulse-arch' && (
+        <div className="mt-4 space-y-3 font-mono-quiet text-xs">
+          <div className="grid gap-3 sm:grid-cols-3">
+            <div className="rounded-lg border border-[#1E2533] bg-[#0A0C10] p-3">
+              <div className="text-[10px] text-[#E06C44]">01 // WEB &amp; iPHONE PWA</div>
+              <div className="mt-1 font-semibold text-[#E6EAF2]">React 19 + hls.js / mpegts</div>
+              <div className="mt-1 text-[11px] text-[#9BA6B8]">
+                Workbox offline PWA · 14,000+ channels · EPG grid
+              </div>
+            </div>
+            <div className="rounded-lg border border-[#1E2533] bg-[#0A0C10] p-3">
+              <div className="text-[10px] text-[#34D399]">02 // ZERO-TRANSCODE PROXY</div>
+              <div className="mt-1 font-semibold text-[#E6EAF2]">Fastify 5 + FFmpeg</div>
+              <div className="mt-1 text-[11px] text-[#9BA6B8]">
+                -c:v copy -c:a aac · SSRF guard · 401/403 token refresh
+              </div>
+            </div>
+            <div className="rounded-lg border border-[#1E2533] bg-[#0A0C10] p-3">
+              <div className="text-[10px] text-[#60A5FA]">03 // ANDROID &amp; GOOGLE TV</div>
+              <div className="mt-1 font-semibold text-[#E6EAF2]">Kotlin + Media3 / libVLC</div>
+              <div className="mt-1 text-[11px] text-[#9BA6B8]">
+                Compose TV/Mobile · FrameRate match · HDMI AC-3/DTS
+              </div>
+            </div>
+          </div>
+
+          <div className="rounded-lg border border-[#1E2533] bg-[#0A0C10] p-3">
+            <div className="text-[10px] text-[#8D99AE]">TESTING &amp; PACKAGING</div>
+            <div className="mt-1 text-[#E6EAF2]">
+              Unified ProviderAdapter contract · 4 Kotlin unit test suites (Audio, FPS cadence,
+              Reconnect, Mock)
+            </div>
+            <div className="mt-1 text-[11px] text-[#34D399]">
+              Alpine Docker Compose + static PWA + GitHub Actions Android APK workflow
+            </div>
           </div>
         </div>
       )}

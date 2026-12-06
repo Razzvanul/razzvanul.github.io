@@ -28,7 +28,7 @@ interface ExperienceItem {
 
 export type ProjectCategory = 'All' | 'Product' | 'QA & Tooling' | 'Automation & Infra';
 
-type ProjectStatus = 'LIVE PROJECT' | 'EMPLOYER WORK' | 'HOMELAB';
+type ProjectStatus = 'LIVE PROJECT' | 'EMPLOYER WORK' | 'HOMELAB' | 'MULTI-PLATFORM';
 
 export interface ProjectDeepDive {
   problemStatement: string;
@@ -400,6 +400,51 @@ export const PORTFOLIO_DATA = {
         ],
       },
     },
+    {
+      id: 'streampulse',
+      name: 'StreamPulse — Multi-Platform IPTV Suite',
+      category: 'Product',
+      status: 'MULTI-PLATFORM',
+      kind: 'React 19 PWA · Fastify Proxy + FFmpeg · Kotlin Android & Google TV',
+      period: '2026',
+      summary:
+        'I built a multi-platform IPTV suite across Desktop Web, iPhone Safari PWA, Android Phone, and Google TV sharing a single ProviderAdapter contract.',
+      details: [
+        'Web & iPhone PWA: React 19 + TS, hls.js + mpegts.js + native Safari HLS, Workbox SW, Web Audio compressor/gain, VOD scrub timeline, EPG grid, and 14,000+ channel support.',
+        'Fastify 5 + TS BFF proxy: SSRF-guarded HLS manifest rewriter, 401/402/403 token refresh, M3U/XMLTV parsing, and FFmpeg video passthrough + AAC audio transmux (-c:v copy -c:a aac).',
+        'Kotlin multi-module Android & Google TV app: Jetpack Compose (TV D-pad & Mobile PiP), Media3 + auto libVLC fallback, frame-rate cadence matching, HDMI surround detection, and 4 Kotlin unit test suites.',
+      ],
+      stack: ['React 19 / TS', 'Fastify 5', 'FFmpeg', 'Kotlin Compose', 'Media3 / libVLC', 'Docker'],
+      metrics: '4 clients (Web · iOS PWA · Android · Google TV) · Kotlin + TS · Docker ready',
+      availabilityNote:
+        'Personal engineering build (v0.1.0, Docker + Android APK CI) — happy to walk through the TypeScript proxy and Kotlin multi-module player architecture in an interview.',
+      deepDive: {
+        problemStatement:
+          'Raw IPTV playlists mix MPEG-TS, AC-3/E-AC-3 audio, CORS limits, and varying frame rates across browsers, iPhones, and TV hardware. I built one unified stack that plays cleanly on every screen without heavy video re-encoding.',
+        architectureNotes: [
+          'Shared ProviderAdapter interface across TypeScript (packages/shared + Fastify proxy) and Kotlin (:core:provider + M3U/XMLTV adapters).',
+          'Fastify proxy handles SSRF-guarded HLS rewriting, automatic auth refresh, and FFmpeg video copy + AAC audio transmux.',
+          'Multi-module Android project (:app, :core:model, :core:provider, :core:player, :core:data, :feature:tv, :feature:mobile) with Room + DataStore persistence and Alpine Docker deployment.',
+        ],
+        qaStrategy: [
+          'Automated Kotlin unit tests for AudioCapabilityResolver, FrameRateMatcher, ReconnectPolicy, and MockProviderAdapter.',
+          'Media3 primary player with per-channel automatic fallback to libVLC on malformed streams, resetting back to Media3 on zap.',
+        ],
+        impactNotes: [
+          'Delivers unified playback across 4 form factors (Web, iPhone PWA, Android Phone, Google TV) with zero external storage permissions and Docker packaging.',
+        ],
+        gallery: [
+          {
+            caption: 'StreamPulse Multi-Platform System Architecture',
+            visual: {
+              type: 'schematic',
+              variant: 'streampulse-arch',
+              title: 'STREAMPULSE v0.1.0 // WEB PWA · FASTIFY PROXY · ANDROID TV',
+            },
+          },
+        ],
+      },
+    },
   ] as BuiltProject[]),
 
   skillEvidence: [
@@ -453,10 +498,10 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: 'sk-js',
-      name: 'JavaScript, HTML5, CSS & SQL / BI',
+      name: 'TypeScript, React 19, Kotlin, HTML5 & SQL / BI',
       category: 'Code & Automation',
       classification: 'Production Build',
-      derivedFrom: 'Zero-dependency Quizazo browser game, CacheStorage PWA, plus MIS SQL / Power BI / Access',
+      derivedFrom: 'StreamPulse (TS/Fastify/Kotlin Compose), Quizazo (vanilla JS PWA), plus MIS SQL / Power BI',
       proofTarget: { type: 'project', id: 'quizazo' },
     },
     {
@@ -597,7 +642,7 @@ export const ROLE_LENSES: RoleLens[] = [
     bio: 'I tested Battlefield 2042, FIFA/FC titles, an Unreal extraction shooter, and 2 AAA Tencent titles across PC, Switch, mobile, and official PlayStation/Xbox devkits.',
     defaultExpFilter: 'All',
     defaultExpandedJobId: 'tencent',
-    projectOrder: ['quizazo-qa-suite', 'live-events-manager', 'homelab-cli-hub'],
+    projectOrder: ['quizazo-qa-suite', 'live-events-manager', 'streampulse', 'homelab-cli-hub'],
     skillCategoryOrder: ['QA & Verification', 'Code & Automation', 'Systems & Infra', 'AI-First Workflow'],
     defaultGateTab: 'playwright',
     ndaOfferItems: [
@@ -623,7 +668,7 @@ export const ROLE_LENSES: RoleLens[] = [
     bio: 'I built automated browser and data checks that block broken Quizazo releases before deploy, and led exploratory QA on Tencent’s AI-generated and AR web workflows.',
     defaultExpFilter: 'All',
     defaultExpandedJobId: 'tencent',
-    projectOrder: ['quizazo-qa-suite', 'live-events-manager', 'homelab-cli-hub'],
+    projectOrder: ['quizazo-qa-suite', 'live-events-manager', 'streampulse', 'homelab-cli-hub'],
     skillCategoryOrder: ['QA & Verification', 'Code & Automation', 'AI-First Workflow', 'Systems & Infra'],
     defaultGateTab: 'playwright',
     ndaOfferItems: [
@@ -648,7 +693,7 @@ export const ROLE_LENSES: RoleLens[] = [
     bio: 'I pair 6 years of AAA game-loop QA instincts with fast, zero-backend HTML5 builds—shipping offline CacheStorage trivia shards and shared-TV multiplayer rooms.',
     defaultExpFilter: 'All',
     defaultExpandedJobId: 'snoopgame-cross',
-    projectOrder: ['quizazo-qa-suite', 'homelab-cli-hub', 'live-events-manager'],
+    projectOrder: ['quizazo-qa-suite', 'streampulse', 'homelab-cli-hub', 'live-events-manager'],
     skillCategoryOrder: ['Code & Automation', 'QA & Verification', 'Systems & Infra', 'AI-First Workflow'],
     defaultGateTab: 'guards',
     ndaOfferItems: [
@@ -673,13 +718,13 @@ export const ROLE_LENSES: RoleLens[] = [
     bio: 'I design and ship practical browser apps—from public products and internal QA dashboards to rapid prototypes—using React/TypeScript, vanilla JS, Python, and Cloudflare.',
     defaultExpFilter: 'All',
     defaultExpandedJobId: 'scopely-snoopgame',
-    projectOrder: ['quizazo-qa-suite', 'live-events-manager', 'homelab-cli-hub'],
+    projectOrder: ['streampulse', 'quizazo-qa-suite', 'live-events-manager', 'homelab-cli-hub'],
     skillCategoryOrder: ['Code & Automation', 'Systems & Infra', 'QA & Verification', 'AI-First Workflow'],
     defaultGateTab: 'guards',
     ndaOfferItems: [
       'Sanitized walkthroughs of NDA web apps, internal tools & prototype architectures',
+      'StreamPulse multi-platform suite (Fastify + React PWA + Kotlin TV/Mobile) code walkthrough',
       '2-week quizazo.app shipping & Cloudflare telemetry breakdown',
-      'Sanitized Live Events Manager Python/JS dashboard & programmatic SEO review',
     ],
     cvSummaryFocus:
       'I’m a Web App Developer & Prototyper with ~9 web apps and prototypes shipped across public launches (quizazo.app), internal QA dashboards, and NDA team projects.',
@@ -698,7 +743,7 @@ export const ROLE_LENSES: RoleLens[] = [
     bio: 'I remove manual bottlenecks for my team using Python/JS QA telemetry, strict compile checks, and clean Linux staging-to-production release scripts.',
     defaultExpFilter: 'All',
     defaultExpandedJobId: 'scopely-snoopgame',
-    projectOrder: ['live-events-manager', 'homelab-cli-hub', 'quizazo-qa-suite'],
+    projectOrder: ['live-events-manager', 'homelab-cli-hub', 'streampulse', 'quizazo-qa-suite'],
     skillCategoryOrder: ['Systems & Infra', 'Code & Automation', 'QA & Verification', 'AI-First Workflow'],
     defaultGateTab: 'guards',
     ndaOfferItems: [
@@ -723,7 +768,7 @@ export const ROLE_LENSES: RoleLens[] = [
     bio: 'I combine a B.Sc. in Management Information Systems (SQL, Power BI, Access) with hands-on mobile live-ops delivery, replacing messy spreadsheets for my team with clear event tracking and regression alerts.',
     defaultExpFilter: 'All',
     defaultExpandedJobId: 'scopely-snoopgame',
-    projectOrder: ['live-events-manager', 'quizazo-qa-suite', 'homelab-cli-hub'],
+    projectOrder: ['live-events-manager', 'quizazo-qa-suite', 'streampulse', 'homelab-cli-hub'],
     skillCategoryOrder: ['QA & Verification', 'Code & Automation', 'Systems & Infra', 'AI-First Workflow'],
     defaultGateTab: 'playwright',
     ndaOfferItems: [

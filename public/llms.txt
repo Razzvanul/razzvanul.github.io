@@ -45,7 +45,7 @@ Before I ship any build, I run automated Playwright E2E/soak suites, strict Pyth
 - Subtitle: React/TS, Vanilla JS, Internal Tools & Prototypes
 - Pitch: I’ve shipped ~9 web apps and internal prototypes, including quizazo.app (~1.5k visitors).
 - Proof Points: ~9 Web Apps & PoCs | Public + Internal Tools | quizazo.app (~1.5k Visits)
-- NDA-Scoped Artifacts: Sanitized walkthroughs of NDA web apps, internal tools & prototype architectures | 2-week quizazo.app shipping & Cloudflare telemetry breakdown | Sanitized Live Events Manager Python/JS dashboard & programmatic SEO review
+- NDA-Scoped Artifacts: Sanitized walkthroughs of NDA web apps, internal tools & prototype architectures | StreamPulse multi-platform suite (Fastify + React PWA + Kotlin TV/Mobile) code walkthrough | 2-week quizazo.app shipping & Cloudflare telemetry breakdown
 
 ### 05. QA Tooling & Release Engineer (ENGINEERING & LIVE-OPS ROLES)
 - URL: https://razzvanul.github.io/?role=devex-tools
@@ -102,6 +102,14 @@ Before I ship any build, I run automated Playwright E2E/soak suites, strict Pyth
 - Summary: I run an Ubuntu 26.04 LTS server on a Lenovo ThinkCentre M700 with Caddy + Tailscale Funnel, an atomic symlink release switcher (:8081 → :8080), CLI web gateway, and systemd timers.
 - Metrics: Lenovo M700 · Staging (:8081) → Prod (:8080) instant rollback
 
+### StreamPulse — Multi-Platform IPTV Suite (MULTI-PLATFORM)
+- ID: streampulse (Product, 2026)
+- Kind: React 19 PWA · Fastify Proxy + FFmpeg · Kotlin Android & Google TV
+- Stack: React 19 / TS, Fastify 5, FFmpeg, Kotlin Compose, Media3 / libVLC, Docker
+- Summary: I built a multi-platform IPTV suite across Desktop Web, iPhone Safari PWA, Android Phone, and Google TV sharing a single ProviderAdapter contract.
+- Metrics: 4 clients (Web · iOS PWA · Android · Google TV) · Kotlin + TS · Docker ready
+- Availability: Personal engineering build (v0.1.0, Docker + Android APK CI) — happy to walk through the TypeScript proxy and Kotlin multi-module player architecture in an interview.
+
 ## Professional Experience
 ### Senior Game & Web QA Engineer @ Tencent (Sep 2026 – Mar 2027)
 - Location: Remote
@@ -153,7 +161,7 @@ Before I ship any build, I run automated Playwright E2E/soak suites, strict Pyth
 
 ### Code & Automation
 - Python Compilers, Dashboards & Data Verification [Commercial]: Monopoly GO! QA dashboards, Quizazo build/fact-check pipelines & Pentalog SQL/Python
-- JavaScript, HTML5, CSS & SQL / BI [Production Build]: Zero-dependency Quizazo browser game, CacheStorage PWA, plus MIS SQL / Power BI / Access
+- TypeScript, React 19, Kotlin, HTML5 & SQL / BI [Production Build]: StreamPulse (TS/Fastify/Kotlin Compose), Quizazo (vanilla JS PWA), plus MIS SQL / Power BI
 
 ### Systems & Infra
 - Linux (Ubuntu 26.04 LTS), Caddy, Tailscale & systemd [Production Build]: Self-hosted web delivery, atomic pp release switcher (:8081 -> :8080) & systemd timers

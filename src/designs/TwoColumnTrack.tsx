@@ -59,6 +59,7 @@ const PROJECT_ARTWORK: Record<string, string> = {
   'quizazo-qa-suite': './art/role-sdet.jpg',
   'live-events-manager': './art/card-gpu-profiler.jpg',
   'homelab-cli-hub': './art/role-app-builder.jpg',
+  streampulse: './art/role-game-dev.jpg',
 };
 
 const SKILL_CATEGORY_ARTWORK: Record<SkillCategory, string> = {
