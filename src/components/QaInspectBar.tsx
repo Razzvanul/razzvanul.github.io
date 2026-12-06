@@ -114,6 +114,11 @@ export function QaInspectBar({ enabled, onClose, onOpenTargetBuilder }: QaInspec
 
   if (!enabled) return null;
 
+  const isLocalEnv =
+    import.meta.env.DEV ||
+    window.location.hostname === 'localhost' ||
+    window.location.hostname === '127.0.0.1';
+
   return (
     <aside
       aria-label="Live QA DOM and performance telemetry"
@@ -147,7 +152,7 @@ export function QaInspectBar({ enabled, onClose, onOpenTargetBuilder }: QaInspec
         </span>
       </div>
       <div className="flex items-center gap-2">
-        {onOpenTargetBuilder && (
+        {onOpenTargetBuilder && isLocalEnv && (
           <button
             type="button"
             onClick={onOpenTargetBuilder}

@@ -14,7 +14,7 @@ Use this skill to remove AI-sounding verbosity, redundant UI chrome, and dead ar
 ## Steps
 
 1. Run the multi-agent workflow script with `run_workflow`:
-   - `ScriptPath`: `C:\Users\MyPC\.gemini\antigravity\scratch\razvan-portfolio\.agents\skills\debloat-simplify\scripts\debloat_workflow.py`
-   - `Cwd`: `C:\Users\MyPC\.gemini\antigravity\scratch\razvan-portfolio`
+   - `ScriptPath`: `.agents/skills/debloat-simplify/scripts/debloat_workflow.py` (resolved from workspace root)
+   - `Cwd`: current workspace root
 2. Inspect the resulting git diff (`git diff --stat` and modified files).
 3. Verify `npx tsc --noEmit` and `npm run build` pass with exit code 0 and check the live app in headless browser QA before committing.

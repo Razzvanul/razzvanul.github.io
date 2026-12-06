@@ -1,6 +1,7 @@
 import json
+import os
 
-REPO = r"C:\Users\MyPC\.gemini\antigravity\scratch\razvan-portfolio"
+REPO = WORKSPACES[0] if WORKSPACES else os.getcwd()
 
 AUDIT_SCHEMA = {
     "type": "object",
@@ -103,7 +104,7 @@ result = await agent(
         "3. **Strip micro-clutter in `WelcomeGateway.tsx` and `TwoColumnTrack.tsx`**:\n"
         "   - Remove redundant instructional helper lines ('Hover briefly to peek · Click to enter', 'Hover for stack detail · Click to filter experience', 'Hover a skill for context · Click any skill to jump to proof', 'Every view shares the same verified history...') and repetitive filler subtitles.\n"
         "   - Keep the UI crisp, confident, and self-explanatory. Keep ALL functional hooks intact: `?role=`, delayed card hover (`aria-expanded`), tooltips with downward flip, platform pill filter + scroll, expandable `#gate` with ambient art, expandable experience cards + ambient art, expandable projects + ambient art, `#skills` categories + clickable chips + proof jump + filter reset, `ProjectDrawer` 3 tabs & gallery, `CvModal` print & `.txt` download, and `QA Inspect` bar.\n"
-        "4. **Verify**: Run `npx tsc --noEmit` and `npm run build` in PowerShell (using `;`, not `&&`) inside `C:\\Users\\MyPC\\.gemini\\antigravity\\scratch\\razvan-portfolio`. Ensure exit code 0 (and `prebuild` syncs `public\\llms.txt`). Report exact files modified/deleted and build result."
+        "4. **Verify**: Run `npx tsc --noEmit` and `npm run build` in the repo root. Ensure exit code 0 (and `prebuild` syncs `public/llms.txt`). Report exact files modified/deleted and build result."
     ),
     schema=IMPLEMENT_SCHEMA,
     role="De-Bloat & Simplify Implementer",

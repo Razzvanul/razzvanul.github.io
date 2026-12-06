@@ -123,8 +123,8 @@ export const PORTFOLIO_DATA = {
       'Compile-Time Guards: My verify_facts.py and fact_dupes.py scripts validate 8,000+ rows and abort builds (exit 1) on duplicates or leaked dev markers.',
       'Cross-OS & Local LLMs: I test across Windows 11, macOS (M4), Ubuntu 26.04 LTS, and Linux Mint, and run local Ollama evaluations (Qwen, Llama, Mistral, Gemma).',
     ],
-    location: 'Cluj-Napoca, Romania (EU / EET · UTC+2) · Remote · Full-Time, Part-Time or Project-Based',
-    availability: 'Open to Remote · Full-Time · Part-Time · Project-Based',
+    location: 'Cluj-Napoca, Romania (EU / EET · UTC+2) · Remote · Part-Time / Contract Now · Full-Time Apr 2027',
+    availability: 'Open to Remote · Part-Time / Project-Based Now · Full-Time from Apr 2027',
     email: 'butoiurazvan@gmail.com',
     githubUrl: 'https://github.com/razzvanul',
     languages: 'Romanian (Native) · English (C2 across all skills)',
@@ -222,7 +222,7 @@ export const PORTFOLIO_DATA = {
         'Modular vanilla JS/CSS compiled via Python (build.py, content.py, seo_pages.py) within a <250 KB gzip budget.',
         'Content-hashed trivia shards (q/tT-P.HASH.json) cached via Service Worker / Cache Storage (qz-q) for offline play.',
         'Online Rooms connect up to 8 phone controllers to a shared laptop/TV board.',
-        'Generates static SEO landing pages, sitemap.xml, and /llms.txt; served behind Caddy + Tailscale Funnel with atomic pp release-switcher rollback.',
+        'Generates static SEO landing pages, sitemap.xml, and /llms.txt; served behind Caddy + Tailscale Funnel with atomic staging-to-production rollback.',
       ],
       qaStrategy: [
         '9 Playwright suites check 375×812 and 1440×900 viewports, layout bounds, LocalStorage persistence, offline PWA shards, and multi-client room soak.',
@@ -292,7 +292,7 @@ export const PORTFOLIO_DATA = {
           'Soak scripts drive a host board alongside concurrent phone pages joining, answering, and recovering from dropped connections.',
         ],
         impactNotes: [
-          'Blocks broken builds before promotion to production via my atomic release switcher (pp).',
+          'Blocks broken builds before promotion to production via my atomic staging-to-production switcher.',
         ],
         gallery: [
           {
@@ -366,24 +366,24 @@ export const PORTFOLIO_DATA = {
       kind: 'Ubuntu 26.04 LTS · Caddy, Tailscale Funnel, systemd & CLI Gateway',
       period: 'Ongoing',
       summary:
-        'I run an Ubuntu 26.04 LTS server on a Lenovo ThinkCentre M700 with Caddy + Tailscale Funnel, an atomic symlink release switcher (:8081 → :8080), CLI web gateway, and systemd timers.',
+        'I run an Ubuntu 26.04 LTS server on dedicated homelab hardware with Caddy + Tailscale Funnel, an atomic symlink release switcher (staging → prod), CLI web gateway, and systemd timers.',
       details: [
-        'Atomic switcher (pp add / stage / use / rollback) verifies builds on LAN staging (:8081) before switching production (:8080).',
+        'Atomic switcher verifies static builds on LAN staging before switching the production symlink.',
         'Serves static apps via Caddy and Tailscale Funnel behind Cloudflare with zero cloud VM cost.',
         'Unified browser control plane wraps headless CLI tools and systemd background jobs.',
       ],
       stack: ['Ubuntu 26.04 LTS', 'Caddy', 'Tailscale Funnel', 'systemd', 'Bash'],
-      metrics: 'Lenovo M700 · Staging (:8081) → Prod (:8080) instant rollback',
+      metrics: 'Ubuntu 26.04 LTS · Staging → Prod instant atomic rollback',
       deepDive: {
         problemStatement:
           'I wanted zero-downtime staging and instant rollback for my own web projects without paying for cloud VMs.',
         architectureNotes: [
-          'Runs Ubuntu 26.04 LTS on a dedicated Lenovo M700 behind Caddy reverse proxy and Tailscale Funnel.',
+          'Runs Ubuntu 26.04 LTS on a dedicated low-power node behind Caddy reverse proxy and Tailscale Funnel.',
           'Browser control plane wraps headless CLI utilities and systemd timers.',
         ],
         qaStrategy: [
-          'LAN staging (:8081) validates compiled builds before atomic symlink promotion to production (:8080).',
-          'Single-command pp rollback reverts immediately to the previous verified snapshot if a regression slips through.',
+          'LAN staging validates compiled builds before atomic symlink promotion to production.',
+          'Single-command rollback reverts immediately to the previous verified snapshot if a regression slips through.',
         ],
         impactNotes: [
           'Serves live production traffic for quizazo.app with instant staging and rollback.',
@@ -509,7 +509,7 @@ export const PORTFOLIO_DATA = {
       name: 'Linux (Ubuntu 26.04 LTS), Caddy, Tailscale & systemd',
       category: 'Systems & Infra',
       classification: 'Production Build',
-      derivedFrom: 'Self-hosted web delivery, atomic pp release switcher (:8081 -> :8080) & systemd timers',
+      derivedFrom: 'Self-hosted web delivery, atomic staging-to-production symlink switcher & systemd timers',
       proofTarget: { type: 'project', id: 'homelab-cli-hub' },
     },
     {
@@ -737,7 +737,7 @@ export const ROLE_LENSES: RoleLens[] = [
     title: 'QA Tooling & Release Engineer',
     subtitle: 'Internal Dashboards, CI Checks & Linux Deploys',
     welcomePitch: 'I built tooling that saved 4h/day per lead on Monopoly GO! and automated my own Linux staging rollbacks.',
-    proofPoints: ['-4h/day Lead · -8h/day Team', 'Atomic pp Rollback', 'Ubuntu 26.04 + Caddy'],
+    proofPoints: ['-4h/day Lead · -8h/day Team', 'Atomic Rollback', 'Ubuntu 26.04 + Caddy'],
     artworkSrc: './art/role-devex.jpg',
     artworkFallbackSrc: './art/card-python-validator.jpg',
     bio: 'I remove manual bottlenecks for my team using Python/JS QA telemetry, strict compile checks, and clean Linux staging-to-production release scripts.',
@@ -748,7 +748,7 @@ export const ROLE_LENSES: RoleLens[] = [
     defaultGateTab: 'guards',
     ndaOfferItems: [
       'Sanitized Live Events Manager architecture & bottleneck metrics walkthrough',
-      'Atomic symlink deployment (pp staging :8081 -> prod :8080) demo',
+      'Atomic symlink deployment (staging -> prod) demo',
       'Python compile-time verification guard walkthrough',
     ],
     cvSummaryFocus:

@@ -1,7 +1,7 @@
 # Razvan Butoiu (@razzvanul)
 > Senior QA Engineer & SDET — Automation, Games & Internal Tooling
 
-Location: Cluj-Napoca, Romania (EU / EET · UTC+2) · Remote · Full-Time, Part-Time or Project-Based
+Location: Cluj-Napoca, Romania (EU / EET · UTC+2) · Remote · Part-Time / Contract Now · Full-Time Apr 2027
 Languages: Romanian (Native) · English (C2 across all skills)
 Education: B.Sc. Management Information Systems (MIS) — Grade 8.5 / 10 — Transilvania University of Brașov (2020 – 2023)
 Email: butoiurazvan@gmail.com
@@ -51,8 +51,8 @@ Before I ship any build, I run automated Playwright E2E/soak suites, strict Pyth
 - URL: https://razzvanul.github.io/?role=devex-tools
 - Subtitle: Internal Dashboards, CI Checks & Linux Deploys
 - Pitch: I built tooling that saved 4h/day per lead on Monopoly GO! and automated my own Linux staging rollbacks.
-- Proof Points: -4h/day Lead · -8h/day Team | Atomic pp Rollback | Ubuntu 26.04 + Caddy
-- NDA-Scoped Artifacts: Sanitized Live Events Manager architecture & bottleneck metrics walkthrough | Atomic symlink deployment (pp staging :8081 -> prod :8080) demo | Python compile-time verification guard walkthrough
+- Proof Points: -4h/day Lead · -8h/day Team | Atomic Rollback | Ubuntu 26.04 + Caddy
+- NDA-Scoped Artifacts: Sanitized Live Events Manager architecture & bottleneck metrics walkthrough | Atomic symlink deployment (staging -> prod) demo | Python compile-time verification guard walkthrough
 
 ### 06. Live-Ops QA & Release Coordinator (ENGINEERING & LIVE-OPS ROLES)
 - URL: https://razzvanul.github.io/?role=liveops-ops
@@ -99,8 +99,8 @@ Before I ship any build, I run automated Playwright E2E/soak suites, strict Pyth
 - ID: homelab-cli-hub (Automation & Infra, Ongoing)
 - Kind: Ubuntu 26.04 LTS · Caddy, Tailscale Funnel, systemd & CLI Gateway
 - Stack: Ubuntu 26.04 LTS, Caddy, Tailscale Funnel, systemd, Bash
-- Summary: I run an Ubuntu 26.04 LTS server on a Lenovo ThinkCentre M700 with Caddy + Tailscale Funnel, an atomic symlink release switcher (:8081 → :8080), CLI web gateway, and systemd timers.
-- Metrics: Lenovo M700 · Staging (:8081) → Prod (:8080) instant rollback
+- Summary: I run an Ubuntu 26.04 LTS server on dedicated homelab hardware with Caddy + Tailscale Funnel, an atomic symlink release switcher (staging → prod), CLI web gateway, and systemd timers.
+- Metrics: Ubuntu 26.04 LTS · Staging → Prod instant atomic rollback
 
 ### StreamPulse — Multi-Platform IPTV Suite (MULTI-PLATFORM)
 - ID: streampulse (Product, 2026)
@@ -164,7 +164,7 @@ Before I ship any build, I run automated Playwright E2E/soak suites, strict Pyth
 - TypeScript, React 19, Kotlin, HTML5 & SQL / BI [Production Build]: StreamPulse (TS/Fastify/Kotlin Compose), Quizazo (vanilla JS PWA), plus MIS SQL / Power BI
 
 ### Systems & Infra
-- Linux (Ubuntu 26.04 LTS), Caddy, Tailscale & systemd [Production Build]: Self-hosted web delivery, atomic pp release switcher (:8081 -> :8080) & systemd timers
+- Linux (Ubuntu 26.04 LTS), Caddy, Tailscale & systemd [Production Build]: Self-hosted web delivery, atomic staging-to-production symlink switcher & systemd timers
 - Cloudflare Edge Caching & RUM Analytics [Production Build]: Live delivery & edge analytics for quizazo.app across 8+ countries
 
 ### AI-First Workflow

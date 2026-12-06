@@ -20,7 +20,7 @@ export interface EmployerTargetProfile {
 }
 
 export const CONTRACT_MODE_LABELS: Record<ContractModeId, string> = {
-  remote: 'Open to Remote · Full-Time, Part-Time or Project-Based',
+  remote: 'Open to Remote · Part-Time / Contract Now · Full-Time Apr 2027 (EET)',
   'full-time': 'Remote Full-Time · EU / EET (UTC+2)',
   'part-time': 'Remote Part-Time · EU / EET (UTC+2)',
   contract: 'Project-Based / Contract · Remote EU / EET',
@@ -150,7 +150,7 @@ export const EMPLOYER_PRESETS: EmployerTargetProfile[] = [
     whyFitBullets: [
       'Built 9 Playwright browser/network soak suites + Python compile guards (8,000+ rows, exit 1).',
       'Saved 4h/day lead coordination & ~8h/day per team with internal Python/JS workflow telemetry.',
-      'Self-hosted quizazo.app on Ubuntu 26.04 LTS + Caddy + Tailscale with atomic rollback (:8081 → :8080).',
+      'Self-hosted quizazo.app on Ubuntu 26.04 LTS + Caddy + Tailscale with atomic staging-to-prod rollback.',
     ],
     outreachHook:
       'Autonomous SDET & Tool Builder (EU/EET) — Playwright automation, Python verification scripts, and ~9 web apps built.',

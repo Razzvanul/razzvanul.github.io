@@ -415,6 +415,9 @@ export function TwoColumnTrack({
               <a
                 key={zone.id}
                 href={`#${zone.id}`}
+                onClick={() => {
+                  if (zone.id === 'gate') setGateOpen(true);
+                }}
                 className={`shrink-0 rounded-md px-2.5 py-1 font-medium transition ${
                   isActive
                     ? 'bg-[#E06C44] text-[#0A0C10]'
@@ -432,27 +435,40 @@ export function TwoColumnTrack({
         {/* CALM STICKY LEFT RAIL — Intuitive Navigation, Zero Header Clutter */}
         <header className="lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-[35%] lg:flex-col lg:justify-between lg:overflow-y-auto lg:py-12">
           <div>
-            <div className="mb-6 hidden flex-wrap items-center justify-between gap-2 border-b border-[#1E2533]/80 pb-3 lg:flex">
-              <button
-                type="button"
-                onClick={onBackToRoles}
-                className="inline-flex items-center gap-1.5 font-mono-quiet text-xs text-[#9BA6B8] transition hover:text-[#E06C44] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E06C44]"
-              >
-                <ArrowLeft className="h-3.5 w-3.5" />
-                All Roles
-              </button>
-              <select
-                aria-label="Switch active role lens"
-                value={activeLens.id}
-                onChange={(e) => onSelectRole(e.target.value as RoleId)}
-                className="rounded border border-[#1E2533] bg-[#11151D] px-2 py-1 font-mono-quiet text-[11px] text-[#E6EAF2] transition hover:border-[#2F3B52] focus:border-[#E06C44] focus:outline-none"
-              >
-                {ROLE_LENSES.map((r) => (
-                  <option key={r.id} value={r.id}>
-                    {r.index} · {r.shortLabel}
-                  </option>
-                ))}
-              </select>
+            <div className="mb-5 hidden space-y-2.5 border-b border-[#1E2533]/80 pb-4 lg:block">
+              <div className="flex items-center justify-between gap-2">
+                <button
+                  type="button"
+                  onClick={onBackToRoles}
+                  className="inline-flex items-center gap-1.5 font-mono-quiet text-xs text-[#9BA6B8] transition hover:text-[#E06C44] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E06C44]"
+                >
+                  <ArrowLeft className="h-3.5 w-3.5" />
+                  All Roles
+                </button>
+                <span className="font-mono-quiet text-[10px] uppercase tracking-wider text-[#8D99AE]">
+                  Switch View
+                </span>
+              </div>
+              <div className="flex flex-wrap gap-1.5" role="group" aria-label="Switch active role lens">
+                {ROLE_LENSES.map((r) => {
+                  const isActiveLens = r.id === activeLens.id;
+                  return (
+                    <button
+                      key={r.id}
+                      type="button"
+                      onClick={() => onSelectRole(r.id)}
+                      aria-pressed={isActiveLens}
+                      className={`rounded-md border px-2 py-1 font-mono-quiet text-[11px] transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E06C44] ${
+                        isActiveLens
+                          ? 'border-[#E06C44] bg-[#E06C44]/15 font-semibold text-[#E6EAF2]'
+                          : 'border-[#1E2533] bg-[#11151D]/80 text-[#9BA6B8] hover:border-[#2F3B52] hover:text-[#E6EAF2]'
+                      }`}
+                    >
+                      {r.index} {r.shortLabel}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
             <div className="space-y-2.5">
@@ -463,14 +479,14 @@ export function TwoColumnTrack({
               <p className="max-w-sm text-sm leading-relaxed text-[#9BA6B8]">{activeLens.bio}</p>
               <div className="space-y-0.5 pt-1 font-mono-quiet text-[11px] text-[#8D99AE]">
                 <p className="font-medium text-[#E06C44]">
-                  Remote · Full-Time · Part-Time · Project-Based
+                  Remote · Part-Time / Contract Now · Full-Time Apr 2027
                 </p>
-                <p>Cluj-Napoca (EET / UTC+2) · English C2 · Ready for solo &amp; embedded teams</p>
+                <p>Cluj-Napoca (EET / UTC+2) · English C2 · Solo &amp; embedded teams</p>
               </div>
             </div>
 
             {/* Clean ScrollSpy Anchors */}
-            <nav aria-label="Portfolio sections" className="mt-8 hidden lg:block">
+            <nav aria-label="Portfolio sections" className="mt-7 hidden lg:block">
               <ul className="space-y-2.5 text-xs font-medium tracking-wide">
                 {NAV_ZONES.map((zone) => {
                   const isActive = activeSection === zone.id;
@@ -478,6 +494,9 @@ export function TwoColumnTrack({
                     <li key={zone.id}>
                       <a
                         href={`#${zone.id}`}
+                        onClick={() => {
+                          if (zone.id === 'gate') setGateOpen(true);
+                        }}
                         className={`group inline-flex items-center gap-3 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E06C44] ${
                           isActive ? 'text-[#E6EAF2]' : 'text-[#8D99AE] hover:text-[#E6EAF2]'
                         }`}
@@ -575,7 +594,7 @@ export function TwoColumnTrack({
                 Availability &amp; Platforms
               </h2>
               <span className="font-mono-quiet text-[11px] text-[#8D99AE]">
-                Remote · Full-Time · Part-Time · Project-Based
+                Part-Time / Contract Now · Full-Time Apr 2027
               </span>
             </div>
 

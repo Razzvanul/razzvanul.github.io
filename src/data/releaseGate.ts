@@ -17,7 +17,7 @@ interface BuildGuardSample {
 
 export const RELEASE_GATE_DATA = {
   target: 'quizazo.app',
-  pipeline: 'build.py -> verify_facts.py -> playwright test -> pp stage (:8081) -> pp use (:8080)',
+  pipeline: 'build.py -> verify_facts.py -> playwright test -> stage -> prod (atomic rollback)',
   budget: 'Under 250 KB gzip budget',
   availabilityNote:
     'Private production repository — full Playwright code walkthrough & HTML trace reports available upon recruiter / technical interview request.',
@@ -111,7 +111,7 @@ export const RELEASE_GATE_DATA = {
         '[verify_facts.py] 8,000+ rows schema-valid · 0 duplicate prompt hashes',
         '[build.py]        0 dev markers · content-hashed shards written (q/*.json)',
         '[seo_pages.py]    Generated static landing pages, sitemap.xml, and /llms.txt',
-        '[budget]          Total bundle under <250 KB gzip limit · Ready for pp stage (:8081)',
+        '[budget]          Total bundle under <250 KB gzip limit · Ready for staging promotion',
       ],
     },
   ] satisfies BuildGuardSample[],

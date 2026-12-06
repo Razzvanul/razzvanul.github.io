@@ -144,14 +144,14 @@ export function ProjectVisual({
             <div>
               <div className="text-[10px] text-[#34D399]">HOST STACK</div>
               <div className="text-[#E6EAF2]">
-                Ubuntu 26.04 LTS · Caddy + Tailscale Funnel · Lenovo ThinkCentre M700
+                Ubuntu 26.04 LTS · Caddy + Tailscale Funnel · Bare-Metal Linux Host
               </div>
             </div>
           </div>
 
           <div className="grid gap-2.5 sm:grid-cols-2">
             {[
-              ['Atomic Release Switcher (pp)', 'LAN Staging (:8081) -> Prod (:8080) + rollback'],
+              ['Atomic Release Switcher', 'Staging verification -> Prod symlink + instant rollback'],
               ['Unified CLI Web UI', 'Browser control plane for headless tools'],
               ['systemd Timers', 'Scheduled verification & background jobs'],
               ['Cloudflare Edge', 'SSL termination, caching & RUM telemetry'],

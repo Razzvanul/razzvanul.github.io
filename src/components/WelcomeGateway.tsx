@@ -249,9 +249,14 @@ export function WelcomeGateway({
             <h2 className="font-mono-quiet text-xs font-semibold uppercase tracking-wider text-[#E6EAF2]">
               Select the role you’re hiring me for
             </h2>
-            <span className="text-xs text-[#8D99AE]">
-              Same 6-year career, filtered to your team’s priorities
-            </span>
+            <button
+              type="button"
+              onClick={() => onEnterRole(activeTarget?.recommendedRoleId ?? 'sdet')}
+              className="inline-flex items-center gap-1 font-mono-quiet text-xs text-[#E06C44] transition hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E06C44]"
+            >
+              Browse full portfolio
+              <ArrowRight className="h-3 w-3" />
+            </button>
           </div>
 
           <div className="grid grid-cols-1 items-start gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
