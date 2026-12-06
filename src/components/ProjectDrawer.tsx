@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, FileText, Mail, Maximize2, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, FileCheck2, FileText, Mail, Maximize2, X } from 'lucide-react';
 import type { ProjectDeepDive } from '../data/portfolio';
 import { useDialogA11y } from '../hooks/useDialogA11y';
 import { ProjectVisual } from './ProjectVisual';
@@ -9,6 +9,7 @@ export interface DrawerProjectPayload {
   title: string;
   subtitle: string;
   url?: string;
+  qaReportPdf?: string;
   stack: string[];
   deepDive: ProjectDeepDive;
 }
@@ -167,12 +168,26 @@ function DrawerBody({
       <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-[#1E2533] pt-4">
         {project.url ? (
           <>
-            {onOpenCv && (
-              <button type="button" onClick={onOpenCv} className="btn-secondary">
-                <FileText className="h-3.5 w-3.5 text-[#E06C44]" />
-                Open CV / PDF
-              </button>
-            )}
+            <div className="flex flex-wrap items-center gap-2">
+              {onOpenCv && (
+                <button type="button" onClick={onOpenCv} className="btn-secondary">
+                  <FileText className="h-3.5 w-3.5 text-[#E06C44]" />
+                  Open CV / PDF
+                </button>
+              )}
+              {project.qaReportPdf && (
+                <a
+                  href={project.qaReportPdf}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-secondary border-[#34D399]/35 hover:border-[#34D399]"
+                >
+                  <FileCheck2 className="h-3.5 w-3.5 text-[#34D399]" />
+                  QA Report (PDF)
+                  <ArrowUpRight className="h-3 w-3" />
+                </a>
+              )}
+            </div>
             <a
               href={project.url}
               target="_blank"
@@ -189,6 +204,18 @@ function DrawerBody({
               Private / NDA work — happy to walk through this in an interview.
             </span>
             <div className="flex flex-wrap items-center gap-2">
+              {project.qaReportPdf && (
+                <a
+                  href={project.qaReportPdf}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-secondary border-[#34D399]/35 hover:border-[#34D399]"
+                >
+                  <FileCheck2 className="h-3.5 w-3.5 text-[#34D399]" />
+                  QA Report (PDF)
+                  <ArrowUpRight className="h-3 w-3" />
+                </a>
+              )}
               {onOpenCv && (
                 <button type="button" onClick={onOpenCv} className="btn-secondary">
                   <FileText className="h-3.5 w-3.5 text-[#E06C44]" />

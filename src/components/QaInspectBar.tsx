@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link2, X } from 'lucide-react';
+import { ArrowUpRight, FileCheck2, Link2, X } from 'lucide-react';
 
 interface QaInspectBarProps {
   enabled: boolean;
@@ -152,6 +152,16 @@ export function QaInspectBar({ enabled, onClose, onOpenTargetBuilder }: QaInspec
         </span>
       </div>
       <div className="flex items-center gap-2">
+        <a
+          href="./reports/razvan-portfolio-qa-report.pdf"
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-1 rounded border border-[#34D399]/40 bg-[#11151D] px-2 py-1 text-[11px] text-[#34D399] transition hover:border-[#34D399]"
+        >
+          <FileCheck2 className="h-3 w-3" />
+          QA Report (PDF)
+          <ArrowUpRight className="h-2.5 w-2.5" />
+        </a>
         {onOpenTargetBuilder && isLocalEnv && (
           <button
             type="button"

@@ -53,9 +53,59 @@ interface BuiltProject {
   stack: string[];
   metrics?: string;
   url?: string;
+  qaReportPdf?: string;
   availabilityNote?: string;
   deepDive: ProjectDeepDive;
 }
+
+export interface QaReportCard {
+  id: string;
+  projectTitle: string;
+  targetLabel: string;
+  badge: string;
+  summary: string;
+  pdfPath: string;
+  projectId?: string;
+  recommendedRoleId: RoleId;
+  externalUrl?: string;
+}
+
+export const QA_SHOWCASE_REPORTS: QaReportCard[] = [
+  {
+    id: 'portfolio-qa',
+    projectTitle: 'Portfolio Site & QA Engine',
+    targetLabel: 'razzvanul.github.io',
+    badge: 'SELF-VERIFIED',
+    summary:
+      'TypeScript/Vite build, privacy/secrets scan, JSON-LD check, Desktop & Mobile viewport QA + reusable PDF template.',
+    pdfPath: './reports/razvan-portfolio-qa-report.pdf',
+    recommendedRoleId: 'sdet',
+    externalUrl: 'https://razzvanul.github.io',
+  },
+  {
+    id: 'quizazo-qa',
+    projectTitle: 'Quizazo Football PWA',
+    targetLabel: 'quizazo.app · v11.8.3',
+    badge: 'LIVE PROJECT',
+    summary:
+      '8,821 trivia rows verified (0 problems), 208 KiB gzip, security headers, 8 offline shards & 5-screen responsive QA.',
+    pdfPath: './reports/quizazo-qa-report.pdf',
+    projectId: 'quizazo',
+    recommendedRoleId: 'sdet',
+    externalUrl: 'https://quizazo.app',
+  },
+  {
+    id: 'streampulse-qa',
+    projectTitle: 'StreamPulse IPTV Suite',
+    targetLabel: 'v0.1.0 · 4 Clients',
+    badge: 'MULTI-PLATFORM',
+    summary:
+      '3-workspace tsc pass, 19/19 Vitest (FFmpeg transmux & 402 refresh), 13,977 mock channels & Desktop/Mobile PWA QA.',
+    pdfPath: './reports/streampulse-qa-report.pdf',
+    projectId: 'streampulse',
+    recommendedRoleId: 'app-builder',
+  },
+];
 
 export type RoleId =
   | 'game-qa'
@@ -191,6 +241,7 @@ export const PORTFOLIO_DATA = {
     name: 'Quizazo',
     status: 'LIVE PROJECT' as ProjectStatus,
     url: 'https://quizazo.app',
+    qaReportPdf: './reports/quizazo-qa-report.pdf',
     domain: 'quizazo.app',
     tagline: 'Retro pixel football quiz & multiplayer party game—built and self-hosted solo.',
     description:
@@ -269,6 +320,7 @@ export const PORTFOLIO_DATA = {
       status: 'LIVE PROJECT',
       kind: 'Playwright · E2E, Visual, Offline PWA & Multiplayer Soak',
       period: '2026',
+      qaReportPdf: './reports/quizazo-qa-report.pdf',
       summary:
         'I built 9 automated Node/Playwright suites checking Quizazo releases across mobile/desktop viewports, offline CacheStorage, visual bounds, and 8-player room sync.',
       details: [
@@ -407,6 +459,7 @@ export const PORTFOLIO_DATA = {
       status: 'MULTI-PLATFORM',
       kind: 'React 19 PWA · Fastify Proxy + FFmpeg · Kotlin Android & Google TV',
       period: '2026',
+      qaReportPdf: './reports/streampulse-qa-report.pdf',
       summary:
         'I built a multi-platform IPTV suite across Desktop Web, iPhone Safari PWA, Android Phone, and Google TV sharing a single ProviderAdapter contract.',
       details: [

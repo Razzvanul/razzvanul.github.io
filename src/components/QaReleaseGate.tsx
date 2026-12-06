@@ -1,5 +1,6 @@
 import { useId, useState } from 'react';
-import { CheckCircle2, ShieldAlert, Terminal } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, FileCheck2, ShieldAlert, Terminal } from 'lucide-react';
+import { QA_SHOWCASE_REPORTS } from '../data/portfolio';
 import { RELEASE_GATE_DATA } from '../data/releaseGate';
 
 type GateTab = 'playwright' | 'guards';
@@ -164,6 +165,26 @@ export function QaReleaseGate({ defaultTab = 'playwright' }: { defaultTab?: Gate
           </div>
         </div>
       )}
+
+      {/* Showcase QA Reports Strip */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#1E2533] bg-[#0D1017] px-4 py-2.5 text-[11px]">
+        <span className="font-mono-quiet text-[#8D99AE]">QA Showcase Reports (PDF):</span>
+        <div className="flex flex-wrap items-center gap-2">
+          {QA_SHOWCASE_REPORTS.map((rep) => (
+            <a
+              key={rep.id}
+              href={rep.pdfPath}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 rounded border border-[#1E2533] bg-[#11151D] px-2 py-0.5 font-mono-quiet text-[#9BA6B8] transition hover:border-[#34D399]/60 hover:text-[#34D399]"
+            >
+              <FileCheck2 className="h-3 w-3 text-[#34D399]" />
+              {rep.projectTitle.split(' ')[0]}
+              <ArrowUpRight className="h-2.5 w-2.5" />
+            </a>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }

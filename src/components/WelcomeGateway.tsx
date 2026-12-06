@@ -1,11 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, Check, Copy, FileText, Github, Mail, Terminal } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, Copy, FileCheck2, FileText, Github, Layers, Mail, Terminal } from 'lucide-react';
 import {
   CONTRACT_MODE_LABELS,
   ContractModeId,
   EmployerTargetProfile,
 } from '../data/employerTargets';
-import { PORTFOLIO_DATA, ROLE_LENSES, RoleId, RoleLens } from '../data/portfolio';
+import {
+  PORTFOLIO_DATA,
+  QA_SHOWCASE_REPORTS,
+  ROLE_LENSES,
+  RoleId,
+  RoleLens,
+} from '../data/portfolio';
 import { AmbientBackdrop } from './AmbientBackdrop';
 import { TargetHandshakeBanner } from './TargetHandshakeBanner';
 import { Tooltip } from './Tooltip';
@@ -15,6 +21,8 @@ interface WelcomeGatewayProps {
   contractMode?: ContractModeId;
   onClearTarget?: () => void;
   onEnterRole: (roleId: RoleId) => void;
+  onOpenProject: (projectId: string, roleId?: RoleId) => void;
+  onBrowseSection: (section: 'projects' | 'gate', roleId?: RoleId) => void;
   onOpenCv: () => void;
   qaInspectOpen: boolean;
   onToggleQaInspect: () => void;
@@ -27,6 +35,8 @@ export function WelcomeGateway({
   contractMode = 'remote',
   onClearTarget,
   onEnterRole,
+  onOpenProject,
+  onBrowseSection,
   onOpenCv,
   qaInspectOpen,
   onToggleQaInspect,
@@ -211,6 +221,14 @@ export function WelcomeGateway({
               <FileText className="h-3.5 w-3.5" />
               Download / Print CV
             </button>
+            <button
+              type="button"
+              onClick={() => onBrowseSection('projects')}
+              className="btn-secondary border-[#E06C44]/40 hover:border-[#E06C44]"
+            >
+              <Layers className="h-3.5 w-3.5 text-[#E06C44]" />
+              Shipped Projects (5)
+            </button>
             <a href={`mailto:${identity.email}`} className="btn-secondary">
               <Mail className="h-3.5 w-3.5 text-[#E06C44]" />
               Email Me
@@ -240,10 +258,131 @@ export function WelcomeGateway({
           </div>
         )}
 
+        {/* Tangible Proof & Shipped Projects Directly Accessible from Home */}
+        <section
+          id="home-projects"
+          aria-label="Shipped projects and QA showcase reports"
+          className="hero-stagger-4 mt-8 sm:mt-9"
+        >
+          <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+            <h2 className="font-mono-quiet text-xs font-semibold uppercase tracking-wider text-[#E6EAF2]">
+              Tangible Proof · Projects &amp; QA Showcase Reports
+            </h2>
+            <button
+              type="button"
+              onClick={() => onBrowseSection('projects')}
+              className="inline-flex items-center gap-1 font-mono-quiet text-xs text-[#E06C44] transition hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E06C44]"
+            >
+              View all 5 builds &amp; schematics
+              <ArrowRight className="h-3 w-3" />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 gap-3 lg:grid-cols-3">
+            {QA_SHOWCASE_REPORTS.map((item) => (
+              <article
+                key={item.id}
+                className="flex min-w-0 flex-col justify-between gap-3 rounded-xl border border-[#1E2533] bg-[#11151D]/85 p-4 transition hover:border-[#2F3B52]"
+              >
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono-quiet text-[10px] font-medium text-[#8D99AE]">
+                      {item.targetLabel}
+                    </span>
+                    <span
+                      className={`rounded border px-1.5 py-0.5 font-mono-quiet text-[10px] ${
+                        item.badge === 'LIVE PROJECT' || item.badge === 'SELF-VERIFIED'
+                          ? 'border-[#34D399]/30 bg-[#34D399]/10 text-[#34D399]'
+                          : 'border-[#2F3B52] bg-[#0A0C10] text-[#9BA6B8]'
+                      }`}
+                    >
+                      {item.badge}
+                    </span>
+                  </div>
+                  <h3 className="font-display text-sm font-semibold text-[#E6EAF2]">
+                    {item.projectTitle}
+                  </h3>
+                  <p className="text-xs leading-relaxed text-[#9BA6B8]">{item.summary}</p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2 border-t border-[#1E2533]/80 pt-2.5 text-[11px]">
+                  {item.projectId ? (
+                    <button
+                      type="button"
+                      onClick={() => onOpenProject(item.projectId!, item.recommendedRoleId)}
+                      className="inline-flex items-center gap-1 rounded-md border border-[#E06C44]/50 bg-[#E06C44]/10 px-2.5 py-1 font-medium text-[#E6EAF2] transition hover:bg-[#E06C44]/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E06C44]"
+                    >
+                      Architecture
+                      <ArrowRight className="h-3 w-3 text-[#E06C44]" />
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => onBrowseSection('gate', item.recommendedRoleId)}
+                      className="inline-flex items-center gap-1 rounded-md border border-[#E06C44]/50 bg-[#E06C44]/10 px-2.5 py-1 font-medium text-[#E6EAF2] transition hover:bg-[#E06C44]/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E06C44]"
+                    >
+                      Release Gate
+                      <ArrowRight className="h-3 w-3 text-[#E06C44]" />
+                    </button>
+                  )}
+
+                  <a
+                    href={item.pdfPath}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 rounded-md border border-[#2F3B52] bg-[#0A0C10]/85 px-2.5 py-1 font-mono-quiet text-[#E6EAF2] transition hover:border-[#34D399]/60 hover:text-[#34D399] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E06C44]"
+                  >
+                    <FileCheck2 className="h-3 w-3 text-[#34D399]" />
+                    QA PDF
+                  </a>
+
+                  {item.externalUrl && item.projectId && (
+                    <a
+                      href={item.externalUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="ml-auto inline-flex items-center gap-0.5 font-mono-quiet text-[#9BA6B8] transition hover:text-[#E6EAF2]"
+                    >
+                      Live
+                      <ArrowUpRight className="h-3 w-3" />
+                    </a>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+
+          {/* 1-Click Direct Jump Chips for Additional Builds & NDA Tooling */}
+          <div className="mt-3 flex flex-wrap items-center gap-2 text-[11px]">
+            <span className="font-mono-quiet text-[#8D99AE]">More builds:</span>
+            <button
+              type="button"
+              onClick={() => onOpenProject('quizazo-qa-suite', 'sdet')}
+              className="rounded-md border border-[#1E2533] bg-[#11151D]/70 px-2.5 py-1 font-mono-quiet text-[#9BA6B8] transition hover:border-[#E06C44]/60 hover:text-[#E6EAF2]"
+            >
+              Playwright 9-Suite Gate →
+            </button>
+            <button
+              type="button"
+              onClick={() => onOpenProject('live-events-manager', 'liveops-ops')}
+              className="rounded-md border border-[#1E2533] bg-[#11151D]/70 px-2.5 py-1 font-mono-quiet text-[#9BA6B8] transition hover:border-[#E06C44]/60 hover:text-[#E6EAF2]"
+            >
+              Scopely Live Events Manager (~8h/d saved) →
+            </button>
+            <button
+              type="button"
+              onClick={() => onOpenProject('homelab-cli-hub', 'devex-tools')}
+              className="rounded-md border border-[#1E2533] bg-[#11151D]/70 px-2.5 py-1 font-mono-quiet text-[#9BA6B8] transition hover:border-[#E06C44]/60 hover:text-[#E6EAF2]"
+            >
+              Ubuntu 26.04 LTS Atomic Release Hub →
+            </button>
+          </div>
+        </section>
+
         {/* Visual Role Cards — Hover Pause (~240ms) Smoothly Opens a Mini Extended View */}
         <section
           aria-label="Select the role you're hiring me for"
-          className="hero-stagger-4 mt-10 sm:mt-11"
+          className="hero-stagger-4 mt-9 sm:mt-10"
         >
           <div className="mb-3.5 flex flex-wrap items-baseline justify-between gap-2">
             <h2 className="font-mono-quiet text-xs font-semibold uppercase tracking-wider text-[#E6EAF2]">

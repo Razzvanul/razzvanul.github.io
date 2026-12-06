@@ -49,6 +49,10 @@ function buildSearchString(state: UrlState): string {
 function App() {
   const [urlState, setUrlState] = useState<UrlState>(() => parseUrlState());
   const [qaInspectOpen, setQaInspectOpen] = useState(false);
+  const [pendingSection, setPendingSection] = useState<'projects' | 'gate' | null>(() => {
+    const hash = window.location.hash.replace('#', '');
+    return hash === 'projects' || hash === 'gate' ? hash : null;
+  });
 
   useEffect(() => {
     const onPopState = () => {
@@ -68,11 +72,25 @@ function App() {
   const activeTarget = resolveEmployerTarget(urlState.targetParam, urlState.roleId);
 
   const handleEnterRole = (roleId: RoleId) => {
+    setPendingSection(null);
     navigateUrl({ ...urlState, roleId, projectId: null, cvOpen: false });
     window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
+  const handleEnterProject = (projectId: string, roleId?: RoleId) => {
+    const chosenRole = roleId ?? activeTarget?.recommendedRoleId ?? 'sdet';
+    setPendingSection('projects');
+    navigateUrl({ ...urlState, roleId: chosenRole, projectId, cvOpen: false });
+  };
+
+  const handleBrowseSection = (section: 'projects' | 'gate', roleId?: RoleId) => {
+    const chosenRole = roleId ?? activeTarget?.recommendedRoleId ?? 'sdet';
+    setPendingSection(section);
+    navigateUrl({ ...urlState, roleId: chosenRole, projectId: null, cvOpen: false });
+  };
+
   const handleBackToRoles = () => {
+    setPendingSection(null);
     navigateUrl({ ...urlState, roleId: null, projectId: null, cvOpen: false });
     window.scrollTo({ top: 0, behavior: 'auto' });
   };
@@ -117,6 +135,8 @@ function App() {
           onSelectRole={handleEnterRole}
           drawerProjectId={urlState.projectId}
           onChangeDrawerProject={handleChangeProject}
+          initialSection={pendingSection}
+          onConsumedInitialSection={() => setPendingSection(null)}
           onOpenCv={() => handleToggleCv(true)}
           qaInspectOpen={qaInspectOpen}
           onToggleQaInspect={() => setQaInspectOpen((v) => !v)}
@@ -127,6 +147,8 @@ function App() {
           contractMode={urlState.contractMode}
           onClearTarget={handleClearTarget}
           onEnterRole={handleEnterRole}
+          onOpenProject={handleEnterProject}
+          onBrowseSection={handleBrowseSection}
           onOpenCv={() => handleToggleCv(true)}
           qaInspectOpen={qaInspectOpen}
           onToggleQaInspect={() => setQaInspectOpen((v) => !v)}

@@ -6,6 +6,7 @@ import {
   ChevronDown,
   Copy,
   Download,
+  FileCheck2,
   FileCode2,
   FileText,
   Github,
@@ -78,6 +79,8 @@ interface TwoColumnTrackProps {
   onSelectRole: (roleId: RoleId) => void;
   drawerProjectId: string | null;
   onChangeDrawerProject: (projectId: string | null) => void;
+  initialSection?: 'projects' | 'gate' | null;
+  onConsumedInitialSection?: () => void;
   onOpenCv: () => void;
   qaInspectOpen: boolean;
   onToggleQaInspect: () => void;
@@ -92,6 +95,8 @@ export function TwoColumnTrack({
   onSelectRole,
   drawerProjectId,
   onChangeDrawerProject,
+  initialSection = null,
+  onConsumedInitialSection,
   onOpenCv,
   qaInspectOpen,
   onToggleQaInspect,
@@ -107,7 +112,7 @@ export function TwoColumnTrack({
 
   const [activeSection, setActiveSection] = useState<SectionId>('about');
   const [scrollProgress, setScrollProgress] = useState(0);
-  const [gateOpen, setGateOpen] = useState(false);
+  const [gateOpen, setGateOpen] = useState(() => initialSection === 'gate');
   const [expFilter, setExpFilter] = useState<'All' | PlatformTag>(
     () => activeTarget?.defaultExpFilter ?? activeLens.defaultExpFilter,
   );
@@ -134,11 +139,23 @@ export function TwoColumnTrack({
     setExpFilter(activeTarget?.defaultExpFilter ?? activeLens.defaultExpFilter);
     setExpandedJobId(activeTarget?.defaultExpandedJobId ?? activeLens.defaultExpandedJobId);
     setExpandedProjectId(null);
-    setGateOpen(false);
     setProjectFilter('All');
     setSkillFilter('All');
     setOpenSkillCategories([activeLens.skillCategoryOrder[0] ?? 'QA & Verification']);
   }, [activeLens, activeTarget]);
+
+  useEffect(() => {
+    if (!initialSection) return;
+    if (initialSection === 'gate') setGateOpen(true);
+    const raf1 = window.requestAnimationFrame(() => {
+      const targetEl = document.getElementById(initialSection);
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      onConsumedInitialSection?.();
+    });
+    return () => window.cancelAnimationFrame(raf1);
+  }, [initialSection, onConsumedInitialSection]);
 
   const orderedBuiltProjects = useMemo(() => {
     return [...builtProjects].sort((a, b) => {
@@ -155,6 +172,7 @@ export function TwoColumnTrack({
         title: `${featuredProject.name} (${featuredProject.domain})`,
         subtitle: featuredProject.tagline,
         url: featuredProject.url,
+        qaReportPdf: featuredProject.qaReportPdf,
         stack: ['Vanilla JS', 'Python Build', 'Playwright', 'Caddy', 'Tailscale', 'Cloudflare'],
         deepDive: featuredProject.deepDive,
       },
@@ -163,6 +181,7 @@ export function TwoColumnTrack({
         title: p.name,
         subtitle: `${p.status} · ${p.kind}`,
         url: p.url,
+        qaReportPdf: p.qaReportPdf,
         stack: p.stack,
         deepDive: p.deepDive,
       })),
@@ -934,7 +953,7 @@ export function TwoColumnTrack({
                     ))}
                   </div>
 
-                  <div className="pt-1">
+                  <div className="flex flex-wrap items-center gap-2.5 pt-1">
                     <button
                       type="button"
                       onClick={() => onChangeDrawerProject(featuredProject.id)}
@@ -943,6 +962,18 @@ export function TwoColumnTrack({
                       <Layers className="h-3.5 w-3.5 text-[#E06C44]" />
                       See Architecture &amp; Live Metrics
                     </button>
+                    {featuredProject.qaReportPdf && (
+                      <a
+                        href={featuredProject.qaReportPdf}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="btn-secondary border-[#34D399]/35 hover:border-[#34D399]"
+                      >
+                        <FileCheck2 className="h-3.5 w-3.5 text-[#34D399]" />
+                        QA Report (PDF)
+                        <ArrowUpRight className="h-3 w-3" />
+                      </a>
+                    )}
                   </div>
                 </div>
               </article>
@@ -1019,13 +1050,26 @@ export function TwoColumnTrack({
                             </span>
                           ))}
                         </div>
-                        <button
-                          type="button"
-                          onClick={() => onChangeDrawerProject(proj.id)}
-                          className="text-xs font-medium text-[#E06C44] transition hover:text-[#f08b68] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E06C44]"
-                        >
-                          How It Works →
-                        </button>
+                        <div className="flex flex-wrap items-center gap-3">
+                          {proj.qaReportPdf && (
+                            <a
+                              href={proj.qaReportPdf}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1 font-mono-quiet text-[11px] text-[#34D399] transition hover:underline"
+                            >
+                              <FileCheck2 className="h-3 w-3" />
+                              QA PDF
+                            </a>
+                          )}
+                          <button
+                            type="button"
+                            onClick={() => onChangeDrawerProject(proj.id)}
+                            className="text-xs font-medium text-[#E06C44] transition hover:text-[#f08b68] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E06C44]"
+                          >
+                            How It Works →
+                          </button>
+                        </div>
                       </div>
 
                       {isOpen && (
