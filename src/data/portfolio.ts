@@ -68,6 +68,7 @@ export interface QaReportCard {
   projectId?: string;
   recommendedRoleId: RoleId;
   externalUrl?: string;
+  demoLabel?: string;
 }
 
 export const QA_SHOWCASE_REPORTS: QaReportCard[] = [
@@ -93,6 +94,7 @@ export const QA_SHOWCASE_REPORTS: QaReportCard[] = [
     projectId: 'quizazo',
     recommendedRoleId: 'sdet',
     externalUrl: 'https://quizazo.app',
+    demoLabel: 'Demo 01:15',
   },
   {
     id: 'streampulse-qa',

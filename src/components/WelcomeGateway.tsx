@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, ArrowUpRight, Check, Copy, FileCheck2, FileText, Github, Layers, Mail, Terminal } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, Copy, FileCheck2, FileText, Github, Layers, Mail, Play, Terminal } from 'lucide-react';
 import {
   CONTRACT_MODE_LABELS,
   ContractModeId,
@@ -24,6 +24,7 @@ interface WelcomeGatewayProps {
   onOpenProject: (projectId: string, roleId?: RoleId) => void;
   onBrowseSection: (section: 'projects' | 'gate', roleId?: RoleId) => void;
   onOpenCv: () => void;
+  onOpenQuizazoDemo: () => void;
   qaInspectOpen: boolean;
   onToggleQaInspect: () => void;
 }
@@ -38,6 +39,7 @@ export function WelcomeGateway({
   onOpenProject,
   onBrowseSection,
   onOpenCv,
+  onOpenQuizazoDemo,
   qaInspectOpen,
   onToggleQaInspect,
 }: WelcomeGatewayProps) {
@@ -335,6 +337,17 @@ export function WelcomeGateway({
                     <FileCheck2 className="h-3 w-3 text-[#34D399]" />
                     QA PDF
                   </a>
+
+                  {item.demoLabel && (
+                    <button
+                      type="button"
+                      onClick={onOpenQuizazoDemo}
+                      className="inline-flex items-center gap-1 rounded-md border border-[#2F3B52] bg-[#0A0C10]/85 px-2.5 py-1 font-mono-quiet text-[#E6EAF2] transition hover:border-[#f97316] hover:text-[#f97316] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f97316]"
+                    >
+                      <Play className="h-3 w-3 text-[#f97316]" />
+                      {item.demoLabel}
+                    </button>
+                  )}
 
                   {item.externalUrl && item.projectId && (
                     <a

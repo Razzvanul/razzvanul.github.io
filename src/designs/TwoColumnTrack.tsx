@@ -12,6 +12,7 @@ import {
   Github,
   Layers,
   Mail,
+  Play,
   ShieldCheck,
   Terminal,
 } from 'lucide-react';
@@ -82,6 +83,7 @@ interface TwoColumnTrackProps {
   initialSection?: 'projects' | 'gate' | null;
   onConsumedInitialSection?: () => void;
   onOpenCv: () => void;
+  onOpenQuizazoDemo: () => void;
   qaInspectOpen: boolean;
   onToggleQaInspect: () => void;
 }
@@ -98,6 +100,7 @@ export function TwoColumnTrack({
   initialSection = null,
   onConsumedInitialSection,
   onOpenCv,
+  onOpenQuizazoDemo,
   qaInspectOpen,
   onToggleQaInspect,
 }: TwoColumnTrackProps) {
@@ -961,6 +964,14 @@ export function TwoColumnTrack({
                     >
                       <Layers className="h-3.5 w-3.5 text-[#E06C44]" />
                       See Architecture &amp; Live Metrics
+                    </button>
+                    <button
+                      type="button"
+                      onClick={onOpenQuizazoDemo}
+                      className="btn-secondary border-[#2F3B52] hover:border-[#f97316]"
+                    >
+                      <Play className="h-3.5 w-3.5 text-[#f97316]" />
+                      Demo 01:15
                     </button>
                     {featuredProject.qaReportPdf && (
                       <a

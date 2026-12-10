@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { CvModal } from './components/CvModal';
 import { QaInspectBar } from './components/QaInspectBar';
+import { QuizazoDemoModal } from './components/QuizazoDemoModal';
 import { TargetBuilderModal } from './components/TargetBuilderModal';
 import { WelcomeGateway } from './components/WelcomeGateway';
 import {
@@ -57,6 +58,7 @@ function buildSearchString(state: UrlState): string {
 function App() {
   const [urlState, setUrlState] = useState<UrlState>(() => parseUrlState());
   const [qaInspectOpen, setQaInspectOpen] = useState(false);
+  const [quizazoDemoOpen, setQuizazoDemoOpen] = useState(false);
   const [pendingSection, setPendingSection] = useState<'projects' | 'gate' | null>(() => {
     const hash = window.location.hash.replace('#', '');
     return hash === 'projects' || hash === 'gate' ? hash : null;
@@ -146,6 +148,7 @@ function App() {
           initialSection={pendingSection}
           onConsumedInitialSection={() => setPendingSection(null)}
           onOpenCv={() => handleToggleCv(true)}
+          onOpenQuizazoDemo={() => setQuizazoDemoOpen(true)}
           qaInspectOpen={qaInspectOpen}
           onToggleQaInspect={() => setQaInspectOpen((v) => !v)}
         />
@@ -158,10 +161,16 @@ function App() {
           onOpenProject={handleEnterProject}
           onBrowseSection={handleBrowseSection}
           onOpenCv={() => handleToggleCv(true)}
+          onOpenQuizazoDemo={() => setQuizazoDemoOpen(true)}
           qaInspectOpen={qaInspectOpen}
           onToggleQaInspect={() => setQaInspectOpen((v) => !v)}
         />
       )}
+
+      <QuizazoDemoModal
+        open={quizazoDemoOpen}
+        onClose={() => setQuizazoDemoOpen(false)}
+      />
 
       <CvModal
         open={urlState.cvOpen}
