@@ -28,96 +28,53 @@ export const CONTRACT_MODE_LABELS: Record<ContractModeId, string> = {
 
 export const EMPLOYER_PRESETS: EmployerTargetProfile[] = [
   {
-    slug: 'sportradar',
-    name: 'Sportradar',
-    sector: 'Real-Time Sports Data & Web QA',
+    slug: 'sdet-web',
+    name: 'Web & Playwright QA',
+    sector: 'Browser Automation, Data Guards & AI/AR Web',
     recommendedRoleId: 'sdet',
     defaultExpFilter: 'All',
-    defaultExpandedJobId: 'scopely-snoopgame',
+    defaultExpandedJobId: 'tencent',
     defaultGateTab: 'playwright',
     accentColor: '#34D399',
-    backdropSrc: './art/bg-radar-triage.jpg',
-    focusLine:
-      'Real-time client-server data integrity, Playwright E2E/soak suites, and football domain depth.',
-    whyFitBullets: [
-      'Built 9 Playwright E2E, visual & multi-client soak suites gating production deploys.',
-      'Extreme packet-loss, latency & client-server reconciliation QA on live multiplayer titles.',
-      'Solo-built quizazo.app (8,000+ fact-checked football records validated via Python guards).',
-    ],
-    outreachHook:
-      '6 yrs QA & SDET (EA, Tencent, Scopely Monopoly GO!) + Playwright E2E/soak suites & 8,000+ row sports data validation.',
-    isPreset: true,
-  },
-  {
-    slug: 'superbet',
-    name: 'Superbet',
-    sector: 'High-Traffic Sportsbook, Web & Mobile QA',
-    recommendedRoleId: 'sdet',
-    defaultExpFilter: 'iOS / Android',
-    defaultExpandedJobId: 'scopely-snoopgame',
-    defaultGateTab: 'playwright',
-    accentColor: '#E06C44',
     backdropSrc: './art/role-sdet.jpg',
     videoSrc: './art/verification-shield.mp4',
     focusLine:
-      'High-concurrency iOS/Android & Playwright automation with proven telemetry workflow tooling.',
+      'Playwright E2E/soak suites, Python compile-time data guards, and cross-browser exploratory QA.',
     whyFitBullets: [
-      'Scopely Monopoly GO! (~50 live events/mo): built Python/JS checks saving ~8h/day per team.',
-      '9 Playwright suites verifying mobile (375×812), desktop (1440×900), and offline storage.',
-      'Strong football domain product instinct (shipped quizazo.app to ~1.5k visitors across 8+ countries).',
+      'Built 9 Playwright browser, offline PWA & multi-client soak suites gating deploys.',
+      'Solo-built quizazo.app (8,000+ fact-checked records validated via Python exit-1 guards).',
+      'Senior QA on Tencent AI-gen / AR web workflows + Scopely tooling saving ~8h/day per team.',
     ],
     outreachHook:
-      'Cluj-based Senior QA / SDET — 6 yrs across Scopely Mobile Live-Ops, Tencent AI/AR web QA, and Playwright automation.',
+      'Cluj-based Senior QA / SDET — 6 yrs across EA, Scopely Monopoly GO!, Tencent AI/AR web QA, and Playwright automation.',
     isPreset: true,
   },
   {
-    slug: 'amber',
-    name: 'Amber Studio',
-    sector: 'Multi-Platform Game QA & Co-Dev',
+    slug: 'aaa-games',
+    name: 'AAA & Console QA',
+    sector: 'PC, Nintendo Switch & Gen 4/5 Certification',
     recommendedRoleId: 'game-qa',
     defaultExpFilter: 'Consoles G4/G5',
-    defaultExpandedJobId: 'snoopgame-cross',
+    defaultExpandedJobId: 'ea',
     defaultGateTab: 'playwright',
     accentColor: '#E06C44',
     backdropSrc: './art/role-game-qa.jpg',
     videoSrc: './art/role-game-qa.mp4',
     focusLine:
-      'Hands-on multi-studio QA across PC, Nintendo Switch, iOS/Android, and Gen 4/5 consoles.',
-    whyFitBullets: [
-      'Tested varied AAA, AA & indie builds across PC, Nintendo Switch, Mobile, and Gen 4/5 consoles.',
-      '3.5 years at EA covering BVT, concurrency, and official Sony/Microsoft TCR/TRC certification.',
-      'Promoted to Senior QA on Monopoly GO! and built dashboards used daily across a 6 → 20+ scaling team.',
-    ],
-    outreachHook:
-      '6 yrs Senior QA & Multi-Platform QA across PC, Nintendo Switch, PS4/PS5, Xbox & Mobile (EA, Scopely, Tencent).',
-    isPreset: true,
-  },
-  {
-    slug: 'ubisoft',
-    name: 'Ubisoft',
-    sector: 'AAA PC & Console Certification QA',
-    recommendedRoleId: 'game-qa',
-    defaultExpFilter: 'All',
-    defaultExpandedJobId: 'ea',
-    defaultGateTab: 'playwright',
-    accentColor: '#60A5FA',
-    backdropSrc: './art/role-game-qa.jpg',
-    videoSrc: './art/role-game-qa.mp4',
-    focusLine:
-      'AAA milestone verification, Unreal Engine network-degradation testing, and console compliance.',
+      'AAA milestone verification, Unreal network-degradation testing, and console compliance.',
     whyFitBullets: [
       '3.5 yrs AAA live-service QA at EA (Battlefield 2042, FIFA 23, FC 24, EURO 24 DLC, FC 25).',
-      'Senior Game & Web QA Engineer on active 6-mo Tencent contract (2 AAA titles + AI/AR web QA).',
-      'Isolated client-server desyncs and memory leaks under extreme packet loss with external engineers.',
+      'Tested PC, Switch, Mobile & Gen 4/5 consoles plus Senior AAA QA at Tencent.',
+      'Isolated client-server desyncs and memory leaks under extreme packet loss.',
     ],
     outreachHook:
       'Senior Game QA Engineer — 4 yrs Console TCR/TRC certification + Senior AAA verification (Scopely & Tencent).',
     isPreset: true,
   },
   {
-    slug: 'gameloft',
-    name: 'Gameloft',
-    sector: 'Cluj / Remote Cross-Platform & Live-Ops',
+    slug: 'liveops-mobile',
+    name: 'Mobile Live-Ops QA',
+    sector: 'High-Cadence Events, Risk Alerts & Tooling',
     recommendedRoleId: 'liveops-ops',
     defaultExpFilter: 'iOS / Android',
     defaultExpandedJobId: 'scopely-snoopgame',
@@ -125,23 +82,23 @@ export const EMPLOYER_PRESETS: EmployerTargetProfile[] = [
     accentColor: '#F59E0B',
     backdropSrc: './art/role-perf.jpg',
     focusLine:
-      'High-cadence mobile & Switch live-ops quality, defect-clustering alerts, and QA tooling.',
+      'High-cadence mobile live-ops quality, defect-clustering alerts, and QA dashboards.',
     whyFitBullets: [
       'Managed release QA for ~50 Monopoly GO! live events/month as embedded team scaled 6 → 20+.',
-      'Tested iOS, Android, Nintendo Switch & PC multiplatform games across varied team sizes.',
-      'Cluj-Napoca based, fluent English C2, ready for remote, hybrid, or project-based collaboration.',
+      'Built Python/JS Live Events Manager saving 4h/day per lead and ~8h/day per team.',
+      'B.Sc. MIS (SQL, Power BI) · fluent English C2 · remote EU/EET availability.',
     ],
     outreachHook:
-      'Cluj-based Senior QA (Scopely Monopoly GO! Live-Ops + Switch/Mobile/PC) — built internal tools saving ~8h/day per team.',
+      'Senior Mobile Live-Ops QA (Scopely Monopoly GO!) — built internal workflow tooling saving ~8h/day per team.',
     isPreset: true,
   },
   {
-    slug: 'remote-sdet',
-    name: 'Remote SaaS & Web Teams',
-    sector: 'Playwright Automation, Python Tooling & Infra',
+    slug: 'devex-infra',
+    name: 'QA Tooling & DevEx',
+    sector: 'Internal Dashboards, CI Gates & Linux Ops',
     recommendedRoleId: 'devex-tools',
     defaultExpFilter: 'All',
-    defaultExpandedJobId: 'tencent',
+    defaultExpandedJobId: 'scopely-snoopgame',
     defaultGateTab: 'guards',
     accentColor: '#38BDF8',
     backdropSrc: './art/role-devex.jpg',
@@ -168,7 +125,6 @@ function sanitizeTargetName(raw: string): string {
 function formatSlugTitle(slug: string): string {
   const cleaned = sanitizeTargetName(slug).replace(/[-_]+/g, ' ');
   if (!cleaned) return '';
-  // Preserve explicit mixed-case company names (e.g. "RiotGames" or "Superbet"), capitalize lowercase slugs
   if (/[A-Z]/.test(cleaned)) return cleaned;
   return cleaned.replace(/\b\w/g, (ch) => ch.toUpperCase());
 }
@@ -226,14 +182,14 @@ export function resolveEmployerTarget(
     return explicitRoleId ? { ...preset, recommendedRoleId: explicitRoleId } : preset;
   }
 
-  // Dynamic fallback influenced by target name keywords & deterministic character hash
+  // Dynamic fallback influenced by generic domain keywords & deterministic character hash
   const lower = cleaned.toLowerCase();
   let configIdx = 0;
-  if (/game|studio|riot|valve|sony|nintendo|xbox|activision|blizzard|epic|cdpr|larian/.test(lower)) {
+  if (/game|studio|console|aaa|entertainment/.test(lower)) {
     configIdx = 1;
-  } else if (/bet|sport|odds|data|live|mobile|playtika|zynga|king|supercell|miniclip/.test(lower)) {
+  } else if (/bet|sport|odds|liveops|mobile|casual/.test(lower)) {
     configIdx = 3;
-  } else if (/cloud|dev|ops|saas|tool|ai|tech|labs|vercel|linear|checkly/.test(lower)) {
+  } else if (/cloud|dev|ops|saas|tool|ai|tech|labs|web/.test(lower)) {
     configIdx = 2;
   } else {
     let hash = 0;

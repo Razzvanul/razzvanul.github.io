@@ -22,7 +22,7 @@ export function TargetBuilderModal({
   onClose,
   onPreviewTarget,
 }: TargetBuilderModalProps) {
-  const [targetInput, setTargetInput] = useState('Sportradar');
+  const [targetInput, setTargetInput] = useState('Engineering Team');
   const [roleId, setRoleId] = useState<RoleId>('sdet');
   const [mode, setMode] = useState<ContractModeId>('full-time');
   const [includeRoleInUrl, setIncludeRoleInUrl] = useState(true);
@@ -115,7 +115,7 @@ export function TargetBuilderModal({
         <div className="mt-4 space-y-4">
           <div>
             <span className="mb-1.5 block font-mono-quiet text-[11px] text-[#8D99AE]">
-              Presets (verified employer archetypes):
+              Presets (role &amp; domain archetypes):
             </span>
             <div className="flex flex-wrap gap-1.5">
               {EMPLOYER_PRESETS.map((preset) => (
@@ -145,7 +145,7 @@ export function TargetBuilderModal({
                 type="text"
                 value={targetInput}
                 onChange={(e) => setTargetInput(e.target.value)}
-                placeholder="e.g. Riot Games"
+                placeholder="e.g. Company Name"
                 className="w-full rounded-lg border border-[#1E2533] bg-[#0A0C10] px-3 py-2 text-xs text-[#E6EAF2] focus:border-[#E06C44] focus:outline-none"
               />
             </label>

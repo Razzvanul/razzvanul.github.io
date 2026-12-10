@@ -20,6 +20,14 @@ interface UrlState {
   builderOpen: boolean;
 }
 
+function isLocalHost(): boolean {
+  return (
+    import.meta.env.DEV ||
+    window.location.hostname === 'localhost' ||
+    window.location.hostname === '127.0.0.1'
+  );
+}
+
 function parseUrlState(): UrlState {
   const params = new URLSearchParams(window.location.search);
   const role = getRoleLens(params.get('role'));
@@ -30,7 +38,7 @@ function parseUrlState(): UrlState {
     cvOpen: params.get('cv') === '1',
     targetParam: rawTarget && rawTarget.trim() ? rawTarget.trim() : null,
     contractMode: resolveContractMode(params.get('mode')),
-    builderOpen: params.get('share') === '1',
+    builderOpen: isLocalHost() && params.get('share') === '1',
   };
 }
 
